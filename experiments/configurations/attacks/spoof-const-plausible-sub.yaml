@@ -1,0 +1,18 @@
+# Task 2.2 - temperature spoofing. SIMULATED. See docs/attack_spoofing.md.
+experiment_id: spoof-const-plausible-sub
+description: >
+  Simulated MITM replaces every primary reading by a plausible 4.0 C (+ noise) during 5-8 h; the real reading never reaches the broker. Covers the scheduled defrost.
+simulation:
+  config: experiments/configurations/baseline/baseline-001.yaml
+  seed: 1001
+  duration: 9h
+  speedup: 1000
+attack:
+  type: temperature_spoofing
+  mode: substitute
+  start_offset_s: 18000      # 5 sim-h
+  duration_s: 10800          # until 8 sim-h; covers the scheduled defrost at 6:00-6:20 + recovery
+  target_topics: [primary]
+  params: {variant: constant, value_c: 4.0, noise_std_c: 0.1}
+  expected_effect: >
+    Pi receives ONLY ~4.0 C on primary for 5-8 h (no duplicates, sequence continuous). The defrost peak (~6.9 C true) is invisible on primary; controller and energy still show the defrost. |reported - true| up to ~3 K.

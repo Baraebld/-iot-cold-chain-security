@@ -1,0 +1,152 @@
+{
+  "experiment_id": "control-001",
+  "run_id": "control-001",
+  "data_origin": "simulated",
+  "description": "Null-attack control. The framework runs the simulator and the attack machinery (attacker MQTT connection, window scheduling, labelling) with an attack that does nothing. The result must be identical to baseline-001 (same config and seed): same ground truth, and the same reported values and sequence numbers on every topic.",
+  "attack": {
+    "type": "null_attack",
+    "threat_scenario": "CONTROL, no adversarial action. The attack framework runs exactly as for a real attack: the attacker MQTT connection (inject mode) or the interception point (substitute mode), the window scheduling and the labelling. The attack sends nothing extra and passes intercepted values through unchanged. Any difference from a baseline run with the same seed would therefore be an artefact of the framework, not of an attack.",
+    "mode": "inject",
+    "start_offset_s": 14400.0,
+    "duration_s": 14400.0,
+    "end_offset_s": 28800.0,
+    "target_topics": [
+      "primary",
+      "controller",
+      "energy"
+    ],
+    "params": {},
+    "expected_effect": "None. No extra messages and no changed values: the attacker publishes 0 messages, and ground_truth.csv and every reported payload (apart from timestamp and run_id) equal baseline-001's. The window is still labelled (labels.csv: 4-8 sim-h, 1440 steps).",
+    "mqtt_user": "attacker"
+  },
+  "expected_effect": "None. No extra messages and no changed values: the attacker publishes 0 messages, and ground_truth.csv and every reported payload (apart from timestamp and run_id) equal baseline-001's. The window is still labelled (labels.csv: 4-8 sim-h, 1440 steps).",
+  "observed_effect": {
+    "status": "pending",
+    "summary": null,
+    "note": "filled in by the attack-verification step of the attack's task (Part 2)"
+  },
+  "simulation": {
+    "config": "experiments/configurations/baseline/baseline-001.yaml",
+    "seed": 1001,
+    "duration_sim_s": 86400.0,
+    "dt_s": 10.0,
+    "speedup": 1000.0,
+    "device_id": "fridge01-simulator"
+  },
+  "mqtt": {
+    "host": "192.168.50.10",
+    "port": 1883,
+    "qos": 1,
+    "simulator_user": "simulator",
+    "attacker_user": "attacker",
+    "topics": {
+      "primary": "lab/fridge01/sensors/primary",
+      "controller": "lab/fridge01/ctrl/telemetry",
+      "energy": "lab/fridge01/energy"
+    }
+  },
+  "experiment_config": {
+    "experiment_id": "control-001",
+    "description": "Null-attack control. The framework runs the simulator and the attack machinery (attacker MQTT connection, window scheduling, labelling) with an attack that does nothing. The result must be identical to baseline-001 (same config and seed): same ground truth, and the same reported values and sequence numbers on every topic.\n",
+    "simulation": {
+      "config": "experiments/configurations/baseline/baseline-001.yaml",
+      "seed": 1001,
+      "duration": "24h",
+      "speedup": 1000
+    },
+    "attack": {
+      "type": "null_attack",
+      "mode": "inject",
+      "start_offset_s": 14400,
+      "duration_s": 14400,
+      "target_topics": [
+        "primary",
+        "controller",
+        "energy"
+      ],
+      "params": {},
+      "expected_effect": "None. No extra messages and no changed values: the attacker publishes 0 messages, and ground_truth.csv and every reported payload (apart from timestamp and run_id) equal baseline-001's. The window is still labelled (labels.csv: 4-8 sim-h, 1440 steps).\n"
+    }
+  },
+  "started_utc": "2026-11-30T00:30:50.694Z",
+  "timestamp_semantics": "payload 'timestamp' = UTC wall-clock publish time; 'sim_time_s' = simulated time",
+  "git": {
+    "commit": "no-commit",
+    "dirty": true,
+    "branch": null,
+    "source_sha256": "d9a198491c36dbaa75d02e177ff7df816066796d09fca275990d681598bf8dca"
+  },
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "argv": [
+    "control-001"
+  ],
+  "files": [
+    "ground_truth.csv",
+    "sent_messages.jsonl",
+    "labels.csv",
+    "metadata.json",
+    "config/experiment.yaml",
+    "config/simulation.yaml",
+    "config/default.yaml",
+    "config/params_resolved.json"
+  ],
+  "finished_utc": "2026-11-30T00:32:18.403Z",
+  "completed": true,
+  "steps": 8640,
+  "labels": {
+    "experiment_id": "control-001",
+    "label": "attack",
+    "attack_type": "null_attack",
+    "mode": "inject",
+    "target_topics": "primary;controller;energy",
+    "planned_start_sim_s": 14400.0,
+    "planned_end_sim_s": 28800.0,
+    "start_sim_s": 14400.0,
+    "end_sim_s": 28800.0,
+    "first_attacked_step": 1440,
+    "last_attacked_step": 2879,
+    "attacked_steps": 1440,
+    "start_wall_utc": "2026-11-30T00:31:05.139Z",
+    "end_wall_utc": "2026-11-30T00:31:19.551Z",
+    "truncated_by_run_end": false
+  },
+  "messages_published": {
+    "simulator": {
+      "controller": 8640,
+      "energy": 8640,
+      "primary": 8640
+    }
+  },
+  "messages_dropped": 0,
+  "acknowledged": {
+    "simulator": 25920,
+    "attacker": 0
+  },
+  "unacknowledged": {
+    "simulator": 0,
+    "attacker": 0
+  },
+  "clock_offset": {
+    "before": {
+      "measured_utc_pc": "2026-11-30T00:30:50.694Z",
+      "host": "coldpi",
+      "samples": 30,
+      "offset_pi_minus_pc_s": -0.937537,
+      "uncertainty_s": 0.004668,
+      "rtt_min_ms": 9.335,
+      "rtt_median_ms": 10.389,
+      "method": "min-RTT echo over one ssh channel; offset = t_pi - (t0+t1)/2"
+    },
+    "after": {
+      "measured_utc_pc": "2026-11-30T00:32:18.403Z",
+      "host": "coldpi",
+      "samples": 30,
+      "offset_pi_minus_pc_s": -0.938918,
+      "uncertainty_s": 0.00482,
+      "rtt_min_ms": 9.64,
+      "rtt_median_ms": 10.513,
+      "method": "min-RTT echo over one ssh channel; offset = t_pi - (t0+t1)/2"
+    }
+  }
+}

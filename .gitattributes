@@ -1,0 +1,4 @@
+# Keep LF line endings everywhere: files are executed on the Raspberry Pi (Linux).
+* text=auto eol=lf
+*.png binary
+*.jpg binary

@@ -1,0 +1,87 @@
+{
+  "verified_utc": "2026-11-30T18:51:53.626Z",
+  "data_origin": "simulated",
+  "effect": {
+    "window_steps": [
+      1800,
+      2879
+    ],
+    "window_sim_s": [
+      18000.0,
+      28800.0
+    ],
+    "mode": "inject",
+    "spoofed_messages_sent": 1080,
+    "legit_primary_messages_in_window": 1080,
+    "abs_reported_minus_true_c": {
+      "n": 1080,
+      "mean": 0.652447002589017,
+      "median": 0.536451189680502,
+      "p95": 2.0609681547515852,
+      "min": 0.00017986943845116343,
+      "max": 2.762730765405998
+    },
+    "abs_legit_minus_true_outside_window_c": {
+      "n": 2160,
+      "mean": 0.07906364173395997,
+      "median": 0.06649827795412899,
+      "p95": 0.19666179143726575,
+      "min": 0.00010477622977234091,
+      "max": 0.35521201059810625
+    },
+    "true_temperature_in_window_c": {
+      "min": 3.0098290028259065,
+      "max": 6.635528130514018
+    },
+    "spoofed_values_c": {
+      "min": 3.681,
+      "max": 4.314
+    },
+    "minutes_true_above_limit_in_window": 0.0,
+    "minutes_true_above_limit_hidden_on_primary": 0.0,
+    "cold_chain_limit_c": 8.0,
+    "sequence": {
+      "spoof_first": 1800,
+      "spoof_last": 2879,
+      "legit_first_in_window": 1800,
+      "spoof_equal_to_legit_same_step": 1080
+    },
+    "devices_in_spoofed_messages": [
+      "fridge01-simulator"
+    ],
+    "scenario_faults": []
+  },
+  "pi_db": {
+    "run_id": "spoof-const-plausible-inject-smart",
+    "since_pi": "2026-11-30T18:51:10.740Z",
+    "until_pi": "2026-11-30T18:52:19.452Z",
+    "clock_offset_used_s": -2.890385,
+    "sent_published": 10800,
+    "pi_rows": 10800,
+    "matched": 10800,
+    "missing": 0,
+    "extra": 0,
+    "invalid_rows_in_window": 0,
+    "per_source": {
+      "simulator": {
+        "sent": 9720,
+        "in_pi_db": 9720
+      },
+      "attacker_inject": {
+        "sent": 1080,
+        "in_pi_db": 1080
+      }
+    },
+    "match": true,
+    "export": {
+      "counts": {
+        "primary_temperature": 4320,
+        "controller_telemetry": 3240,
+        "energy": 3240,
+        "invalid_messages": 0
+      },
+      "exported_utc_pc": "2026-11-30T18:51:53.475Z"
+    }
+  },
+  "summary": "1080 spoofed primary messages (inject); |reported - true| mean 0.652 K, max 2.763 K; true 3.01..6.64 C vs spoofed 3.68..4.31 C; Pi DB 10800/10800 messages matched, 0 missing, 0 extra"
+}

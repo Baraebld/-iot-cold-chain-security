@@ -1,0 +1,41 @@
+# --- Secrets (never commit) ---
+shared/config/secrets.env
+*.env
+!*.env.example
+esp32/**/secrets.h
+.claude/settings.local.json
+
+# --- Python ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# --- Data and logs ---
+# Local run logs are regenerated. Datasets are committed per run as small CSV/JSON;
+# raw MQTT captures are kept out of git (they live on the Pi / are exported).
+experiments/logs/**
+!experiments/logs/README.md
+datasets/**/raw/
+datasets/integration/
+datasets/repro/
+experiments/results/repro/
+# Local copy of every published payload (large). The received_*.csv files hold the same values,
+# and quality_check verifies received == published; counts are kept in run_metadata.json.
+datasets/**/published_messages.jsonl
+*.db
+*.sqlite
+
+# --- ESP32 / PlatformIO ---
+esp32/**/.pio/
+
+# --- OS / editors ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+# Repeat runs of attack experiments (reproducibility checks; run 1 is kept)
+datasets/attacks/repeats/

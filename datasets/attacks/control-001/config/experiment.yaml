@@ -1,0 +1,25 @@
+# Control experiment for the attack framework (Task 2.1).
+# Same simulator config and seed as baseline-001, with the NULL attack in INJECT mode: the attacker
+# connects to the broker as MQTT user `attacker` during the window but sends nothing.
+experiment_id: control-001
+description: >
+  Null-attack control. The framework runs the simulator and the attack machinery (attacker MQTT
+  connection, window scheduling, labelling) with an attack that does nothing. The result must be
+  identical to baseline-001 (same config and seed): same ground truth, and the same reported values
+  and sequence numbers on every topic.
+simulation:
+  config: experiments/configurations/baseline/baseline-001.yaml
+  seed: 1001
+  duration: 24h
+  speedup: 1000
+attack:
+  type: null_attack
+  mode: inject
+  start_offset_s: 14400      # 4 sim-h
+  duration_s: 14400          # 4 sim-h, so the window covers the first defrost (6 h)
+  target_topics: [primary, controller, energy]
+  params: {}
+  expected_effect: >
+    None. No extra messages and no changed values: the attacker publishes 0 messages, and
+    ground_truth.csv and every reported payload (apart from timestamp and run_id) equal baseline-001's.
+    The window is still labelled (labels.csv: 4-8 sim-h, 1440 steps).

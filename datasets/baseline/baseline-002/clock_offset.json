@@ -1,0 +1,22 @@
+{
+  "before": {
+    "measured_utc_pc": "2026-11-29T23:52:58.683Z",
+    "host": "coldpi",
+    "samples": 30,
+    "offset_pi_minus_pc_s": -0.894306,
+    "uncertainty_s": 0.004597,
+    "rtt_min_ms": 9.194,
+    "rtt_median_ms": 10.079,
+    "method": "min-RTT echo over one ssh channel; offset = t_pi - (t0+t1)/2"
+  },
+  "after": {
+    "measured_utc_pc": "2026-11-29T23:55:53.059Z",
+    "host": "coldpi",
+    "samples": 30,
+    "offset_pi_minus_pc_s": -0.897647,
+    "uncertainty_s": 0.005002,
+    "rtt_min_ms": 10.003,
+    "rtt_median_ms": 10.514,
+    "method": "min-RTT echo over one ssh channel; offset = t_pi - (t0+t1)/2"
+  }
+}

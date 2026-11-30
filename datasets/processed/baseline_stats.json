@@ -1,0 +1,467 @@
+{
+  "description": "Normal-operation statistics of the SIMULATED refrigerator, computed from the DEVELOPMENT baseline runs only (evaluation runs held out). Values are from data received at the Pi unless marked ground_truth.",
+  "data_origin": "simulated",
+  "generated_utc": "2026-11-30T00:16:52.664Z",
+  "generator": "pc/analysis/baseline_stats.py",
+  "source_runs": [
+    {
+      "run_id": "baseline-001",
+      "split": "development",
+      "seed": 1001,
+      "sim_hours": 24.0,
+      "initial_temperature_c": 6.0,
+      "ambient_temperature_c": 22.0,
+      "steady_state_from_s": 1430.0
+    },
+    {
+      "run_id": "baseline-002",
+      "split": "development",
+      "seed": 1002,
+      "sim_hours": 48.0,
+      "initial_temperature_c": 8.0,
+      "ambient_temperature_c": 25.0,
+      "steady_state_from_s": 2640.0
+    },
+    {
+      "run_id": "baseline-003",
+      "split": "development",
+      "seed": 1003,
+      "sim_hours": 168.0,
+      "initial_temperature_c": 5.0,
+      "ambient_temperature_c": 20.0,
+      "steady_state_from_s": 40.0
+    }
+  ],
+  "excluded_runs_note": "evaluation runs are never used here; see datasets/baseline/index.csv",
+  "parameters": {
+    "dt_s": 10.0,
+    "thermostat": {
+      "setpoint_c": 4.0,
+      "hysteresis_band_c": 1.0,
+      "min_on_s": 180.0,
+      "min_off_s": 300.0,
+      "initial_compressor_on": false
+    },
+    "defrost": {
+      "enabled": true,
+      "interval_s": 28800.0,
+      "duration_s": 1200.0,
+      "first_offset_s": 21600.0
+    },
+    "energy": {
+      "compressor_power_w": 100.0,
+      "standby_power_w": 5.0,
+      "defrost_heater_power_w": 300.0
+    }
+  },
+  "units": {
+    "durations": "s",
+    "temperature": "\u00b0C",
+    "rate": "K/h",
+    "power": "W",
+    "energy": "Wh"
+  },
+  "conventions": "a sample at sim_time t describes the step (t - dt, t]. A run of equal compressor\nstates is a segment of n samples = n * dt seconds. The first and last segment of every run are\ncensored (cut by the run start/end) and excluded. OFF segments that contain a defrost, the ON\nsegment right after them (recovery) and ON segments ended by a defrost start (cut at min_on_s) are\nreported separately from normal thermostat cycles.\n\"Steady state\" starts at the first compressor transition of a run (after the start-up pull-down).",
+  "compressor": {
+    "on_duration_s": {
+      "normal_cycle": {
+        "n": 276,
+        "mean": 906.304347826087,
+        "std": 79.4213260753881,
+        "min": 700.0,
+        "max": 1130.0,
+        "p1": 747.5,
+        "p5": 797.5,
+        "p25": 860.0,
+        "p50": 890.0,
+        "p75": 940.0,
+        "p95": 1062.5,
+        "p99": 1100.0
+      },
+      "post_defrost_recovery": {
+        "n": 30,
+        "mean": 1923.6666666666667,
+        "std": 260.5231253662038,
+        "min": 1410.0,
+        "max": 2540.0,
+        "p1": 1439.0,
+        "p5": 1555.0,
+        "p25": 1795.0,
+        "p50": 1885.0,
+        "p75": 2027.5,
+        "p95": 2447.5,
+        "p99": 2519.7000000000003
+      },
+      "ended_by_defrost": {
+        "n": 8,
+        "mean": 412.5,
+        "std": 235.78137573365956,
+        "min": 180.0,
+        "max": 730.0,
+        "p1": 180.0,
+        "p5": 180.0,
+        "p25": 225.0,
+        "p50": 320.0,
+        "p75": 642.5,
+        "p95": 723.0,
+        "p99": 728.6
+      }
+    },
+    "off_duration_s": {
+      "normal_cycle": {
+        "n": 285,
+        "mean": 1707.157894736842,
+        "std": 189.22374689747176,
+        "min": 1260.0,
+        "max": 2010.0,
+        "p1": 1278.4,
+        "p5": 1354.0,
+        "p25": 1590.0,
+        "p50": 1770.0,
+        "p75": 1850.0,
+        "p95": 1930.0,
+        "p99": 1980.0
+      },
+      "containing_defrost": {
+        "n": 30,
+        "mean": 2008.3333333333333,
+        "std": 656.0702408428082,
+        "min": 1200.0,
+        "max": 3060.0,
+        "p1": 1200.0,
+        "p5": 1200.0,
+        "p25": 1245.0,
+        "p50": 1985.0,
+        "p75": 2550.0,
+        "p95": 2945.5,
+        "p99": 3028.1
+      }
+    },
+    "switches_per_hour": {
+      "n": 237,
+      "mean": 2.6413502109704643,
+      "std": 0.5543157636362448,
+      "min": 1.0,
+      "max": 4.0,
+      "p1": 1.3599999999999999,
+      "p5": 2.0,
+      "p25": 2.0,
+      "p50": 3.0,
+      "p75": 3.0,
+      "p95": 3.0,
+      "p99": 4.0
+    },
+    "switches_per_hour_note": "transitions (ON->OFF and OFF->ON) per complete steady-state sim-hour",
+    "duty_cycle_per_hour": {
+      "n": 237,
+      "mean": 0.36261134552273794,
+      "std": 0.11167536652942929,
+      "min": 0.2222222222222222,
+      "max": 0.6666666666666666,
+      "p1": 0.226,
+      "p5": 0.2361111111111111,
+      "p25": 0.25555555555555554,
+      "p50": 0.3333333333333333,
+      "p75": 0.44722222222222224,
+      "p95": 0.5588888888888889,
+      "p99": 0.6576666666666663
+    },
+    "duty_cycle_overall_steady": 0.3840813496683781,
+    "duty_cycle_by_run": {
+      "baseline-001": 0.37542662116040953,
+      "baseline-002": 0.4372943112364833,
+      "baseline-003": 0.3395231166082413
+    },
+    "transitions_per_hour_by_run": {
+      "baseline-001": 2.7962810403671883,
+      "baseline-002": 2.7926657263751764,
+      "baseline-003": 2.5835042000132287
+    }
+  },
+  "defrost": {
+    "duration_s": {
+      "n": 30,
+      "mean": 1200.0,
+      "std": 0.0,
+      "min": 1200.0,
+      "max": 1200.0,
+      "p1": 1200.0,
+      "p5": 1200.0,
+      "p25": 1200.0,
+      "p50": 1200.0,
+      "p75": 1200.0,
+      "p95": 1200.0,
+      "p99": 1200.0
+    },
+    "start_times_s": [
+      21600.0,
+      50400.0,
+      79200.0,
+      21600.0,
+      50400.0,
+      79200.0,
+      108000.0,
+      136800.0,
+      165600.0,
+      21730.0,
+      50400.0,
+      79260.0,
+      108000.0,
+      136800.0,
+      165600.0,
+      194400.0,
+      223200.0,
+      252000.0,
+      280800.0,
+      309600.0,
+      338400.0,
+      367200.0,
+      396000.0,
+      424800.0,
+      453600.0,
+      482400.0,
+      511200.0,
+      540000.0,
+      568800.0,
+      597600.0
+    ],
+    "interval_between_starts_s": {
+      "n": 27,
+      "mean": 28795.185185185186,
+      "std": 30.047445862319197,
+      "min": 28670.0,
+      "max": 28860.0,
+      "p1": 28688.2,
+      "p5": 28758.0,
+      "p25": 28800.0,
+      "p50": 28800.0,
+      "p75": 28800.0,
+      "p95": 28800.0,
+      "p99": 28844.4
+    },
+    "temperature_rise_during_defrost_c": {
+      "n": 30,
+      "mean": 2.769100000000001,
+      "std": 0.18017105856609605,
+      "min": 2.4559999999999995,
+      "max": 3.1340000000000003,
+      "p1": 2.4652799999999995,
+      "p5": 2.5064499999999996,
+      "p25": 2.66875,
+      "p50": 2.7360000000000007,
+      "p75": 2.90925,
+      "p95": 3.0587999999999997,
+      "p99": 3.1195000000000004
+    },
+    "events": 30
+  },
+  "power": {
+    "levels": [
+      {
+        "power_w": 5.0,
+        "fraction_of_time": 0.5929282407407407,
+        "samples": 51229,
+        "states": [
+          {
+            "compressor": 0,
+            "defrost": 0
+          }
+        ]
+      },
+      {
+        "power_w": 105.0,
+        "fraction_of_time": 0.3654050925925926,
+        "samples": 31571,
+        "states": [
+          {
+            "compressor": 1,
+            "defrost": 0
+          }
+        ]
+      },
+      {
+        "power_w": 305.0,
+        "fraction_of_time": 0.041666666666666664,
+        "samples": 3600,
+        "states": [
+          {
+            "compressor": 0,
+            "defrost": 1
+          }
+        ]
+      }
+    ],
+    "mean_w": 54.04050925925926
+  },
+  "energy": {
+    "daily_energy_wh": [
+      {
+        "day": 1,
+        "energy_wh": 1345.8333,
+        "includes_startup": true,
+        "run_id": "baseline-001"
+      },
+      {
+        "day": 1,
+        "energy_wh": 1502.2222,
+        "includes_startup": true,
+        "run_id": "baseline-002"
+      },
+      {
+        "day": 2,
+        "energy_wh": 1478.0556,
+        "includes_startup": false,
+        "run_id": "baseline-002"
+      },
+      {
+        "day": 1,
+        "energy_wh": 1238.3333,
+        "includes_startup": true,
+        "run_id": "baseline-003"
+      },
+      {
+        "day": 2,
+        "energy_wh": 1233.3334,
+        "includes_startup": false,
+        "run_id": "baseline-003"
+      },
+      {
+        "day": 3,
+        "energy_wh": 1234.7222,
+        "includes_startup": false,
+        "run_id": "baseline-003"
+      },
+      {
+        "day": 4,
+        "energy_wh": 1238.0555,
+        "includes_startup": false,
+        "run_id": "baseline-003"
+      },
+      {
+        "day": 5,
+        "energy_wh": 1230.2778,
+        "includes_startup": false,
+        "run_id": "baseline-003"
+      },
+      {
+        "day": 6,
+        "energy_wh": 1235.8334,
+        "includes_startup": false,
+        "run_id": "baseline-003"
+      },
+      {
+        "day": 7,
+        "energy_wh": 1233.0555,
+        "includes_startup": false,
+        "run_id": "baseline-003"
+      }
+    ],
+    "daily_energy_wh_excluding_startup_day": {
+      "n": 7,
+      "mean": 1269.0476285714285,
+      "std": 92.19571865447826,
+      "min": 1230.2778,
+      "max": 1478.0556,
+      "p1": 1230.4444620000002,
+      "p5": 1231.11111,
+      "p25": 1233.19445,
+      "p50": 1234.7222,
+      "p75": 1236.94445,
+      "p95": 1406.0555699999998,
+      "p99": 1463.6555939999998
+    },
+    "daily_energy_note": "energy_wh_cumulative difference over each complete sim-day (0-24 h, 24-48 h, ...)"
+  },
+  "temperature": {
+    "steady_state_c": {
+      "n": 85989,
+      "mean": 4.123417413855261,
+      "std": 0.7411500163159758,
+      "min": 2.704,
+      "max": 7.826,
+      "p1": 3.011,
+      "p5": 3.163,
+      "p25": 3.573,
+      "p50": 4.056,
+      "p75": 4.535,
+      "p95": 5.436,
+      "p99": 6.801
+    },
+    "steady_state_excluding_defrost_c": {
+      "n": 82389,
+      "mean": 4.057325880882156,
+      "std": 0.6562066842660255,
+      "min": 2.704,
+      "max": 7.826,
+      "p1": 3.007,
+      "p5": 3.157,
+      "p25": 3.554,
+      "p50": 4.019,
+      "p75": 4.484,
+      "p95": 4.928,
+      "p99": 6.463
+    },
+    "rate_of_change_10min_k_per_h": {
+      "compressor_on": {
+        "n": 12451,
+        "mean": -7.167851256927154,
+        "std": 0.9972705006406328,
+        "min": -10.589999999999998,
+        "max": -3.0059999999999993,
+        "p1": -9.377999999999998,
+        "p5": -8.765999999999998,
+        "p25": -7.854000000000001,
+        "p50": -7.199999999999998,
+        "p75": -6.5040000000000004,
+        "p95": -5.49,
+        "p99": -4.788000000000002
+      },
+      "compressor_off": {
+        "n": 32849,
+        "mean": 3.7632933727054096,
+        "std": 0.9493018642144854,
+        "min": 0.09000000000000075,
+        "max": 7.788,
+        "p1": 1.6199999999999974,
+        "p5": 2.2379999999999987,
+        "p25": 3.108000000000004,
+        "p50": 3.7440000000000007,
+        "p75": 4.392000000000001,
+        "p95": 5.357999999999999,
+        "p99": 6.0299999999999985
+      },
+      "defrost": {
+        "n": 1800,
+        "mean": 8.451873333333333,
+        "std": 0.9412720199978888,
+        "min": 5.7780000000000005,
+        "max": 12.648000000000001,
+        "p1": 6.378000000000004,
+        "p5": 6.947400000000002,
+        "p25": 7.7940000000000005,
+        "p50": 8.46,
+        "p75": 9.055499999999997,
+        "p95": 10.033500000000002,
+        "p99": 10.848059999999998
+      }
+    },
+    "rate_note": "(T[t+10 min] - T[t]) / 10 min on REPORTED temperatures, only for windows inside one state segment (compressor on / off / defrost), steady state. Noise adds ~sqrt(2)*sigma/10 min = ~0.85 K/h std"
+  },
+  "ground_truth": {
+    "measurement_noise_c": {
+      "n": 86400,
+      "mean": -0.00016774110740436912,
+      "std": 0.10010696141373661,
+      "min": -0.41010829077478705,
+      "max": 0.454472925909875,
+      "p1": -0.232571872346594,
+      "p5": -0.16469067258323872,
+      "p25": -0.06759029241248915,
+      "p50": -5.5502016210740024e-05,
+      "p75": 0.06707723544781796,
+      "p95": 0.16493321761429572,
+      "p99": 0.23371746521768846
+    },
+    "note": "measured - true from ground_truth.csv (PC only; the Pi cannot observe this)"
+  }
+}

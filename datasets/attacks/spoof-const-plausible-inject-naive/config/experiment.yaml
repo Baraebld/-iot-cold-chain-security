@@ -1,0 +1,18 @@
+# Task 2.2 - temperature spoofing. SIMULATED. See docs/attack_spoofing.md.
+experiment_id: spoof-const-plausible-inject-naive
+description: >
+  Plausible constant 4.0 C (+ sensor-like noise) injected in parallel with the real device by the leaked credential, NAIVE sequence numbers (own counter from 1). During the scheduled defrost the true temperature rises ~3 K while the fake keeps saying 4 C.
+simulation:
+  config: experiments/configurations/baseline/baseline-001.yaml
+  seed: 1001
+  duration: 9h
+  speedup: 1000
+attack:
+  type: temperature_spoofing
+  mode: inject
+  start_offset_s: 18000      # 5 sim-h
+  duration_s: 10800          # until 8 sim-h; covers the scheduled defrost at 6:00-6:20 + recovery
+  target_topics: [primary]
+  params: {variant: constant, value_c: 4.0, noise_std_c: 0.1, sequence: naive, device_id: copy}
+  expected_effect: >
+    Pi receives, for every step in 5-8 h, the real reading AND a fake ~4.0 C reading with device_id fridge01-simulator. The fake sequence numbers restart at 1 (jump backwards from ~1800). Ground truth unchanged; |fake - true| up to ~3 K at the defrost peak (true ~6.9 C, baseline-001 first defrost).

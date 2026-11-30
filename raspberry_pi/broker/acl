@@ -1,0 +1,31 @@
+# IoT Cold-Chain Security - Mosquitto ACL
+# Source of truth: raspberry_pi/broker/acl -> deployed to /etc/mosquitto/acl
+# Default is deny: anything not listed is refused. "write" = publish only,
+# "read" = subscribe/receive only, "readwrite" = both.
+
+# PC refrigerator simulator: publishes telemetry only
+user simulator
+topic write lab/fridge01/sensors/primary
+topic write lab/fridge01/ctrl/telemetry
+topic write lab/fridge01/energy
+
+# Pi detection service: reads everything for fridge01, publishes alerts
+user detector
+topic read lab/fridge01/#
+topic write lab/fridge01/security/alerts
+
+# ESP32 physical reference sensor (Part 3): its own topic only
+user esp32
+topic write lab/fridge01/sensors/reference
+
+# Attack generator: simulated COMPROMISED / LEAKED simulator credential
+# (same rights as simulator, separate account so experiments are traceable).
+# See docs/threat_model.md.
+user attacker
+topic write lab/fridge01/sensors/primary
+topic write lab/fridge01/ctrl/telemetry
+topic write lab/fridge01/energy
+
+# Operator debugging
+user admin
+topic readwrite lab/#

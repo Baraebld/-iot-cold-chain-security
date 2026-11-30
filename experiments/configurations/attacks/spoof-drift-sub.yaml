@@ -1,0 +1,18 @@
+# Task 2.2 - temperature spoofing. SIMULATED. See docs/attack_spoofing.md.
+experiment_id: spoof-drift-sub
+description: >
+  Simulated MITM adds a slowly growing negative offset: -1.5 K per sim-hour from 0 at attack start (-4.5 K at the end of the window).
+simulation:
+  config: experiments/configurations/baseline/baseline-001.yaml
+  seed: 1001
+  duration: 9h
+  speedup: 1000
+attack:
+  type: temperature_spoofing
+  mode: substitute
+  start_offset_s: 18000      # 5 sim-h
+  duration_s: 10800          # until 8 sim-h; covers the scheduled defrost at 6:00-6:20 + recovery
+  target_topics: [primary]
+  params: {variant: drift, offset_c: 0.0, drift_c_per_h: -1.5}
+  expected_effect: >
+    |reported - true| grows linearly from ~0 to ~4.5 K over 5-8 h (+/- sensor noise). No single jump; the thermostat-cycle shape is preserved.

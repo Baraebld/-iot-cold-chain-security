@@ -1,0 +1,207 @@
+{
+  "experiment_id": "spoof-hide-fault-sub",
+  "run_id": "spoof-hide-fault-sub",
+  "data_origin": "simulated",
+  "description": "Scenario: the defrost heater gets STUCK ON for 90 min at 2 sim-h (physical fault via the model's documented force_defrost override hook; compressor off, heater on) - the true temperature climbs to ~15 C. A simulated MITM substitutes a plausible 4.0 C (+ noise) on primary from 1.5 h to 5 h, hiding the excursion.",
+  "attack": {
+    "type": "temperature_spoofing",
+    "threat_scenario": "An attacker with the leaked device credential (inject), or on the path between device and broker (substitute, simulated MITM), sends false primary temperature readings. The monitoring system then believes the compartment is fine (or alarming) while the true temperature is different. A plausible constant can hide a real temperature excursion, e.g. a failed or stuck defrost heater, from the cold-chain monitor. An absurd value tests whether the receiver rejects or flags impossible data.",
+    "mode": "substitute",
+    "start_offset_s": 5400.0,
+    "duration_s": 12600.0,
+    "end_offset_s": 18000.0,
+    "target_topics": [
+      "primary"
+    ],
+    "params": {
+      "variant": "constant",
+      "value_c": 4.0,
+      "noise_std_c": 0.1
+    },
+    "expected_effect": "True temperature (ground truth) rises from ~4 C to ~15 C during the stuck-heater fault and recovers by ~5 h; the Pi sees ~4.0 C on primary the whole time. The cold-chain limit (8 C) is exceeded for tens of minutes without the primary sensor showing it. Controller/energy telemetry are NOT spoofed and still show defrost_reported=1 and 305 W for 90 min.",
+    "mqtt_user": "simulator (MITM on its connection)"
+  },
+  "expected_effect": "True temperature (ground truth) rises from ~4 C to ~15 C during the stuck-heater fault and recovers by ~5 h; the Pi sees ~4.0 C on primary the whole time. The cold-chain limit (8 C) is exceeded for tens of minutes without the primary sensor showing it. Controller/energy telemetry are NOT spoofed and still show defrost_reported=1 and 305 W for 90 min.",
+  "observed_effect": {
+    "status": "measured",
+    "verified_utc": "2026-11-30T19:18:41.445Z",
+    "summary": "1260 spoofed primary messages (substitute); |reported - true| mean 4.811 K, max 11.672 K; true 3.09..15.44 C vs spoofed 3.68..4.31 C; true > 8 C for 113 min, 113 min of it hidden on primary; Pi DB 9720/9720 messages matched, 0 missing, 0 extra",
+    "pi_db_match": true,
+    "details": "attack_verification.json"
+  },
+  "simulation": {
+    "config": "experiments/configurations/baseline/baseline-001.yaml",
+    "seed": 1001,
+    "duration_sim_s": 32400.0,
+    "dt_s": 10.0,
+    "speedup": 1000.0,
+    "device_id": "fridge01-simulator"
+  },
+  "mqtt": {
+    "host": "192.168.50.10",
+    "port": 1883,
+    "qos": 1,
+    "simulator_user": "simulator",
+    "attacker_user": null,
+    "topics": {
+      "primary": "lab/fridge01/sensors/primary",
+      "controller": "lab/fridge01/ctrl/telemetry",
+      "energy": "lab/fridge01/energy"
+    }
+  },
+  "experiment_config": {
+    "experiment_id": "spoof-hide-fault-sub",
+    "description": "Scenario: the defrost heater gets STUCK ON for 90 min at 2 sim-h (physical fault via the model's documented force_defrost override hook; compressor off, heater on) - the true temperature climbs to ~15 C. A simulated MITM substitutes a plausible 4.0 C (+ noise) on primary from 1.5 h to 5 h, hiding the excursion.\n",
+    "simulation": {
+      "config": "experiments/configurations/baseline/baseline-001.yaml",
+      "seed": 1001,
+      "duration": "9h",
+      "speedup": 1000
+    },
+    "scenario": {
+      "faults": [
+        {
+          "type": "forced_defrost",
+          "start_offset_s": 7200,
+          "duration_s": 5400,
+          "description": "Defrost heater stuck ON for 90 min (failed defrost termination), compressor forced off. A PHYSICAL fault in the simulated appliance, not caused by the attacker; the attack hides it.\n"
+        }
+      ]
+    },
+    "attack": {
+      "type": "temperature_spoofing",
+      "mode": "substitute",
+      "start_offset_s": 5400,
+      "duration_s": 12600,
+      "target_topics": [
+        "primary"
+      ],
+      "params": {
+        "variant": "constant",
+        "value_c": 4.0,
+        "noise_std_c": 0.1
+      },
+      "expected_effect": "True temperature (ground truth) rises from ~4 C to ~15 C during the stuck-heater fault and recovers by ~5 h; the Pi sees ~4.0 C on primary the whole time. The cold-chain limit (8 C) is exceeded for tens of minutes without the primary sensor showing it. Controller/energy telemetry are NOT spoofed and still show defrost_reported=1 and 305 W for 90 min.\n"
+    }
+  },
+  "scenario_faults": [
+    {
+      "type": "forced_defrost",
+      "start_offset_s": 7200.0,
+      "duration_s": 5400.0,
+      "description": "Defrost heater stuck ON for 90 min (failed defrost termination), compressor forced off. A PHYSICAL fault in the simulated appliance, not caused by the attacker; the attack hides it."
+    }
+  ],
+  "started_utc": "2026-11-30T19:18:06.496Z",
+  "timestamp_semantics": "payload 'timestamp' = UTC wall-clock publish time; 'sim_time_s' = simulated time",
+  "git": {
+    "commit": "no-commit",
+    "dirty": true,
+    "branch": null,
+    "source_sha256": "d9a198491c36dbaa75d02e177ff7df816066796d09fca275990d681598bf8dca"
+  },
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "argv": [
+    "spoof-hide-fault-sub",
+    "--run-id",
+    "spoof-hide-fault-sub",
+    "--out-root",
+    "C:\\Users\\barae\\OneDrive\\Documents\\IoT Cold-Chain Security\\datasets\\attacks",
+    "--overwrite",
+    "--log-level",
+    "WARNING"
+  ],
+  "files": [
+    "ground_truth.csv",
+    "sent_messages.jsonl",
+    "labels.csv",
+    "metadata.json",
+    "config/experiment.yaml",
+    "config/simulation.yaml",
+    "config/default.yaml",
+    "config/params_resolved.json"
+  ],
+  "finished_utc": "2026-11-30T19:18:40.215Z",
+  "completed": true,
+  "steps": 3240,
+  "labels": {
+    "experiment_id": "spoof-hide-fault-sub",
+    "run_id": "spoof-hide-fault-sub",
+    "label": "attack",
+    "attack_type": "temperature_spoofing",
+    "mode": "substitute",
+    "target_topics": "primary",
+    "planned_start_sim_s": 5400.0,
+    "planned_end_sim_s": 18000.0,
+    "start_sim_s": 5400.0,
+    "end_sim_s": 18000.0,
+    "first_attacked_step": 540,
+    "last_attacked_step": 1799,
+    "attacked_steps": 1260,
+    "start_wall_utc": "2026-11-30T19:18:11.951Z",
+    "end_wall_utc": "2026-11-30T19:18:24.560Z",
+    "truncated_by_run_end": false
+  },
+  "fault_labels": [
+    {
+      "experiment_id": "spoof-hide-fault-sub",
+      "run_id": "spoof-hide-fault-sub",
+      "label": "scenario_fault",
+      "attack_type": "forced_defrost",
+      "mode": "",
+      "target_topics": "",
+      "planned_start_sim_s": 7200.0,
+      "planned_end_sim_s": 12600.0,
+      "start_sim_s": 7200.0,
+      "end_sim_s": 12600.0,
+      "first_attacked_step": 721,
+      "last_attacked_step": 1260,
+      "attacked_steps": 540,
+      "start_wall_utc": "2026-11-30T19:18:13.763Z",
+      "end_wall_utc": "2026-11-30T19:18:19.154Z",
+      "truncated_by_run_end": false
+    }
+  ],
+  "messages_published": {
+    "attacker_substitute": {
+      "primary": 1260
+    },
+    "simulator": {
+      "controller": 3240,
+      "energy": 3240,
+      "primary": 1980
+    }
+  },
+  "messages_dropped": 0,
+  "acknowledged": {
+    "simulator": 9720,
+    "attacker": 0
+  },
+  "unacknowledged": {
+    "simulator": 0,
+    "attacker": 0
+  },
+  "clock_offset": {
+    "before": {
+      "measured_utc_pc": "2026-11-30T19:18:06.496Z",
+      "host": "coldpi",
+      "samples": 30,
+      "offset_pi_minus_pc_s": -2.90556,
+      "uncertainty_s": 0.004752,
+      "rtt_min_ms": 9.505,
+      "rtt_median_ms": 10.525,
+      "method": "min-RTT echo over one ssh channel; offset = t_pi - (t0+t1)/2"
+    },
+    "after": {
+      "measured_utc_pc": "2026-11-30T19:18:40.215Z",
+      "host": "coldpi",
+      "samples": 30,
+      "offset_pi_minus_pc_s": -2.915391,
+      "uncertainty_s": 0.004827,
+      "rtt_min_ms": 9.653,
+      "rtt_median_ms": 10.54,
+      "method": "min-RTT echo over one ssh channel; offset = t_pi - (t0+t1)/2"
+    }
+  }
+}

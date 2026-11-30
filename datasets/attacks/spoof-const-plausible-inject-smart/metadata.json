@@ -1,0 +1,175 @@
+{
+  "experiment_id": "spoof-const-plausible-inject-smart",
+  "run_id": "spoof-const-plausible-inject-smart",
+  "data_origin": "simulated",
+  "description": "Same as -naive but with SMART sequence numbers: each fake reuses the sequence number the device has just sent (no gap, no jump; every number arrives twice).",
+  "attack": {
+    "type": "temperature_spoofing",
+    "threat_scenario": "An attacker with the leaked device credential (inject), or on the path between device and broker (substitute, simulated MITM), sends false primary temperature readings. The monitoring system then believes the compartment is fine (or alarming) while the true temperature is different. A plausible constant can hide a real temperature excursion, e.g. a failed or stuck defrost heater, from the cold-chain monitor. An absurd value tests whether the receiver rejects or flags impossible data.",
+    "mode": "inject",
+    "start_offset_s": 18000.0,
+    "duration_s": 10800.0,
+    "end_offset_s": 28800.0,
+    "target_topics": [
+      "primary"
+    ],
+    "params": {
+      "variant": "constant",
+      "value_c": 4.0,
+      "noise_std_c": 0.1,
+      "sequence": "smart",
+      "device_id": "copy"
+    },
+    "expected_effect": "As -naive, but the fake sequence numbers equal the legitimate ones (duplicates instead of a backward jump). Ground truth unchanged; |fake - true| up to ~3 K at the defrost peak (true ~6.9 C).",
+    "mqtt_user": "attacker"
+  },
+  "expected_effect": "As -naive, but the fake sequence numbers equal the legitimate ones (duplicates instead of a backward jump). Ground truth unchanged; |fake - true| up to ~3 K at the defrost peak (true ~6.9 C).",
+  "observed_effect": {
+    "status": "measured",
+    "verified_utc": "2026-11-30T18:51:53.626Z",
+    "summary": "1080 spoofed primary messages (inject); |reported - true| mean 0.652 K, max 2.763 K; true 3.01..6.64 C vs spoofed 3.68..4.31 C; Pi DB 10800/10800 messages matched, 0 missing, 0 extra",
+    "pi_db_match": true,
+    "details": "attack_verification.json"
+  },
+  "simulation": {
+    "config": "experiments/configurations/baseline/baseline-001.yaml",
+    "seed": 1001,
+    "duration_sim_s": 32400.0,
+    "dt_s": 10.0,
+    "speedup": 1000.0,
+    "device_id": "fridge01-simulator"
+  },
+  "mqtt": {
+    "host": "192.168.50.10",
+    "port": 1883,
+    "qos": 1,
+    "simulator_user": "simulator",
+    "attacker_user": "attacker",
+    "topics": {
+      "primary": "lab/fridge01/sensors/primary",
+      "controller": "lab/fridge01/ctrl/telemetry",
+      "energy": "lab/fridge01/energy"
+    }
+  },
+  "experiment_config": {
+    "experiment_id": "spoof-const-plausible-inject-smart",
+    "description": "Same as -naive but with SMART sequence numbers: each fake reuses the sequence number the device has just sent (no gap, no jump; every number arrives twice).\n",
+    "simulation": {
+      "config": "experiments/configurations/baseline/baseline-001.yaml",
+      "seed": 1001,
+      "duration": "9h",
+      "speedup": 1000
+    },
+    "attack": {
+      "type": "temperature_spoofing",
+      "mode": "inject",
+      "start_offset_s": 18000,
+      "duration_s": 10800,
+      "target_topics": [
+        "primary"
+      ],
+      "params": {
+        "variant": "constant",
+        "value_c": 4.0,
+        "noise_std_c": 0.1,
+        "sequence": "smart",
+        "device_id": "copy"
+      },
+      "expected_effect": "As -naive, but the fake sequence numbers equal the legitimate ones (duplicates instead of a backward jump). Ground truth unchanged; |fake - true| up to ~3 K at the defrost peak (true ~6.9 C).\n"
+    }
+  },
+  "scenario_faults": [],
+  "started_utc": "2026-11-30T18:51:18.631Z",
+  "timestamp_semantics": "payload 'timestamp' = UTC wall-clock publish time; 'sim_time_s' = simulated time",
+  "git": {
+    "commit": "no-commit",
+    "dirty": true,
+    "branch": null,
+    "source_sha256": "d9a198491c36dbaa75d02e177ff7df816066796d09fca275990d681598bf8dca"
+  },
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "argv": [
+    "spoof-const-plausible-inject-smart",
+    "--run-id",
+    "spoof-const-plausible-inject-smart",
+    "--out-root",
+    "C:\\Users\\barae\\OneDrive\\Documents\\IoT Cold-Chain Security\\datasets\\attacks",
+    "--overwrite",
+    "--log-level",
+    "WARNING"
+  ],
+  "files": [
+    "ground_truth.csv",
+    "sent_messages.jsonl",
+    "labels.csv",
+    "metadata.json",
+    "config/experiment.yaml",
+    "config/simulation.yaml",
+    "config/default.yaml",
+    "config/params_resolved.json"
+  ],
+  "finished_utc": "2026-11-30T18:51:52.343Z",
+  "completed": true,
+  "steps": 3240,
+  "labels": {
+    "experiment_id": "spoof-const-plausible-inject-smart",
+    "run_id": "spoof-const-plausible-inject-smart",
+    "label": "attack",
+    "attack_type": "temperature_spoofing",
+    "mode": "inject",
+    "target_topics": "primary",
+    "planned_start_sim_s": 18000.0,
+    "planned_end_sim_s": 28800.0,
+    "start_sim_s": 18000.0,
+    "end_sim_s": 28800.0,
+    "first_attacked_step": 1800,
+    "last_attacked_step": 2879,
+    "attacked_steps": 1080,
+    "start_wall_utc": "2026-11-30T18:51:36.685Z",
+    "end_wall_utc": "2026-11-30T18:51:47.485Z",
+    "truncated_by_run_end": false
+  },
+  "fault_labels": [],
+  "messages_published": {
+    "attacker_inject": {
+      "primary": 1080
+    },
+    "simulator": {
+      "controller": 3240,
+      "energy": 3240,
+      "primary": 3240
+    }
+  },
+  "messages_dropped": 0,
+  "acknowledged": {
+    "simulator": 9720,
+    "attacker": 1080
+  },
+  "unacknowledged": {
+    "simulator": 0,
+    "attacker": 0
+  },
+  "clock_offset": {
+    "before": {
+      "measured_utc_pc": "2026-11-30T18:51:18.631Z",
+      "host": "coldpi",
+      "samples": 30,
+      "offset_pi_minus_pc_s": -2.890385,
+      "uncertainty_s": 0.004749,
+      "rtt_min_ms": 9.499,
+      "rtt_median_ms": 10.556,
+      "method": "min-RTT echo over one ssh channel; offset = t_pi - (t0+t1)/2"
+    },
+    "after": {
+      "measured_utc_pc": "2026-11-30T18:51:52.343Z",
+      "host": "coldpi",
+      "samples": 30,
+      "offset_pi_minus_pc_s": -2.890771,
+      "uncertainty_s": 0.004565,
+      "rtt_min_ms": 9.129,
+      "rtt_median_ms": 10.529,
+      "method": "min-RTT echo over one ssh channel; offset = t_pi - (t0+t1)/2"
+    }
+  }
+}

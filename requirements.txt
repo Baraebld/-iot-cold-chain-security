@@ -1,0 +1,8 @@
+# PC environment (Python 3.11+; developed with 3.12). Exact installed versions: requirements-lock.txt
+paho-mqtt>=2.0,<3
+numpy>=1.26
+pandas>=2.1
+matplotlib>=3.8
+PyYAML>=6.0
+pytest>=8.0
+jsonschema>=4.20

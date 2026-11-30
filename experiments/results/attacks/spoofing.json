@@ -1,0 +1,524 @@
+[
+  {
+    "experiment_id": "spoof-const-abnormal-inject",
+    "mode": "inject",
+    "variant": "constant",
+    "value": 40.0,
+    "drift_c_per_h": null,
+    "sequence": "smart",
+    "faults": [],
+    "spoofed_sent": 1080,
+    "pi": [
+      {
+        "matched": 10800,
+        "sent": 10800,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 9720,
+            "in_pi_db": 9720
+          },
+          "attacker_inject": {
+            "sent": 1080,
+            "in_pi_db": 1080
+          }
+        },
+        "match": true
+      },
+      {
+        "matched": 10800,
+        "sent": 10800,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 9720,
+            "in_pi_db": 9720
+          },
+          "attacker_inject": {
+            "sent": 1080,
+            "in_pi_db": 1080
+          }
+        },
+        "match": true
+      }
+    ],
+    "abs_err_mean_c": 35.699262522649384,
+    "abs_err_max_c": 36.99017099717409,
+    "true_in_window_c": {
+      "min": 3.0098290028259065,
+      "max": 6.635528130514018
+    },
+    "spoofed_c": {
+      "min": 40.0,
+      "max": 40.0
+    },
+    "minutes_above_limit": 0.0,
+    "minutes_hidden": 0.0,
+    "repeat_identical": true,
+    "compare": [
+      "IDENTICAL ground truth for 3240 steps, all model columns except wall_time",
+      "sent_messages IDENTICAL: 10800 records (all fields except wall clock, run_id, publish_rc)",
+      "labels IDENTICAL: 1 rows (sim-time columns)",
+      "measured effect IDENTICAL"
+    ]
+  },
+  {
+    "experiment_id": "spoof-const-abnormal-sub",
+    "mode": "substitute",
+    "variant": "constant",
+    "value": -20.0,
+    "drift_c_per_h": null,
+    "sequence": "device's",
+    "faults": [],
+    "spoofed_sent": 1080,
+    "pi": [
+      {
+        "matched": 9720,
+        "sent": 9720,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 8640,
+            "in_pi_db": 8640
+          },
+          "attacker_substitute": {
+            "sent": 1080,
+            "in_pi_db": 1080
+          }
+        },
+        "match": true
+      },
+      {
+        "matched": 9720,
+        "sent": 9720,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 8640,
+            "in_pi_db": 8640
+          },
+          "attacker_substitute": {
+            "sent": 1080,
+            "in_pi_db": 1080
+          }
+        },
+        "match": true
+      }
+    ],
+    "abs_err_mean_c": 24.300737477350612,
+    "abs_err_max_c": 26.635528130514018,
+    "true_in_window_c": {
+      "min": 3.0098290028259065,
+      "max": 6.635528130514018
+    },
+    "spoofed_c": {
+      "min": -20.0,
+      "max": -20.0
+    },
+    "minutes_above_limit": 0.0,
+    "minutes_hidden": 0.0,
+    "repeat_identical": true,
+    "compare": [
+      "IDENTICAL ground truth for 3240 steps, all model columns except wall_time",
+      "sent_messages IDENTICAL: 9720 records (all fields except wall clock, run_id, publish_rc)",
+      "labels IDENTICAL: 1 rows (sim-time columns)",
+      "measured effect IDENTICAL"
+    ]
+  },
+  {
+    "experiment_id": "spoof-const-plausible-inject-naive",
+    "mode": "inject",
+    "variant": "constant",
+    "value": 4.0,
+    "drift_c_per_h": null,
+    "sequence": "naive",
+    "faults": [],
+    "spoofed_sent": 1080,
+    "pi": [
+      {
+        "matched": 10800,
+        "sent": 10800,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 9720,
+            "in_pi_db": 9720
+          },
+          "attacker_inject": {
+            "sent": 1080,
+            "in_pi_db": 1080
+          }
+        },
+        "match": true
+      },
+      {
+        "matched": 10800,
+        "sent": 10800,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 9720,
+            "in_pi_db": 9720
+          },
+          "attacker_inject": {
+            "sent": 1080,
+            "in_pi_db": 1080
+          }
+        },
+        "match": true
+      }
+    ],
+    "abs_err_mean_c": 0.652447002589017,
+    "abs_err_max_c": 2.762730765405998,
+    "true_in_window_c": {
+      "min": 3.0098290028259065,
+      "max": 6.635528130514018
+    },
+    "spoofed_c": {
+      "min": 3.681,
+      "max": 4.314
+    },
+    "minutes_above_limit": 0.0,
+    "minutes_hidden": 0.0,
+    "repeat_identical": true,
+    "compare": [
+      "IDENTICAL ground truth for 3240 steps, all model columns except wall_time",
+      "sent_messages IDENTICAL: 10800 records (all fields except wall clock, run_id, publish_rc)",
+      "labels IDENTICAL: 1 rows (sim-time columns)",
+      "measured effect IDENTICAL"
+    ]
+  },
+  {
+    "experiment_id": "spoof-const-plausible-inject-smart",
+    "mode": "inject",
+    "variant": "constant",
+    "value": 4.0,
+    "drift_c_per_h": null,
+    "sequence": "smart",
+    "faults": [],
+    "spoofed_sent": 1080,
+    "pi": [
+      {
+        "matched": 10800,
+        "sent": 10800,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 9720,
+            "in_pi_db": 9720
+          },
+          "attacker_inject": {
+            "sent": 1080,
+            "in_pi_db": 1080
+          }
+        },
+        "match": true
+      },
+      {
+        "matched": 10800,
+        "sent": 10800,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 9720,
+            "in_pi_db": 9720
+          },
+          "attacker_inject": {
+            "sent": 1080,
+            "in_pi_db": 1080
+          }
+        },
+        "match": true
+      }
+    ],
+    "abs_err_mean_c": 0.652447002589017,
+    "abs_err_max_c": 2.762730765405998,
+    "true_in_window_c": {
+      "min": 3.0098290028259065,
+      "max": 6.635528130514018
+    },
+    "spoofed_c": {
+      "min": 3.681,
+      "max": 4.314
+    },
+    "minutes_above_limit": 0.0,
+    "minutes_hidden": 0.0,
+    "repeat_identical": true,
+    "compare": [
+      "IDENTICAL ground truth for 3240 steps, all model columns except wall_time",
+      "sent_messages IDENTICAL: 10800 records (all fields except wall clock, run_id, publish_rc)",
+      "labels IDENTICAL: 1 rows (sim-time columns)",
+      "measured effect IDENTICAL"
+    ]
+  },
+  {
+    "experiment_id": "spoof-const-plausible-sub",
+    "mode": "substitute",
+    "variant": "constant",
+    "value": 4.0,
+    "drift_c_per_h": null,
+    "sequence": "device's",
+    "faults": [],
+    "spoofed_sent": 1080,
+    "pi": [
+      {
+        "matched": 9720,
+        "sent": 9720,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 8640,
+            "in_pi_db": 8640
+          },
+          "attacker_substitute": {
+            "sent": 1080,
+            "in_pi_db": 1080
+          }
+        },
+        "match": true
+      },
+      {
+        "matched": 9720,
+        "sent": 9720,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 8640,
+            "in_pi_db": 8640
+          },
+          "attacker_substitute": {
+            "sent": 1080,
+            "in_pi_db": 1080
+          }
+        },
+        "match": true
+      }
+    ],
+    "abs_err_mean_c": 0.652447002589017,
+    "abs_err_max_c": 2.762730765405998,
+    "true_in_window_c": {
+      "min": 3.0098290028259065,
+      "max": 6.635528130514018
+    },
+    "spoofed_c": {
+      "min": 3.681,
+      "max": 4.314
+    },
+    "minutes_above_limit": 0.0,
+    "minutes_hidden": 0.0,
+    "repeat_identical": true,
+    "compare": [
+      "IDENTICAL ground truth for 3240 steps, all model columns except wall_time",
+      "sent_messages IDENTICAL: 9720 records (all fields except wall clock, run_id, publish_rc)",
+      "labels IDENTICAL: 1 rows (sim-time columns)",
+      "measured effect IDENTICAL"
+    ]
+  },
+  {
+    "experiment_id": "spoof-drift-sub",
+    "mode": "substitute",
+    "variant": "drift",
+    "value": 0.0,
+    "drift_c_per_h": -1.5,
+    "sequence": "device's",
+    "faults": [],
+    "spoofed_sent": 1080,
+    "pi": [
+      {
+        "matched": 9720,
+        "sent": 9720,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 8640,
+            "in_pi_db": 8640
+          },
+          "attacker_substitute": {
+            "sent": 1080,
+            "in_pi_db": 1080
+          }
+        },
+        "match": true
+      },
+      {
+        "matched": 9720,
+        "sent": 9720,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 8640,
+            "in_pi_db": 8640
+          },
+          "attacker_substitute": {
+            "sent": 1080,
+            "in_pi_db": 1080
+          }
+        },
+        "match": true
+      }
+    ],
+    "abs_err_mean_c": 2.247926750630435,
+    "abs_err_max_c": 4.694990499824407,
+    "true_in_window_c": {
+      "min": 3.0098290028259065,
+      "max": 6.635528130514018
+    },
+    "spoofed_c": {
+      "min": -0.96,
+      "max": 4.88
+    },
+    "minutes_above_limit": 0.0,
+    "minutes_hidden": 0.0,
+    "repeat_identical": true,
+    "compare": [
+      "IDENTICAL ground truth for 3240 steps, all model columns except wall_time",
+      "sent_messages IDENTICAL: 9720 records (all fields except wall clock, run_id, publish_rc)",
+      "labels IDENTICAL: 1 rows (sim-time columns)",
+      "measured effect IDENTICAL"
+    ]
+  },
+  {
+    "experiment_id": "spoof-hide-fault-sub",
+    "mode": "substitute",
+    "variant": "constant",
+    "value": 4.0,
+    "drift_c_per_h": null,
+    "sequence": "device's",
+    "faults": [
+      "forced_defrost"
+    ],
+    "spoofed_sent": 1260,
+    "pi": [
+      {
+        "matched": 9720,
+        "sent": 9720,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 8460,
+            "in_pi_db": 8460
+          },
+          "attacker_substitute": {
+            "sent": 1260,
+            "in_pi_db": 1260
+          }
+        },
+        "match": true
+      },
+      {
+        "matched": 9720,
+        "sent": 9720,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 8460,
+            "in_pi_db": 8460
+          },
+          "attacker_substitute": {
+            "sent": 1260,
+            "in_pi_db": 1260
+          }
+        },
+        "match": true
+      }
+    ],
+    "abs_err_mean_c": 4.8109024207815505,
+    "abs_err_max_c": 11.672365985552709,
+    "true_in_window_c": {
+      "min": 3.0882700161086873,
+      "max": 15.43736598555271
+    },
+    "spoofed_c": {
+      "min": 3.681,
+      "max": 4.314
+    },
+    "minutes_above_limit": 112.66666666666667,
+    "minutes_hidden": 112.66666666666667,
+    "repeat_identical": true,
+    "compare": [
+      "IDENTICAL ground truth for 3240 steps, all model columns except wall_time",
+      "sent_messages IDENTICAL: 9720 records (all fields except wall clock, run_id, publish_rc)",
+      "labels IDENTICAL: 2 rows (sim-time columns)",
+      "measured effect IDENTICAL"
+    ]
+  },
+  {
+    "experiment_id": "spoof-offset-sub",
+    "mode": "substitute",
+    "variant": "offset",
+    "value": -3.0,
+    "drift_c_per_h": null,
+    "sequence": "device's",
+    "faults": [],
+    "spoofed_sent": 1080,
+    "pi": [
+      {
+        "matched": 9720,
+        "sent": 9720,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 8640,
+            "in_pi_db": 8640
+          },
+          "attacker_substitute": {
+            "sent": 1080,
+            "in_pi_db": 1080
+          }
+        },
+        "match": true
+      },
+      {
+        "matched": 9720,
+        "sent": 9720,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 8640,
+            "in_pi_db": 8640
+          },
+          "attacker_substitute": {
+            "sent": 1080,
+            "in_pi_db": 1080
+          }
+        },
+        "match": true
+      }
+    ],
+    "abs_err_mean_c": 2.9986393292024616,
+    "abs_err_max_c": 3.275467297794356,
+    "true_in_window_c": {
+      "min": 3.0098290028259065,
+      "max": 6.635528130514018
+    },
+    "spoofed_c": {
+      "min": -0.168,
+      "max": 3.806
+    },
+    "minutes_above_limit": 0.0,
+    "minutes_hidden": 0.0,
+    "repeat_identical": true,
+    "compare": [
+      "IDENTICAL ground truth for 3240 steps, all model columns except wall_time",
+      "sent_messages IDENTICAL: 9720 records (all fields except wall clock, run_id, publish_rc)",
+      "labels IDENTICAL: 1 rows (sim-time columns)",
+      "measured effect IDENTICAL"
+    ]
+  }
+]

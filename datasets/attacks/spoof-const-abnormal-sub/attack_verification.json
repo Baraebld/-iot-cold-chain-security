@@ -1,0 +1,85 @@
+{
+  "verified_utc": "2026-11-30T18:49:27.872Z",
+  "data_origin": "simulated",
+  "effect": {
+    "window_steps": [
+      1800,
+      2879
+    ],
+    "window_sim_s": [
+      18000.0,
+      28800.0
+    ],
+    "mode": "substitute",
+    "spoofed_messages_sent": 1080,
+    "legit_primary_messages_in_window": 0,
+    "abs_reported_minus_true_c": {
+      "n": 1080,
+      "mean": 24.300737477350612,
+      "median": 24.235431968844104,
+      "p95": 26.0295079779924,
+      "min": 23.009829002825906,
+      "max": 26.635528130514018
+    },
+    "abs_legit_minus_true_outside_window_c": {
+      "n": 2160,
+      "mean": 0.07906364173395997,
+      "median": 0.06649827795412899,
+      "p95": 0.19666179143726575,
+      "min": 0.00010477622977234091,
+      "max": 0.35521201059810625
+    },
+    "true_temperature_in_window_c": {
+      "min": 3.0098290028259065,
+      "max": 6.635528130514018
+    },
+    "spoofed_values_c": {
+      "min": -20.0,
+      "max": -20.0
+    },
+    "minutes_true_above_limit_in_window": 0.0,
+    "minutes_true_above_limit_hidden_on_primary": 0.0,
+    "cold_chain_limit_c": 8.0,
+    "sequence": {
+      "spoof_first": 1800,
+      "spoof_last": 2879
+    },
+    "devices_in_spoofed_messages": [
+      "fridge01-simulator"
+    ],
+    "scenario_faults": []
+  },
+  "pi_db": {
+    "run_id": "spoof-const-abnormal-sub",
+    "since_pi": "2026-11-30T18:48:45.066Z",
+    "until_pi": "2026-11-30T18:49:53.802Z",
+    "clock_offset_used_s": -2.889924,
+    "sent_published": 9720,
+    "pi_rows": 9720,
+    "matched": 9720,
+    "missing": 0,
+    "extra": 0,
+    "invalid_rows_in_window": 0,
+    "per_source": {
+      "simulator": {
+        "sent": 8640,
+        "in_pi_db": 8640
+      },
+      "attacker_substitute": {
+        "sent": 1080,
+        "in_pi_db": 1080
+      }
+    },
+    "match": true,
+    "export": {
+      "counts": {
+        "primary_temperature": 3240,
+        "controller_telemetry": 3240,
+        "energy": 3240,
+        "invalid_messages": 0
+      },
+      "exported_utc_pc": "2026-11-30T18:49:27.762Z"
+    }
+  },
+  "summary": "1080 spoofed primary messages (substitute); |reported - true| mean 24.301 K, max 26.636 K; true 3.01..6.64 C vs spoofed -20.00..-20.00 C; Pi DB 9720/9720 messages matched, 0 missing, 0 extra"
+}

@@ -1,0 +1,63 @@
+{
+  "run_id": "baseline-002",
+  "data_origin": "simulated",
+  "description": "Normal operation of the SIMULATED refrigerator; no attacks (Part 1).",
+  "attack": null,
+  "started_utc": "2026-11-29T23:52:58.869Z",
+  "duration_sim_s": 172800.0,
+  "dt_s": 10.0,
+  "speedup": 1000.0,
+  "seed": 1002,
+  "reporter": "identity",
+  "device_id": "fridge01-simulator",
+  "mqtt": {
+    "host": "192.168.50.10",
+    "port": 1883,
+    "qos": 1,
+    "user": "simulator",
+    "topics": {
+      "primary": "lab/fridge01/sensors/primary",
+      "controller": "lab/fridge01/ctrl/telemetry",
+      "energy": "lab/fridge01/energy"
+    }
+  },
+  "timestamp_semantics": "payload 'timestamp' = UTC wall-clock publish time; 'sim_time_s' = simulated time",
+  "git": {
+    "commit": "no-commit",
+    "dirty": true,
+    "branch": null,
+    "source_sha256": "1b8c2c567cc9cd09cfbe4f30586293be1b0a1714e87338051df6f7f0bef3a24a"
+  },
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "argv": [
+    "--run-id",
+    "baseline-002",
+    "--config",
+    "C:\\Users\\barae\\OneDrive\\Documents\\IoT Cold-Chain Security\\experiments\\configurations\\baseline\\baseline-002.yaml",
+    "--duration",
+    "48h",
+    "--speedup",
+    "1000",
+    "--out-root",
+    "C:\\Users\\barae\\OneDrive\\Documents\\IoT Cold-Chain Security\\datasets\\baseline",
+    "--overwrite"
+  ],
+  "files": [
+    "ground_truth.csv",
+    "published_messages.jsonl",
+    "config/simulation.yaml",
+    "config/default.yaml",
+    "config/params_resolved.json"
+  ],
+  "finished_utc": "2026-11-29T23:55:51.847Z",
+  "completed": true,
+  "steps": 17280,
+  "published": {
+    "primary": 17280,
+    "controller": 17280,
+    "energy": 17280
+  },
+  "acknowledged_total": 51840,
+  "unacknowledged_total": 0
+}

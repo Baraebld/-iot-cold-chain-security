@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "coldchain/reference_temperature.schema.json",
+  "title": "Reference temperature (PHYSICAL ESP32 sensor, Part 3)",
+  "description": "Topic lab/fridge01/sensors/reference. PHYSICAL measurement, not simulated: no run_id requirement and no sim_time_s. boot_id distinguishes ESP32 reboots (sequence restarts at 1). timestamp is null when the ESP32 has no NTP time (time_synced=false). temperature_c is null unless sensor_status is ok.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["device_id", "boot_id", "sequence", "timestamp", "time_synced", "temperature_c", "sensor_status"],
+  "properties": {
+    "device_id":     {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"},
+    "run_id":        {"type": ["string", "null"], "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"},
+    "boot_id":       {"type": "string", "pattern": "^[A-Za-z0-9-]{1,64}$"},
+    "sequence":      {"type": "integer", "minimum": 1},
+    "timestamp":     {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?Z$"},
+    "time_synced":   {"type": "boolean"},
+    "temperature_c": {"type": ["number", "null"], "minimum": -55, "maximum": 125},
+    "sensor_status": {"type": "string", "enum": ["ok", "disconnected", "invalid"]}
+  },
+  "allOf": [
+    {"if": {"properties": {"sensor_status": {"const": "ok"}}}, "then": {"properties": {"temperature_c": {"type": "number"}}}},
+    {"if": {"properties": {"time_synced": {"const": true}}}, "then": {"properties": {"timestamp": {"type": "string"}}}}
+  ]
+}

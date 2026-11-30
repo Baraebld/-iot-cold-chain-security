@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "coldchain/controller_telemetry.schema.json",
+  "title": "Controller telemetry (SIMULATED)",
+  "description": "Topic lab/fridge01/ctrl/telemetry. REPORTED compressor and defrost-heater state (0 = off, 1 = on).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["device_id", "run_id", "sequence", "timestamp", "sim_time_s", "compressor_reported", "defrost_reported"],
+  "properties": {
+    "device_id":           {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"},
+    "run_id":              {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"},
+    "sequence":            {"type": "integer", "minimum": 1},
+    "timestamp":           {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?Z$"},
+    "sim_time_s":          {"type": "number", "minimum": 0},
+    "compressor_reported": {"type": "integer", "enum": [0, 1]},
+    "defrost_reported":    {"type": "integer", "enum": [0, 1]}
+  }
+}

@@ -1,0 +1,6 @@
+run_id,split,config,duration,speedup,seed,initial_temperature_c,ambient_temperature_c,description
+baseline-001,development,experiments/configurations/baseline/baseline-001.yaml,24h,1000,1001,6.0,22.0,nominal room ambient; 1 sim-day
+baseline-002,development,experiments/configurations/baseline/baseline-002.yaml,48h,1000,1002,8.0,25.0,warm start and warm room (IEC 62552 test ambient); 2 sim-days
+baseline-003,development,experiments/configurations/baseline/baseline-003.yaml,7d,1000,1003,5.0,20.0,long run; cool room; 7 sim-days
+baseline-004,evaluation,experiments/configurations/baseline/baseline-004.yaml,48h,1000,2001,7.0,23.0,HELD OUT for final evaluation - never use for tuning; 2 sim-days
+baseline-005,evaluation,experiments/configurations/baseline/baseline-005.yaml,24h,1000,2002,3.5,21.0,HELD OUT for final evaluation - never use for tuning; cold start; 1 sim-day

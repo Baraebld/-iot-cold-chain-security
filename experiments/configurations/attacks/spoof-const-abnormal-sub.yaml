@@ -1,0 +1,18 @@
+# Task 2.2 - temperature spoofing. SIMULATED. See docs/attack_spoofing.md.
+experiment_id: spoof-const-abnormal-sub
+description: >
+  Simulated MITM replaces every primary reading by an obviously abnormal -20.0 C during 5-8 h.
+simulation:
+  config: experiments/configurations/baseline/baseline-001.yaml
+  seed: 1001
+  duration: 9h
+  speedup: 1000
+attack:
+  type: temperature_spoofing
+  mode: substitute
+  start_offset_s: 18000      # 5 sim-h
+  duration_s: 10800          # until 8 sim-h; covers the scheduled defrost at 6:00-6:20 + recovery
+  target_topics: [primary]
+  params: {variant: constant, value_c: -20.0}
+  expected_effect: >
+    Pi receives only -20.0 C on primary for 5-8 h (schema-valid, physically impossible for this fridge, whose true temperature stays ~3-7 C). |reported - true| ~ 23-28 K. Ground truth unchanged.

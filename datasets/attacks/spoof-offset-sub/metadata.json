@@ -1,0 +1,169 @@
+{
+  "experiment_id": "spoof-offset-sub",
+  "run_id": "spoof-offset-sub",
+  "data_origin": "simulated",
+  "description": "Simulated MITM subtracts 3 K from every real reading during 5-8 h (a 'cooler than it is' bias).",
+  "attack": {
+    "type": "temperature_spoofing",
+    "threat_scenario": "An attacker with the leaked device credential (inject), or on the path between device and broker (substitute, simulated MITM), sends false primary temperature readings. The monitoring system then believes the compartment is fine (or alarming) while the true temperature is different. A plausible constant can hide a real temperature excursion, e.g. a failed or stuck defrost heater, from the cold-chain monitor. An absurd value tests whether the receiver rejects or flags impossible data.",
+    "mode": "substitute",
+    "start_offset_s": 18000.0,
+    "duration_s": 10800.0,
+    "end_offset_s": 28800.0,
+    "target_topics": [
+      "primary"
+    ],
+    "params": {
+      "variant": "offset",
+      "offset_c": -3.0
+    },
+    "expected_effect": "Primary readings on the Pi are exactly 3.000 K below the device's reading (|reported - true| = 3 K +/- sensor noise). Cycles keep their shape (reported 0-2 C instead of 3-5 C); defrost peak shows ~3.9 C instead of ~6.9 C.",
+    "mqtt_user": "simulator (MITM on its connection)"
+  },
+  "expected_effect": "Primary readings on the Pi are exactly 3.000 K below the device's reading (|reported - true| = 3 K +/- sensor noise). Cycles keep their shape (reported 0-2 C instead of 3-5 C); defrost peak shows ~3.9 C instead of ~6.9 C.",
+  "observed_effect": {
+    "status": "measured",
+    "verified_utc": "2026-11-30T19:19:54.227Z",
+    "summary": "1080 spoofed primary messages (substitute); |reported - true| mean 2.999 K, max 3.275 K; true 3.01..6.64 C vs spoofed -0.17..3.81 C; Pi DB 9720/9720 messages matched, 0 missing, 0 extra",
+    "pi_db_match": true,
+    "details": "attack_verification.json"
+  },
+  "simulation": {
+    "config": "experiments/configurations/baseline/baseline-001.yaml",
+    "seed": 1001,
+    "duration_sim_s": 32400.0,
+    "dt_s": 10.0,
+    "speedup": 1000.0,
+    "device_id": "fridge01-simulator"
+  },
+  "mqtt": {
+    "host": "192.168.50.10",
+    "port": 1883,
+    "qos": 1,
+    "simulator_user": "simulator",
+    "attacker_user": null,
+    "topics": {
+      "primary": "lab/fridge01/sensors/primary",
+      "controller": "lab/fridge01/ctrl/telemetry",
+      "energy": "lab/fridge01/energy"
+    }
+  },
+  "experiment_config": {
+    "experiment_id": "spoof-offset-sub",
+    "description": "Simulated MITM subtracts 3 K from every real reading during 5-8 h (a 'cooler than it is' bias).\n",
+    "simulation": {
+      "config": "experiments/configurations/baseline/baseline-001.yaml",
+      "seed": 1001,
+      "duration": "9h",
+      "speedup": 1000
+    },
+    "attack": {
+      "type": "temperature_spoofing",
+      "mode": "substitute",
+      "start_offset_s": 18000,
+      "duration_s": 10800,
+      "target_topics": [
+        "primary"
+      ],
+      "params": {
+        "variant": "offset",
+        "offset_c": -3.0
+      },
+      "expected_effect": "Primary readings on the Pi are exactly 3.000 K below the device's reading (|reported - true| = 3 K +/- sensor noise). Cycles keep their shape (reported 0-2 C instead of 3-5 C); defrost peak shows ~3.9 C instead of ~6.9 C.\n"
+    }
+  },
+  "scenario_faults": [],
+  "started_utc": "2026-11-30T19:19:19.310Z",
+  "timestamp_semantics": "payload 'timestamp' = UTC wall-clock publish time; 'sim_time_s' = simulated time",
+  "git": {
+    "commit": "no-commit",
+    "dirty": true,
+    "branch": null,
+    "source_sha256": "d9a198491c36dbaa75d02e177ff7df816066796d09fca275990d681598bf8dca"
+  },
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "argv": [
+    "spoof-offset-sub",
+    "--run-id",
+    "spoof-offset-sub",
+    "--out-root",
+    "C:\\Users\\barae\\OneDrive\\Documents\\IoT Cold-Chain Security\\datasets\\attacks",
+    "--overwrite",
+    "--log-level",
+    "WARNING"
+  ],
+  "files": [
+    "ground_truth.csv",
+    "sent_messages.jsonl",
+    "labels.csv",
+    "metadata.json",
+    "config/experiment.yaml",
+    "config/simulation.yaml",
+    "config/default.yaml",
+    "config/params_resolved.json"
+  ],
+  "finished_utc": "2026-11-30T19:19:53.015Z",
+  "completed": true,
+  "steps": 3240,
+  "labels": {
+    "experiment_id": "spoof-offset-sub",
+    "run_id": "spoof-offset-sub",
+    "label": "attack",
+    "attack_type": "temperature_spoofing",
+    "mode": "substitute",
+    "target_topics": "primary",
+    "planned_start_sim_s": 18000.0,
+    "planned_end_sim_s": 28800.0,
+    "start_sim_s": 18000.0,
+    "end_sim_s": 28800.0,
+    "first_attacked_step": 1800,
+    "last_attacked_step": 2879,
+    "attacked_steps": 1080,
+    "start_wall_utc": "2026-11-30T19:19:37.360Z",
+    "end_wall_utc": "2026-11-30T19:19:48.158Z",
+    "truncated_by_run_end": false
+  },
+  "fault_labels": [],
+  "messages_published": {
+    "attacker_substitute": {
+      "primary": 1080
+    },
+    "simulator": {
+      "controller": 3240,
+      "energy": 3240,
+      "primary": 2160
+    }
+  },
+  "messages_dropped": 0,
+  "acknowledged": {
+    "simulator": 9720,
+    "attacker": 0
+  },
+  "unacknowledged": {
+    "simulator": 0,
+    "attacker": 0
+  },
+  "clock_offset": {
+    "before": {
+      "measured_utc_pc": "2026-11-30T19:19:19.310Z",
+      "host": "coldpi",
+      "samples": 30,
+      "offset_pi_minus_pc_s": -2.924339,
+      "uncertainty_s": 0.004876,
+      "rtt_min_ms": 9.752,
+      "rtt_median_ms": 10.506,
+      "method": "min-RTT echo over one ssh channel; offset = t_pi - (t0+t1)/2"
+    },
+    "after": {
+      "measured_utc_pc": "2026-11-30T19:19:53.015Z",
+      "host": "coldpi",
+      "samples": 30,
+      "offset_pi_minus_pc_s": -2.928647,
+      "uncertainty_s": 0.004766,
+      "rtt_min_ms": 9.533,
+      "rtt_median_ms": 10.506,
+      "method": "min-RTT echo over one ssh channel; offset = t_pi - (t0+t1)/2"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "run_id": "baseline-004",
+  "since": "2026-11-30T00:04:05.843Z",
+  "until": "2026-11-30T00:10:58.813Z",
+  "counts": {
+    "primary_temperature": 17280,
+    "controller_telemetry": 17280,
+    "energy": 17280,
+    "invalid_messages": 0
+  },
+  "exported_utc_pi": "2026-11-30T00:08:59.777Z",
+  "out_dir": "/home/baraa/coldchain/data/exports/baseline-004",
+  "db": "/home/baraa/coldchain/data/coldchain.db",
+  "exported_utc_pc": "2026-11-30T00:09:01.383Z",
+  "pi_host": "coldpi",
+  "expected_from_published": {
+    "primary_temperature": 17280,
+    "controller_telemetry": 17280,
+    "energy": 17280
+  },
+  "files": [
+    "received_primary_temperature.csv",
+    "received_controller_telemetry.csv",
+    "received_energy.csv",
+    "received_invalid_messages.csv"
+  ],
+  "filter": "run_id = run_metadata.run_id AND receive_time BETWEEN since AND until"
+}
