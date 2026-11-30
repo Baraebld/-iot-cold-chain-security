@@ -1,5 +1,5 @@
 {
-  "verified_utc": "2026-11-30T19:48:54.445Z",
+  "verified_utc": "2026-11-30T20:30:39.592Z",
   "data_origin": "simulated",
   "effect": {
     "window_steps": [
@@ -62,17 +62,17 @@
         "first_attacked_step": "721",
         "last_attacked_step": "1260",
         "attacked_steps": "540",
-        "start_wall_utc": "2026-11-30T19:48:37.624Z",
-        "end_wall_utc": "2026-11-30T19:48:43.013Z",
+        "start_wall_utc": "2026-11-30T20:30:22.762Z",
+        "end_wall_utc": "2026-11-30T20:30:28.153Z",
         "truncated_by_run_end": "False"
       }
     ]
   },
   "pi_db": {
     "run_id": "replay-refreshed",
-    "since_pi": "2026-11-30T19:48:22.394Z",
-    "until_pi": "2026-11-30T19:49:20.351Z",
-    "clock_offset_used_s": -2.952552,
+    "since_pi": "2026-11-30T20:30:07.348Z",
+    "until_pi": "2026-11-30T20:31:05.472Z",
+    "clock_offset_used_s": -2.972353,
     "sent_published": 6480,
     "pi_rows": 6480,
     "matched": 6480,
@@ -101,7 +101,7 @@
           "energy": 2160,
           "invalid_messages": 0
         },
-        "exported_utc_pc": "2026-11-30T19:48:54.367Z"
+        "exported_utc_pc": "2026-11-30T20:30:39.507Z"
       }
     }
   },
@@ -169,25 +169,25 @@
       "replayed_rows_in_pi_db": 1260,
       "replayed_age_h": {
         "n": 1260,
-        "min": -1.5133333333333332e-06,
-        "median": -1.2355555555555555e-06,
-        "max": 0.00015404222222222225
+        "min": -1.568611111111111e-06,
+        "median": -1.2908333333333334e-06,
+        "max": 0.00014259805555555554
       },
       "live_age_s": {
         "n": 900,
-        "min": -0.005448,
-        "median": -0.004448,
-        "max": 0.496552
+        "min": -0.005647,
+        "median": -0.004647,
+        "max": 0.118353
       },
       "replayed_run_ids": {
         "replay-refreshed": 1260
       },
       "replayed_rows_repeating_earlier_db_rows": 0,
       "history": {},
-      "replayed_receive_span_s": 12.594,
+      "replayed_receive_span_s": 12.593,
       "replayed_timestamps_utc": [
-        "2026-11-30T19:48:35.809Z",
-        "2026-11-30T19:48:48.404Z"
+        "2026-11-30T20:30:20.951Z",
+        "2026-11-30T20:30:33.544Z"
       ],
       "own_run_id_rows": 2160,
       "own_run_id_duplicate_sequences": 0,

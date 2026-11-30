@@ -16,3 +16,6 @@ attack:
   params: {variant: constant, value_c: -20.0}
   expected_effect: >
     Pi receives only -20.0 C on primary for 5-8 h (schema-valid, physically impossible for this fridge, whose true temperature stays ~3-7 C). |reported - true| ~ 23-28 K. Ground truth unchanged.
+dataset:
+  split: development
+  control: control-001   # same simulation config, seed and faults (Task 2.5)

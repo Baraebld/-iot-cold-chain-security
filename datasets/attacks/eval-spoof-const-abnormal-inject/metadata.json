@@ -1,0 +1,226 @@
+{
+  "experiment_id": "eval-spoof-const-abnormal-inject",
+  "run_id": "eval-spoof-const-abnormal-inject",
+  "data_origin": "simulated",
+  "description": "HELD OUT for final evaluation - never use for tuning. Leaked credential injects an abnormal 30.0 C next to every real reading 1:00-2:00 (smart sequence numbers).",
+  "attack": {
+    "type": "temperature_spoofing",
+    "threat_scenario": "An attacker with the leaked device credential (inject), or on the path between device and broker (substitute, simulated MITM), sends false primary temperature readings. The monitoring system then believes the compartment is fine (or alarming) while the true temperature is different. A plausible constant can hide a real temperature excursion, e.g. a failed or stuck defrost heater, from the cold-chain monitor. An absurd value tests whether the receiver rejects or flags impossible data.",
+    "mode": "inject",
+    "start_offset_s": 3600.0,
+    "duration_s": 3600.0,
+    "end_offset_s": 7200.0,
+    "target_topics": [
+      "primary"
+    ],
+    "params": {
+      "variant": "constant",
+      "value_c": 30.0,
+      "sequence": "smart",
+      "device_id": "copy"
+    },
+    "expected_effect": "360 extra schema-valid 30.0 C messages, each duplicating the device's sequence number; ground truth unchanged.",
+    "mqtt_user": "attacker"
+  },
+  "expected_effect": "360 extra schema-valid 30.0 C messages, each duplicating the device's sequence number; ground truth unchanged.",
+  "observed_effect": {
+    "status": "verified",
+    "verified_utc": "2026-11-30T20:48:38.919Z",
+    "by": "pc/analysis/verify_attacks.py",
+    "checks_passed": true,
+    "summary": "360 attacked steps, 360 attacker messages (attacker_inject); device-path primary - true: mean 0.08 / max 0.38 K; true 3.01-4.88 C in the window, 0 min > 8 C, 0 min of it hidden on the device path; ground truth == control (3240 steps)",
+    "attack_specific": null,
+    "measured": {
+      "attack_window_sim_h": [
+        1.0,
+        2.0
+      ],
+      "attacked_steps": 360,
+      "attacker_messages": {
+        "attacker_inject": 360
+      },
+      "true_temperature_in_window_c": {
+        "min": 3.006,
+        "max": 4.878
+      },
+      "minutes_true_above_8c_in_window": 0.0,
+      "minutes_true_above_8c_hidden_on_primary": 0.0,
+      "device_path_primary_minus_true_abs_c": {
+        "mean": 0.078,
+        "max": 0.376
+      },
+      "device_path_mismatch_steps_in_window": {
+        "reported_temperature_c": 0,
+        "reported_compressor": 0,
+        "reported_defrost": 0,
+        "reported_power_w": 0,
+        "reported_energy_wh_cumulative": 0
+      },
+      "ground_truth_vs_control": {
+        "compared_steps": 3240,
+        "steps_differing_from_control": 0,
+        "first_differing_step": null
+      },
+      "pi_db": {
+        "matched": 10080,
+        "sent_published": 10080,
+        "missing": 0,
+        "extra": 0
+      }
+    },
+    "plot": "experiments/results/attacks/plots/eval-spoof-const-abnormal-inject.png",
+    "details": "attack_verification.json"
+  },
+  "simulation": {
+    "config": "experiments/configurations/baseline/baseline-005.yaml",
+    "seed": 2002,
+    "duration_sim_s": 32400.0,
+    "dt_s": 10.0,
+    "speedup": 1000.0,
+    "device_id": "fridge01-simulator"
+  },
+  "mqtt": {
+    "host": "192.168.50.10",
+    "port": 1883,
+    "qos": 1,
+    "simulator_user": "simulator",
+    "attacker_user": "attacker",
+    "topics": {
+      "primary": "lab/fridge01/sensors/primary",
+      "controller": "lab/fridge01/ctrl/telemetry",
+      "energy": "lab/fridge01/energy"
+    }
+  },
+  "experiment_config": {
+    "experiment_id": "eval-spoof-const-abnormal-inject",
+    "description": "HELD OUT for final evaluation - never use for tuning. Leaked credential injects an abnormal 30.0 C next to every real reading 1:00-2:00 (smart sequence numbers).\n",
+    "simulation": {
+      "config": "experiments/configurations/baseline/baseline-005.yaml",
+      "duration": "9h",
+      "speedup": 1000
+    },
+    "attack": {
+      "type": "temperature_spoofing",
+      "mode": "inject",
+      "start_offset_s": 3600,
+      "duration_s": 3600,
+      "target_topics": [
+        "primary"
+      ],
+      "params": {
+        "variant": "constant",
+        "value_c": 30.0,
+        "sequence": "smart",
+        "device_id": "copy"
+      },
+      "expected_effect": "360 extra schema-valid 30.0 C messages, each duplicating the device's sequence number; ground truth unchanged.\n"
+    },
+    "dataset": {
+      "split": "evaluation",
+      "control": "control-eval-005"
+    }
+  },
+  "ground_truth_modified": false,
+  "ground_truth_modification": null,
+  "scenario_faults": [],
+  "started_utc": "2026-11-30T20:42:46.969Z",
+  "timestamp_semantics": "payload 'timestamp' = UTC wall-clock publish time; 'sim_time_s' = simulated time",
+  "git": {
+    "commit": "4abd44dffc819dec2a419da4f52dea523fb8c6a1",
+    "dirty": true,
+    "branch": "main",
+    "source_sha256": "d9a198491c36dbaa75d02e177ff7df816066796d09fca275990d681598bf8dca"
+  },
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "argv": [
+    "eval-spoof-const-abnormal-inject",
+    "--run-id",
+    "eval-spoof-const-abnormal-inject",
+    "--out-root",
+    "C:\\Users\\barae\\OneDrive\\Documents\\IoT Cold-Chain Security\\datasets\\attacks",
+    "--overwrite",
+    "--log-level",
+    "WARNING"
+  ],
+  "files": [
+    "ground_truth.csv",
+    "sent_messages.jsonl",
+    "labels.csv",
+    "metadata.json",
+    "config/experiment.yaml",
+    "config/simulation.yaml",
+    "config/default.yaml",
+    "config/params_resolved.json"
+  ],
+  "finished_utc": "2026-11-30T20:43:20.949Z",
+  "completed": true,
+  "steps": 3240,
+  "labels": {
+    "experiment_id": "eval-spoof-const-abnormal-inject",
+    "run_id": "eval-spoof-const-abnormal-inject",
+    "label": "attack",
+    "attack_type": "temperature_spoofing",
+    "mode": "inject",
+    "target_topics": "primary",
+    "planned_start_sim_s": 3600.0,
+    "planned_end_sim_s": 7200.0,
+    "start_sim_s": 3600.0,
+    "end_sim_s": 7200.0,
+    "first_attacked_step": 360,
+    "last_attacked_step": 719,
+    "attacked_steps": 360,
+    "start_wall_utc": "2026-11-30T20:42:50.888Z",
+    "end_wall_utc": "2026-11-30T20:42:54.499Z",
+    "truncated_by_run_end": false
+  },
+  "fault_labels": [],
+  "ground_truth_override_labels": [],
+  "messages_published": {
+    "attacker_inject": {
+      "primary": 360
+    },
+    "simulator": {
+      "controller": 3240,
+      "energy": 3240,
+      "primary": 3240
+    }
+  },
+  "messages_dropped": 0,
+  "acknowledged": {
+    "simulator": 9720,
+    "attacker": 360
+  },
+  "unacknowledged": {
+    "simulator": 0,
+    "attacker": 0
+  },
+  "clock_offset": {
+    "before": {
+      "measured_utc_pc": "2026-11-30T20:42:46.969Z",
+      "host": "coldpi",
+      "samples": 30,
+      "offset_pi_minus_pc_s": -2.983029,
+      "uncertainty_s": 0.004756,
+      "rtt_min_ms": 9.512,
+      "rtt_median_ms": 11.03,
+      "method": "min-RTT echo over one ssh channel; offset = t_pi - (t0+t1)/2"
+    },
+    "after": {
+      "measured_utc_pc": "2026-11-30T20:43:20.949Z",
+      "host": "coldpi",
+      "samples": 30,
+      "offset_pi_minus_pc_s": -2.983255,
+      "uncertainty_s": 0.005002,
+      "rtt_min_ms": 10.003,
+      "rtt_median_ms": 11.03,
+      "method": "min-RTT echo over one ssh channel; offset = t_pi - (t0+t1)/2"
+    }
+  },
+  "dataset": {
+    "split": "evaluation",
+    "role": "attack",
+    "control": "control-eval-005",
+    "baseline": null
+  }
+}

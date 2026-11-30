@@ -1,5 +1,5 @@
 {
-  "verified_utc": "2026-11-30T19:19:54.227Z",
+  "verified_utc": "2026-11-30T20:29:36.549Z",
   "data_origin": "simulated",
   "effect": {
     "window_steps": [
@@ -51,9 +51,9 @@
   },
   "pi_db": {
     "run_id": "spoof-offset-sub",
-    "since_pi": "2026-11-30T19:19:11.385Z",
-    "until_pi": "2026-11-30T19:20:20.090Z",
-    "clock_offset_used_s": -2.924339,
+    "since_pi": "2026-11-30T20:28:53.438Z",
+    "until_pi": "2026-11-30T20:30:02.323Z",
+    "clock_offset_used_s": -2.971067,
     "sent_published": 9720,
     "pi_rows": 9720,
     "matched": 9720,
@@ -70,16 +70,21 @@
         "in_pi_db": 1080
       }
     },
+    "run_ids_published": {
+      "spoof-offset-sub": 9720
+    },
     "match": true,
     "export": {
-      "counts": {
-        "primary_temperature": 3240,
-        "controller_telemetry": 3240,
-        "energy": 3240,
-        "invalid_messages": 0
-      },
-      "exported_utc_pc": "2026-11-30T19:19:54.096Z"
+      "spoof-offset-sub": {
+        "counts": {
+          "primary_temperature": 3240,
+          "controller_telemetry": 3240,
+          "energy": 3240,
+          "invalid_messages": 0
+        },
+        "exported_utc_pc": "2026-11-30T20:29:36.378Z"
+      }
     }
   },
-  "summary": "1080 spoofed primary messages (substitute); |reported - true| mean 2.999 K, max 3.275 K; true 3.01..6.64 C vs spoofed -0.17..3.81 C; Pi DB 9720/9720 messages matched, 0 missing, 0 extra"
+  "summary": "1080 attacker-produced primary messages (substitute); |reported - true| mean 2.999 K, max 3.275 K; true 3.01..6.64 C vs spoofed -0.17..3.81 C; Pi DB 9720/9720 messages matched, 0 missing, 0 extra"
 }

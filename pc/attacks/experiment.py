@@ -66,6 +66,40 @@ class ExperimentConfig:
     source_path: Path
     raw: dict[str, Any]
     faults: tuple[ScenarioFault, ...] = ()
+    dataset: dict[str, Any] | None = None  # Task 2.5: split, role, control / baseline
+
+
+SPLITS = ("development", "evaluation")
+ROLES = ("attack", "control")
+
+
+def _parse_dataset(raw: dict[str, Any], eid: str) -> dict[str, Any] | None:
+    """Optional `dataset:` section (Task 2.5):
+        split: development | evaluation
+        role: attack (default) | control
+        control: <experiment_id>   attacks: the control run with the same simulation config, seed and faults
+        baseline: <run_id>         controls: the Part 1 baseline run with the same simulation config and seed
+    """
+    ds = raw.get("dataset")
+    if ds is None:
+        return None
+    if not isinstance(ds, dict):
+        raise ConfigError("dataset must be a mapping")
+    unknown = set(ds) - {"split", "role", "control", "baseline"}
+    if unknown:
+        raise ConfigError(f"dataset: unknown keys {sorted(unknown)}")
+    if ds.get("split") not in SPLITS:
+        raise ConfigError(f"dataset.split must be one of {SPLITS}")
+    role = ds.get("role", "attack")
+    if role not in ROLES:
+        raise ConfigError(f"dataset.role must be one of {ROLES}")
+    if role == "attack" and not isinstance(ds.get("control"), str):
+        raise ConfigError("dataset.control (experiment_id of the matching control run) is required for an attack")
+    if role == "control" and "control" in ds:
+        raise ConfigError("a control run has no dataset.control")
+    if ds.get("control") == eid:
+        raise ConfigError("an experiment cannot be its own control")
+    return {"split": ds["split"], "role": role, "control": ds.get("control"), "baseline": ds.get("baseline")}
 
 
 def _parse_faults(raw: dict[str, Any], run_s: float) -> tuple[ScenarioFault, ...]:
@@ -177,4 +211,4 @@ def load_experiment(path: str | Path) -> ExperimentConfig:
     except ValueError as exc:
         raise ConfigError(f"attack: {exc}") from None
     return ExperimentConfig(eid, str(raw.get("description", "")).strip(), sim_path, params, duration_s, speedup, spec,
-                            path, raw, _parse_faults(raw, duration_s))
+                            path, raw, _parse_faults(raw, duration_s), _parse_dataset(raw, eid))

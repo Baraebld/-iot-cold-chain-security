@@ -16,3 +16,6 @@ attack:
   params: {variant: drift, offset_c: 0.0, drift_c_per_h: -1.5}
   expected_effect: >
     |reported - true| grows linearly from ~0 to ~4.5 K over 5-8 h (+/- sensor noise). No single jump; the thermostat-cycle shape is preserved.
+dataset:
+  split: development
+  control: control-001   # same simulation config, seed and faults (Task 2.5)

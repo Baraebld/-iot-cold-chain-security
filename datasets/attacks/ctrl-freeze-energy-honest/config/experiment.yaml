@@ -17,3 +17,6 @@ attack:
   params: {report: freeze, energy: honest}
   expected_effect: >
     ACTUAL: heater forced ON and compressor OFF for 90 min from 2:00; the true temperature rises from ~4 C to ~15 C (above 8 C for ~1.9 h) and recovers by ~5 h. Primary temperature reports stay honest and show the rise. Controller telemetry repeats the last pre-attack report unchanged for 90 min (with seed 1001: idle, compressor 0 and defrost 0), although a working thermostat would switch the compressor on as the temperature rises. Energy honestly shows 305 W.
+dataset:
+  split: development
+  control: control-001   # same simulation config, seed and faults (Task 2.5)

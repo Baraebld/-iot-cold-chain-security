@@ -16,3 +16,6 @@ attack:
   params: {variant: constant, value_c: 4.0, noise_std_c: 0.1}
   expected_effect: >
     Pi receives ONLY ~4.0 C on primary for 5-8 h (no duplicates, sequence continuous). The defrost peak (~6.9 C true) is invisible on primary; controller and energy still show the defrost. |reported - true| up to ~3 K.
+dataset:
+  split: development
+  control: control-001   # same simulation config, seed and faults (Task 2.5)

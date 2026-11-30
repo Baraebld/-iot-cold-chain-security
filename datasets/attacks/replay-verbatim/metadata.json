@@ -54,10 +54,51 @@
   },
   "expected_effect": "Pi receives 1260 extra primary messages within about a second, all with run_id baseline-001, device fridge01-simulator, timestamps ~hours older than their receive time, sim_time_s 1800-14390 and sequences 180-1439 that already exist in the DB for baseline-001 (repeated). Values are normal cycling (3-5 C) and differ from the current truth. The device's own messages are unaffected; ground truth unchanged.",
   "observed_effect": {
-    "status": "measured",
-    "verified_utc": "2026-11-30T19:46:56.232Z",
-    "summary": "1260 attacker-produced primary messages (inject); |reported - true| mean 0.729 K, max 1.794 K; true 3.99..4.84 C vs spoofed 2.88..5.12 C; Pi DB 7740/7740 messages matched, 0 missing, 0 extra; replay verbatim of cap-baseline001-primary-0030-0400: 1260/1260 byte-identical to the capture, in capture order; run_id(s) baseline-001; payload sim_time_s 1800-14390 sent at sim 5400-5400; up to 1260 msg/step; Pi DB: 1260 replayed rows, timestamp age 19.92-19.92 h (live -0.00 s), 1260 repeat earlier (run_id, sequence) rows, own run_id: 0 duplicate seq, in order True",
-    "pi_db_match": true,
+    "status": "verified",
+    "verified_utc": "2026-11-30T20:48:22.644Z",
+    "by": "pc/analysis/verify_attacks.py",
+    "checks_passed": true,
+    "summary": "60 attacked steps, 1260 attacker messages (attacker_inject); device-path primary - true: mean 0.09 / max 0.22 K; true 3.99-4.84 C in the window, 0 min > 8 C, 0 min of it hidden on the device path; ground truth == control (2160 steps)",
+    "attack_specific": "replay verbatim of cap-baseline001-primary-0030-0400: 1260/1260 byte-identical to the capture, in capture order; run_id(s) baseline-001; payload sim_time_s 1800-14390 sent at sim 5400-5400; up to 1260 msg/step; Pi DB: 1260 replayed rows, timestamp age 20.67-20.68 h (live -0.00 s), 1260 repeat earlier (run_id, sequence) rows, own run_id: 0 duplicate seq, in order True",
+    "measured": {
+      "attack_window_sim_h": [
+        1.5,
+        1.6666666666666667
+      ],
+      "attacked_steps": 60,
+      "attacker_messages": {
+        "attacker_inject": 1260
+      },
+      "true_temperature_in_window_c": {
+        "min": 3.991,
+        "max": 4.84
+      },
+      "minutes_true_above_8c_in_window": 0.0,
+      "minutes_true_above_8c_hidden_on_primary": 0.0,
+      "device_path_primary_minus_true_abs_c": {
+        "mean": 0.089,
+        "max": 0.222
+      },
+      "device_path_mismatch_steps_in_window": {
+        "reported_temperature_c": 0,
+        "reported_compressor": 0,
+        "reported_defrost": 0,
+        "reported_power_w": 0,
+        "reported_energy_wh_cumulative": 0
+      },
+      "ground_truth_vs_control": {
+        "compared_steps": 2160,
+        "steps_differing_from_control": 0,
+        "first_differing_step": null
+      },
+      "pi_db": {
+        "matched": 7740,
+        "sent_published": 7740,
+        "missing": 0,
+        "extra": 0
+      }
+    },
+    "plot": "experiments/results/attacks/plots/replay-verbatim.png",
     "details": "attack_verification.json"
   },
   "simulation": {
@@ -112,8 +153,14 @@
         "variant": "verbatim"
       },
       "expected_effect": "Pi receives 1260 extra primary messages within about a second, all with run_id baseline-001, device fridge01-simulator, timestamps ~hours older than their receive time, sim_time_s 1800-14390 and sequences 180-1439 that already exist in the DB for baseline-001 (repeated). Values are normal cycling (3-5 C) and differ from the current truth. The device's own messages are unaffected; ground truth unchanged.\n"
+    },
+    "dataset": {
+      "split": "development",
+      "control": "control-fault-001"
     }
   },
+  "ground_truth_modified": false,
+  "ground_truth_modification": null,
   "scenario_faults": [
     {
       "type": "forced_defrost",
@@ -122,10 +169,10 @@
       "description": "Defrost heater stuck ON for 90 min (failed defrost termination), compressor forced off. A PHYSICAL fault in the simulated appliance, not caused by the attacker; true temperature rises to ~15 C."
     }
   ],
-  "started_utc": "2026-11-30T19:46:31.398Z",
+  "started_utc": "2026-11-30T20:32:03.285Z",
   "timestamp_semantics": "payload 'timestamp' = UTC wall-clock publish time; 'sim_time_s' = simulated time",
   "git": {
-    "commit": "93bb3a4fa734dc584e4c9e057118f6d1b4913e6a",
+    "commit": "4abd44dffc819dec2a419da4f52dea523fb8c6a1",
     "dirty": true,
     "branch": "main",
     "source_sha256": "d9a198491c36dbaa75d02e177ff7df816066796d09fca275990d681598bf8dca"
@@ -152,7 +199,7 @@
     "config/default.yaml",
     "config/params_resolved.json"
   ],
-  "finished_utc": "2026-11-30T19:46:54.321Z",
+  "finished_utc": "2026-11-30T20:32:26.413Z",
   "completed": true,
   "steps": 2160,
   "labels": {
@@ -169,8 +216,8 @@
     "first_attacked_step": 540,
     "last_attacked_step": 599,
     "attacked_steps": 60,
-    "start_wall_utc": "2026-11-30T19:46:36.860Z",
-    "end_wall_utc": "2026-11-30T19:46:37.467Z",
+    "start_wall_utc": "2026-11-30T20:32:08.936Z",
+    "end_wall_utc": "2026-11-30T20:32:09.543Z",
     "truncated_by_run_end": false
   },
   "fault_labels": [
@@ -188,11 +235,12 @@
       "first_attacked_step": 721,
       "last_attacked_step": 1260,
       "attacked_steps": 540,
-      "start_wall_utc": "2026-11-30T19:46:38.670Z",
-      "end_wall_utc": "2026-11-30T19:46:44.059Z",
+      "start_wall_utc": "2026-11-30T20:32:10.748Z",
+      "end_wall_utc": "2026-11-30T20:32:16.138Z",
       "truncated_by_run_end": false
     }
   ],
+  "ground_truth_override_labels": [],
   "messages_published": {
     "attacker_inject": {
       "primary": 1260
@@ -214,24 +262,30 @@
   },
   "clock_offset": {
     "before": {
-      "measured_utc_pc": "2026-11-30T19:46:31.398Z",
+      "measured_utc_pc": "2026-11-30T20:32:03.285Z",
       "host": "coldpi",
       "samples": 30,
-      "offset_pi_minus_pc_s": -2.951933,
-      "uncertainty_s": 0.004253,
-      "rtt_min_ms": 8.506,
-      "rtt_median_ms": 10.536,
+      "offset_pi_minus_pc_s": -2.973734,
+      "uncertainty_s": 0.004861,
+      "rtt_min_ms": 9.723,
+      "rtt_median_ms": 11.028,
       "method": "min-RTT echo over one ssh channel; offset = t_pi - (t0+t1)/2"
     },
     "after": {
-      "measured_utc_pc": "2026-11-30T19:46:54.320Z",
+      "measured_utc_pc": "2026-11-30T20:32:26.413Z",
       "host": "coldpi",
       "samples": 30,
-      "offset_pi_minus_pc_s": -2.951684,
-      "uncertainty_s": 0.004564,
-      "rtt_min_ms": 9.128,
-      "rtt_median_ms": 10.511,
+      "offset_pi_minus_pc_s": -2.974117,
+      "uncertainty_s": 0.004826,
+      "rtt_min_ms": 9.652,
+      "rtt_median_ms": 10.507,
       "method": "min-RTT echo over one ssh channel; offset = t_pi - (t0+t1)/2"
     }
+  },
+  "dataset": {
+    "split": "development",
+    "role": "attack",
+    "control": "control-fault-001",
+    "baseline": null
   }
 }

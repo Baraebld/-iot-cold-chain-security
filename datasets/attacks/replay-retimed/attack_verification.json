@@ -1,5 +1,5 @@
 {
-  "verified_utc": "2026-11-30T19:47:59.704Z",
+  "verified_utc": "2026-11-30T20:31:32.229Z",
   "data_origin": "simulated",
   "effect": {
     "window_steps": [
@@ -64,17 +64,17 @@
         "first_attacked_step": "721",
         "last_attacked_step": "1260",
         "attacked_steps": "540",
-        "start_wall_utc": "2026-11-30T19:47:42.000Z",
-        "end_wall_utc": "2026-11-30T19:47:47.389Z",
+        "start_wall_utc": "2026-11-30T20:31:14.484Z",
+        "end_wall_utc": "2026-11-30T20:31:19.872Z",
         "truncated_by_run_end": "False"
       }
     ]
   },
   "pi_db": {
     "run_id": "replay-retimed",
-    "since_pi": "2026-11-30T19:47:26.774Z",
-    "until_pi": "2026-11-30T19:48:24.717Z",
-    "clock_offset_used_s": -2.95178,
+    "since_pi": "2026-11-30T20:30:59.054Z",
+    "until_pi": "2026-11-30T20:31:57.189Z",
+    "clock_offset_used_s": -2.9728,
     "sent_published": 7740,
     "pi_rows": 7740,
     "matched": 7740,
@@ -104,7 +104,7 @@
           "energy": 2160,
           "invalid_messages": 0
         },
-        "exported_utc_pc": "2026-11-30T19:47:58.766Z"
+        "exported_utc_pc": "2026-11-30T20:31:31.244Z"
       },
       "baseline-001": {
         "counts": {
@@ -113,11 +113,11 @@
           "energy": 0,
           "invalid_messages": 0
         },
-        "exported_utc_pc": "2026-11-30T19:47:59.622Z"
+        "exported_utc_pc": "2026-11-30T20:31:32.104Z"
       }
     }
   },
-  "summary": "1260 attacker-produced primary messages (inject); |reported - true| mean 4.915 K, max 12.339 K; true 3.09..15.44 C vs spoofed 2.88..5.12 C; true > 8 C for 113 min, 0 min of it hidden on primary; Pi DB 7740/7740 messages matched, 0 missing, 0 extra; replay retimed of cap-baseline001-primary-0030-0400: 1260/1260 byte-identical to the capture, in capture order; run_id(s) baseline-001; payload sim_time_s 1800-14390 sent at sim 5400-17990; up to 1 msg/step; Pi DB: 1260 replayed rows, timestamp age 19.94-19.94 h (live -0.00 s), 1260 repeat earlier (run_id, sequence) rows, own run_id: 0 duplicate seq, in order True",
+  "summary": "1260 attacker-produced primary messages (inject); |reported - true| mean 4.915 K, max 12.339 K; true 3.09..15.44 C vs spoofed 2.88..5.12 C; true > 8 C for 113 min, 0 min of it hidden on primary; Pi DB 7740/7740 messages matched, 0 missing, 0 extra; replay retimed of cap-baseline001-primary-0030-0400: 1260/1260 byte-identical to the capture, in capture order; run_id(s) baseline-001; payload sim_time_s 1800-14390 sent at sim 5400-17990; up to 1 msg/step; Pi DB: 1260 replayed rows, timestamp age 20.66-20.66 h (live -0.00 s), 1260 repeat earlier (run_id, sequence) rows, own run_id: 0 duplicate seq, in order True",
   "attack_specific": {
     "offline": {
       "variant": "retimed",
@@ -184,15 +184,15 @@
       "replayed_rows_in_pi_db": 1260,
       "replayed_age_h": {
         "n": 1260,
-        "min": 19.93602105,
-        "median": 19.936026883333334,
-        "max": 19.936177994444442
+        "min": 20.661711333333333,
+        "median": 20.66171716666667,
+        "max": 20.661806333333335
       },
       "live_age_s": {
         "n": 2160,
-        "min": -0.00522,
-        "median": -0.00422,
-        "max": 0.55678
+        "min": -0.0062,
+        "median": -0.0042,
+        "max": 0.4078
       },
       "replayed_run_ids": {
         "baseline-001": 1260
@@ -203,14 +203,14 @@
           "rows_before_experiment": 8640,
           "replayed_rows_repeating_them": 1260,
           "export_counts": {
-            "primary_temperature": 17177,
+            "primary_temperature": 19697,
             "controller_telemetry": 8640,
             "energy": 8640,
             "invalid_messages": 5
           }
         }
       },
-      "replayed_receive_span_s": 12.593,
+      "replayed_receive_span_s": 12.594,
       "replayed_timestamps_utc": [
         "2026-11-29T23:51:30.501Z",
         "2026-11-29T23:51:43.092Z"
@@ -219,6 +219,6 @@
       "own_run_id_duplicate_sequences": 0,
       "own_run_id_in_order": true
     },
-    "summary": "replay retimed of cap-baseline001-primary-0030-0400: 1260/1260 byte-identical to the capture, in capture order; run_id(s) baseline-001; payload sim_time_s 1800-14390 sent at sim 5400-17990; up to 1 msg/step; Pi DB: 1260 replayed rows, timestamp age 19.94-19.94 h (live -0.00 s), 1260 repeat earlier (run_id, sequence) rows, own run_id: 0 duplicate seq, in order True"
+    "summary": "replay retimed of cap-baseline001-primary-0030-0400: 1260/1260 byte-identical to the capture, in capture order; run_id(s) baseline-001; payload sim_time_s 1800-14390 sent at sim 5400-17990; up to 1 msg/step; Pi DB: 1260 replayed rows, timestamp age 20.66-20.66 h (live -0.00 s), 1260 repeat earlier (run_id, sequence) rows, own run_id: 0 duplicate seq, in order True"
   }
 }

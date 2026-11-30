@@ -21,9 +21,48 @@
   },
   "expected_effect": "None. No extra messages and no changed values: the attacker publishes 0 messages, and ground_truth.csv and every reported payload (apart from timestamp and run_id) equal baseline-001's. The window is still labelled (labels.csv: 4-8 sim-h, 1440 steps).",
   "observed_effect": {
-    "status": "pending",
-    "summary": null,
-    "note": "filled in by the attack-verification step of the attack's task (Part 2)"
+    "status": "verified",
+    "verified_utc": "2026-11-30T20:47:51.124Z",
+    "by": "pc/analysis/verify_attacks.py",
+    "checks_passed": true,
+    "summary": "control: no attacker message; every report equals the true device value; ground truth == Part 1 baseline for 8640 steps",
+    "attack_specific": null,
+    "measured": {
+      "attack_window_sim_h": [
+        4.0,
+        8.0
+      ],
+      "attacked_steps": 1440,
+      "attacker_messages": {},
+      "true_temperature_in_window_c": {
+        "min": 3.01,
+        "max": 6.636
+      },
+      "minutes_true_above_8c_in_window": 0.0,
+      "minutes_true_above_8c_hidden_on_primary": 0.0,
+      "device_path_primary_minus_true_abs_c": {
+        "mean": 0.078,
+        "max": 0.355
+      },
+      "device_path_mismatch_steps_in_window": {
+        "reported_temperature_c": 0,
+        "reported_compressor": 0,
+        "reported_defrost": 0,
+        "reported_power_w": 0,
+        "reported_energy_wh_cumulative": 0
+      },
+      "ground_truth_vs_control": {
+        "identical_to_baseline_steps": 8640
+      },
+      "pi_db": {
+        "matched": 25920,
+        "sent_published": 25920,
+        "missing": 0,
+        "extra": 0
+      }
+    },
+    "plot": "experiments/results/attacks/plots/control-001.png",
+    "details": "attack_verification.json"
   },
   "simulation": {
     "config": "experiments/configurations/baseline/baseline-001.yaml",
@@ -66,20 +105,35 @@
       ],
       "params": {},
       "expected_effect": "None. No extra messages and no changed values: the attacker publishes 0 messages, and ground_truth.csv and every reported payload (apart from timestamp and run_id) equal baseline-001's. The window is still labelled (labels.csv: 4-8 sim-h, 1440 steps).\n"
+    },
+    "dataset": {
+      "split": "development",
+      "role": "control",
+      "baseline": "baseline-001"
     }
   },
-  "started_utc": "2026-11-30T00:30:50.694Z",
+  "ground_truth_modified": false,
+  "ground_truth_modification": null,
+  "scenario_faults": [],
+  "started_utc": "2026-11-30T20:13:46.775Z",
   "timestamp_semantics": "payload 'timestamp' = UTC wall-clock publish time; 'sim_time_s' = simulated time",
   "git": {
-    "commit": "no-commit",
+    "commit": "4abd44dffc819dec2a419da4f52dea523fb8c6a1",
     "dirty": true,
-    "branch": null,
+    "branch": "main",
     "source_sha256": "d9a198491c36dbaa75d02e177ff7df816066796d09fca275990d681598bf8dca"
   },
   "python": "3.12.10",
   "platform": "Windows-11-10.0.26200-SP0",
   "argv": [
-    "control-001"
+    "control-001",
+    "--run-id",
+    "control-001",
+    "--out-root",
+    "C:\\Users\\barae\\OneDrive\\Documents\\IoT Cold-Chain Security\\datasets\\attacks",
+    "--overwrite",
+    "--log-level",
+    "WARNING"
   ],
   "files": [
     "ground_truth.csv",
@@ -91,11 +145,12 @@
     "config/default.yaml",
     "config/params_resolved.json"
   ],
-  "finished_utc": "2026-11-30T00:32:18.403Z",
+  "finished_utc": "2026-11-30T20:15:14.513Z",
   "completed": true,
   "steps": 8640,
   "labels": {
     "experiment_id": "control-001",
+    "run_id": "control-001",
     "label": "attack",
     "attack_type": "null_attack",
     "mode": "inject",
@@ -107,10 +162,12 @@
     "first_attacked_step": 1440,
     "last_attacked_step": 2879,
     "attacked_steps": 1440,
-    "start_wall_utc": "2026-11-30T00:31:05.139Z",
-    "end_wall_utc": "2026-11-30T00:31:19.551Z",
+    "start_wall_utc": "2026-11-30T20:14:01.232Z",
+    "end_wall_utc": "2026-11-30T20:14:15.639Z",
     "truncated_by_run_end": false
   },
+  "fault_labels": [],
+  "ground_truth_override_labels": [],
   "messages_published": {
     "simulator": {
       "controller": 8640,
@@ -129,24 +186,30 @@
   },
   "clock_offset": {
     "before": {
-      "measured_utc_pc": "2026-11-30T00:30:50.694Z",
+      "measured_utc_pc": "2026-11-30T20:13:46.775Z",
       "host": "coldpi",
       "samples": 30,
-      "offset_pi_minus_pc_s": -0.937537,
-      "uncertainty_s": 0.004668,
-      "rtt_min_ms": 9.335,
-      "rtt_median_ms": 10.389,
+      "offset_pi_minus_pc_s": -2.960423,
+      "uncertainty_s": 0.004759,
+      "rtt_min_ms": 9.518,
+      "rtt_median_ms": 10.577,
       "method": "min-RTT echo over one ssh channel; offset = t_pi - (t0+t1)/2"
     },
     "after": {
-      "measured_utc_pc": "2026-11-30T00:32:18.403Z",
+      "measured_utc_pc": "2026-11-30T20:15:14.513Z",
       "host": "coldpi",
       "samples": 30,
-      "offset_pi_minus_pc_s": -0.938918,
-      "uncertainty_s": 0.00482,
-      "rtt_min_ms": 9.64,
-      "rtt_median_ms": 10.513,
+      "offset_pi_minus_pc_s": -2.961231,
+      "uncertainty_s": 0.004754,
+      "rtt_min_ms": 9.508,
+      "rtt_median_ms": 10.842,
       "method": "min-RTT echo over one ssh channel; offset = t_pi - (t0+t1)/2"
     }
+  },
+  "dataset": {
+    "split": "development",
+    "role": "control",
+    "control": null,
+    "baseline": "baseline-001"
   }
 }

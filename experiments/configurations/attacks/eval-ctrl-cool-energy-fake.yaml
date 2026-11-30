@@ -1,0 +1,20 @@
+# Task 2.5 - labeled attack dataset. SIMULATED. See docs/attacks.md.
+experiment_id: eval-ctrl-cool-energy-fake
+description: >
+  HELD OUT for final evaluation - never use for tuning. Compromised controller forces defrost 4:30-5:30 while reporting cooling; energy falsified to 105 W.
+simulation:
+  config: experiments/configurations/baseline/baseline-005.yaml
+  duration: 9h
+  speedup: 1000
+attack:
+  type: controller_manipulation
+  mode: substitute
+  start_offset_s: 16200
+  duration_s: 3600
+  target_topics: [controller, energy]
+  params: {report: normal_cooling, energy: falsified, compressor_power_w: 105.0, idle_power_w: 5.0}
+  expected_effect: >
+    GROUND TRUTH MODIFIED: heater on for 60 min, true temperature rises by several K; controller says compressor 1, defrost 0; power 105 W reported vs 305 W actual; ~200 Wh hidden, counter jumps after the window.
+dataset:
+  split: evaluation
+  control: control-eval-005

@@ -58,11 +58,12 @@
     "minutes_hidden": 0.0,
     "repeat_identical": true,
     "compare": [
-      "IDENTICAL ground truth for 3240 steps, all model columns except wall_time",
+      "IDENTICAL ground truth for 3240 steps, all columns except wall_time",
       "sent_messages IDENTICAL: 10800 records (all fields except wall clock, run_id, publish_rc)",
       "labels IDENTICAL: 1 rows (sim-time columns)",
       "measured effect IDENTICAL"
-    ]
+    ],
+    "summary": "1080 attacker-produced primary messages (inject); |reported - true| mean 35.699 K, max 36.990 K; true 3.01..6.64 C vs spoofed 40.00..40.00 C; Pi DB 10800/10800 messages matched, 0 missing, 0 extra"
   },
   {
     "experiment_id": "spoof-const-abnormal-sub",
@@ -123,11 +124,12 @@
     "minutes_hidden": 0.0,
     "repeat_identical": true,
     "compare": [
-      "IDENTICAL ground truth for 3240 steps, all model columns except wall_time",
+      "IDENTICAL ground truth for 3240 steps, all columns except wall_time",
       "sent_messages IDENTICAL: 9720 records (all fields except wall clock, run_id, publish_rc)",
       "labels IDENTICAL: 1 rows (sim-time columns)",
       "measured effect IDENTICAL"
-    ]
+    ],
+    "summary": "1080 attacker-produced primary messages (substitute); |reported - true| mean 24.301 K, max 26.636 K; true 3.01..6.64 C vs spoofed -20.00..-20.00 C; Pi DB 9720/9720 messages matched, 0 missing, 0 extra"
   },
   {
     "experiment_id": "spoof-const-plausible-inject-naive",
@@ -188,11 +190,12 @@
     "minutes_hidden": 0.0,
     "repeat_identical": true,
     "compare": [
-      "IDENTICAL ground truth for 3240 steps, all model columns except wall_time",
+      "IDENTICAL ground truth for 3240 steps, all columns except wall_time",
       "sent_messages IDENTICAL: 10800 records (all fields except wall clock, run_id, publish_rc)",
       "labels IDENTICAL: 1 rows (sim-time columns)",
       "measured effect IDENTICAL"
-    ]
+    ],
+    "summary": "1080 attacker-produced primary messages (inject); |reported - true| mean 0.652 K, max 2.763 K; true 3.01..6.64 C vs spoofed 3.68..4.31 C; Pi DB 10800/10800 messages matched, 0 missing, 0 extra"
   },
   {
     "experiment_id": "spoof-const-plausible-inject-smart",
@@ -253,11 +256,12 @@
     "minutes_hidden": 0.0,
     "repeat_identical": true,
     "compare": [
-      "IDENTICAL ground truth for 3240 steps, all model columns except wall_time",
+      "IDENTICAL ground truth for 3240 steps, all columns except wall_time",
       "sent_messages IDENTICAL: 10800 records (all fields except wall clock, run_id, publish_rc)",
       "labels IDENTICAL: 1 rows (sim-time columns)",
       "measured effect IDENTICAL"
-    ]
+    ],
+    "summary": "1080 attacker-produced primary messages (inject); |reported - true| mean 0.652 K, max 2.763 K; true 3.01..6.64 C vs spoofed 3.68..4.31 C; Pi DB 10800/10800 messages matched, 0 missing, 0 extra"
   },
   {
     "experiment_id": "spoof-const-plausible-sub",
@@ -318,11 +322,12 @@
     "minutes_hidden": 0.0,
     "repeat_identical": true,
     "compare": [
-      "IDENTICAL ground truth for 3240 steps, all model columns except wall_time",
+      "IDENTICAL ground truth for 3240 steps, all columns except wall_time",
       "sent_messages IDENTICAL: 9720 records (all fields except wall clock, run_id, publish_rc)",
       "labels IDENTICAL: 1 rows (sim-time columns)",
       "measured effect IDENTICAL"
-    ]
+    ],
+    "summary": "1080 attacker-produced primary messages (substitute); |reported - true| mean 0.652 K, max 2.763 K; true 3.01..6.64 C vs spoofed 3.68..4.31 C; Pi DB 9720/9720 messages matched, 0 missing, 0 extra"
   },
   {
     "experiment_id": "spoof-drift-sub",
@@ -383,11 +388,12 @@
     "minutes_hidden": 0.0,
     "repeat_identical": true,
     "compare": [
-      "IDENTICAL ground truth for 3240 steps, all model columns except wall_time",
+      "IDENTICAL ground truth for 3240 steps, all columns except wall_time",
       "sent_messages IDENTICAL: 9720 records (all fields except wall clock, run_id, publish_rc)",
       "labels IDENTICAL: 1 rows (sim-time columns)",
       "measured effect IDENTICAL"
-    ]
+    ],
+    "summary": "1080 attacker-produced primary messages (substitute); |reported - true| mean 2.248 K, max 4.695 K; true 3.01..6.64 C vs spoofed -0.96..4.88 C; Pi DB 9720/9720 messages matched, 0 missing, 0 extra"
   },
   {
     "experiment_id": "spoof-hide-fault-sub",
@@ -450,11 +456,12 @@
     "minutes_hidden": 112.66666666666667,
     "repeat_identical": true,
     "compare": [
-      "IDENTICAL ground truth for 3240 steps, all model columns except wall_time",
+      "IDENTICAL ground truth for 3240 steps, all columns except wall_time",
       "sent_messages IDENTICAL: 9720 records (all fields except wall clock, run_id, publish_rc)",
       "labels IDENTICAL: 2 rows (sim-time columns)",
       "measured effect IDENTICAL"
-    ]
+    ],
+    "summary": "1260 attacker-produced primary messages (substitute); |reported - true| mean 4.811 K, max 11.672 K; true 3.09..15.44 C vs spoofed 3.68..4.31 C; true > 8 C for 113 min, 113 min of it hidden on primary; Pi DB 9720/9720 messages matched, 0 missing, 0 extra"
   },
   {
     "experiment_id": "spoof-offset-sub",
@@ -515,10 +522,11 @@
     "minutes_hidden": 0.0,
     "repeat_identical": true,
     "compare": [
-      "IDENTICAL ground truth for 3240 steps, all model columns except wall_time",
+      "IDENTICAL ground truth for 3240 steps, all columns except wall_time",
       "sent_messages IDENTICAL: 9720 records (all fields except wall clock, run_id, publish_rc)",
       "labels IDENTICAL: 1 rows (sim-time columns)",
       "measured effect IDENTICAL"
-    ]
+    ],
+    "summary": "1080 attacker-produced primary messages (substitute); |reported - true| mean 2.999 K, max 3.275 K; true 3.01..6.64 C vs spoofed -0.17..3.81 C; Pi DB 9720/9720 messages matched, 0 missing, 0 extra"
   }
 ]

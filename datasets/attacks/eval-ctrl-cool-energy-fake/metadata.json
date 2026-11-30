@@ -1,0 +1,265 @@
+{
+  "experiment_id": "eval-ctrl-cool-energy-fake",
+  "run_id": "eval-ctrl-cool-energy-fake",
+  "data_origin": "simulated",
+  "description": "HELD OUT for final evaluation - never use for tuning. Compromised controller forces defrost 4:30-5:30 while reporting cooling; energy falsified to 105 W.",
+  "attack": {
+    "type": "controller_manipulation",
+    "threat_scenario": "A compromised refrigerator controller (or its firmware/gateway) forces the defrost heater on and the compressor off, so the compartment actually warms, while its controller telemetry claims normal cooling (or freezes the last normal report). Optionally the energy telemetry is falsified too, so the power reading matches the claimed compressor state. Only the primary temperature and physics consistency reveal it.",
+    "mode": "substitute",
+    "start_offset_s": 16200.0,
+    "duration_s": 3600.0,
+    "end_offset_s": 19800.0,
+    "target_topics": [
+      "controller",
+      "energy"
+    ],
+    "params": {
+      "report": "normal_cooling",
+      "energy": "falsified",
+      "compressor_power_w": 105.0,
+      "idle_power_w": 5.0
+    },
+    "expected_effect": "GROUND TRUTH MODIFIED: heater on for 60 min, true temperature rises by several K; controller says compressor 1, defrost 0; power 105 W reported vs 305 W actual; ~200 Wh hidden, counter jumps after the window.",
+    "mqtt_user": "simulator (MITM on its connection)",
+    "ground_truth_modified": true,
+    "physical_override": {
+      "kind": "forced_defrost",
+      "start_s": 16200.0,
+      "duration_s": 3600.0
+    }
+  },
+  "expected_effect": "GROUND TRUTH MODIFIED: heater on for 60 min, true temperature rises by several K; controller says compressor 1, defrost 0; power 105 W reported vs 305 W actual; ~200 Wh hidden, counter jumps after the window.",
+  "observed_effect": {
+    "status": "verified",
+    "verified_utc": "2026-11-30T20:48:32.095Z",
+    "by": "pc/analysis/verify_attacks.py",
+    "checks_passed": true,
+    "summary": "360 attacked steps, 720 attacker messages (attacker_substitute); GROUND TRUTH MODIFIED: forced defrost in 360 steps, true temperature 4.39 -> 12.17 C (34 min > 8 C in the window); reported vs actual mismatching steps: compressor 360, defrost 360, power 360; primary honest (|err| max 0.295 K = sensor noise)",
+    "attack_specific": "ground truth modified: forced defrost in 360 steps (= attacked steps: True), true 4.39 -> 12.17 C, 99 min > 8 C; mismatch in window: compressor 360, defrost 360, power 360 of 360 steps (outside: 0); primary honest True; hidden energy 200.0 Wh; Pi stored for the window: {'compressor=1,defrost=0': 360}",
+    "measured": {
+      "attack_window_sim_h": [
+        4.5,
+        5.5
+      ],
+      "attacked_steps": 360,
+      "attacker_messages": {
+        "attacker_substitute": 720
+      },
+      "true_temperature_in_window_c": {
+        "min": 4.393,
+        "max": 12.17
+      },
+      "minutes_true_above_8c_in_window": 33.8,
+      "minutes_true_above_8c_hidden_on_primary": 0.0,
+      "device_path_primary_minus_true_abs_c": {
+        "mean": 0.081,
+        "max": 0.295
+      },
+      "device_path_mismatch_steps_in_window": {
+        "reported_temperature_c": 0,
+        "reported_compressor": 360,
+        "reported_defrost": 360,
+        "reported_power_w": 360,
+        "reported_energy_wh_cumulative": 360
+      },
+      "ground_truth_vs_control": {
+        "compared_steps": 3240,
+        "steps_differing_from_control": 1621,
+        "first_differing_step": 1620,
+        "forced_steps": 360
+      },
+      "pi_db": {
+        "matched": 9720,
+        "sent_published": 9720,
+        "missing": 0,
+        "extra": 0
+      }
+    },
+    "plot": "experiments/results/attacks/plots/eval-ctrl-cool-energy-fake.png",
+    "details": "attack_verification.json"
+  },
+  "simulation": {
+    "config": "experiments/configurations/baseline/baseline-005.yaml",
+    "seed": 2002,
+    "duration_sim_s": 32400.0,
+    "dt_s": 10.0,
+    "speedup": 1000.0,
+    "device_id": "fridge01-simulator"
+  },
+  "mqtt": {
+    "host": "192.168.50.10",
+    "port": 1883,
+    "qos": 1,
+    "simulator_user": "simulator",
+    "attacker_user": null,
+    "topics": {
+      "primary": "lab/fridge01/sensors/primary",
+      "controller": "lab/fridge01/ctrl/telemetry",
+      "energy": "lab/fridge01/energy"
+    }
+  },
+  "experiment_config": {
+    "experiment_id": "eval-ctrl-cool-energy-fake",
+    "description": "HELD OUT for final evaluation - never use for tuning. Compromised controller forces defrost 4:30-5:30 while reporting cooling; energy falsified to 105 W.\n",
+    "simulation": {
+      "config": "experiments/configurations/baseline/baseline-005.yaml",
+      "duration": "9h",
+      "speedup": 1000
+    },
+    "attack": {
+      "type": "controller_manipulation",
+      "mode": "substitute",
+      "start_offset_s": 16200,
+      "duration_s": 3600,
+      "target_topics": [
+        "controller",
+        "energy"
+      ],
+      "params": {
+        "report": "normal_cooling",
+        "energy": "falsified",
+        "compressor_power_w": 105.0,
+        "idle_power_w": 5.0
+      },
+      "expected_effect": "GROUND TRUTH MODIFIED: heater on for 60 min, true temperature rises by several K; controller says compressor 1, defrost 0; power 105 W reported vs 305 W actual; ~200 Wh hidden, counter jumps after the window.\n"
+    },
+    "dataset": {
+      "split": "evaluation",
+      "control": "control-eval-005"
+    }
+  },
+  "ground_truth_modified": true,
+  "ground_truth_modification": {
+    "reason": "Controller-state manipulation physically changes the appliance: the compromised controller forces defrost (heater ON, compressor OFF) during the attack window. Applied via the model's force_defrost override hook; the true temperature therefore rises. All other attacks leave ground truth unchanged.",
+    "overrides": [
+      {
+        "kind": "forced_defrost",
+        "start_s": 16190.0,
+        "duration_s": 3600.0
+      }
+    ],
+    "how": "Refrigerator.force_defrost override hook (heater ON, compressor OFF); actual interval in labels.csv (label=ground_truth_override) and ground_truth.csv (defrost_source=forced)"
+  },
+  "scenario_faults": [],
+  "started_utc": "2026-11-30T20:36:28.349Z",
+  "timestamp_semantics": "payload 'timestamp' = UTC wall-clock publish time; 'sim_time_s' = simulated time",
+  "git": {
+    "commit": "4abd44dffc819dec2a419da4f52dea523fb8c6a1",
+    "dirty": true,
+    "branch": "main",
+    "source_sha256": "d9a198491c36dbaa75d02e177ff7df816066796d09fca275990d681598bf8dca"
+  },
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "argv": [
+    "eval-ctrl-cool-energy-fake",
+    "--run-id",
+    "eval-ctrl-cool-energy-fake",
+    "--out-root",
+    "C:\\Users\\barae\\OneDrive\\Documents\\IoT Cold-Chain Security\\datasets\\attacks",
+    "--overwrite",
+    "--log-level",
+    "WARNING"
+  ],
+  "files": [
+    "ground_truth.csv",
+    "sent_messages.jsonl",
+    "labels.csv",
+    "metadata.json",
+    "config/experiment.yaml",
+    "config/simulation.yaml",
+    "config/default.yaml",
+    "config/params_resolved.json"
+  ],
+  "finished_utc": "2026-11-30T20:37:02.310Z",
+  "completed": true,
+  "steps": 3240,
+  "labels": {
+    "experiment_id": "eval-ctrl-cool-energy-fake",
+    "run_id": "eval-ctrl-cool-energy-fake",
+    "label": "attack",
+    "attack_type": "controller_manipulation",
+    "mode": "substitute",
+    "target_topics": "controller;energy",
+    "planned_start_sim_s": 16200.0,
+    "planned_end_sim_s": 19800.0,
+    "start_sim_s": 16200.0,
+    "end_sim_s": 19800.0,
+    "first_attacked_step": 1620,
+    "last_attacked_step": 1979,
+    "attacked_steps": 360,
+    "start_wall_utc": "2026-11-30T20:36:44.857Z",
+    "end_wall_utc": "2026-11-30T20:36:48.456Z",
+    "truncated_by_run_end": false
+  },
+  "fault_labels": [],
+  "ground_truth_override_labels": [
+    {
+      "experiment_id": "eval-ctrl-cool-energy-fake",
+      "run_id": "eval-ctrl-cool-energy-fake",
+      "label": "ground_truth_override",
+      "attack_type": "controller_manipulation",
+      "mode": "physical:forced_defrost",
+      "target_topics": "",
+      "planned_start_sim_s": 16190.0,
+      "planned_end_sim_s": 19790.0,
+      "start_sim_s": 16190.0,
+      "end_sim_s": 19790.0,
+      "first_attacked_step": 1620,
+      "last_attacked_step": 1979,
+      "attacked_steps": 360,
+      "start_wall_utc": "2026-11-30T20:36:44.857Z",
+      "end_wall_utc": "2026-11-30T20:36:48.437Z",
+      "truncated_by_run_end": false
+    }
+  ],
+  "messages_published": {
+    "attacker_substitute": {
+      "controller": 360,
+      "energy": 360
+    },
+    "simulator": {
+      "controller": 2880,
+      "energy": 2880,
+      "primary": 3240
+    }
+  },
+  "messages_dropped": 0,
+  "acknowledged": {
+    "simulator": 9720,
+    "attacker": 0
+  },
+  "unacknowledged": {
+    "simulator": 0,
+    "attacker": 0
+  },
+  "clock_offset": {
+    "before": {
+      "measured_utc_pc": "2026-11-30T20:36:28.348Z",
+      "host": "coldpi",
+      "samples": 30,
+      "offset_pi_minus_pc_s": -2.977324,
+      "uncertainty_s": 0.005001,
+      "rtt_min_ms": 10.003,
+      "rtt_median_ms": 11.028,
+      "method": "min-RTT echo over one ssh channel; offset = t_pi - (t0+t1)/2"
+    },
+    "after": {
+      "measured_utc_pc": "2026-11-30T20:37:02.310Z",
+      "host": "coldpi",
+      "samples": 30,
+      "offset_pi_minus_pc_s": -2.97807,
+      "uncertainty_s": 0.004753,
+      "rtt_min_ms": 9.506,
+      "rtt_median_ms": 11.028,
+      "method": "min-RTT echo over one ssh channel; offset = t_pi - (t0+t1)/2"
+    }
+  },
+  "dataset": {
+    "split": "evaluation",
+    "role": "attack",
+    "control": "control-eval-005",
+    "baseline": null
+  }
+}

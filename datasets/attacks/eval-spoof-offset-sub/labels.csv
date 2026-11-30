@@ -1,0 +1,2 @@
+experiment_id,run_id,label,attack_type,mode,target_topics,planned_start_sim_s,planned_end_sim_s,start_sim_s,end_sim_s,first_attacked_step,last_attacked_step,attacked_steps,start_wall_utc,end_wall_utc,truncated_by_run_end
+eval-spoof-offset-sub,eval-spoof-offset-sub,attack,temperature_spoofing,substitute,primary,10800.0,23400.0,10800.0,23400.0,1080,2339,1260,2026-11-30T20:46:38.488Z,2026-11-30T20:46:51.077Z,False

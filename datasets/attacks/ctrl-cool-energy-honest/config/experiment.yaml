@@ -17,3 +17,6 @@ attack:
   params: {report: normal_cooling, energy: honest}
   expected_effect: >
     ACTUAL: heater forced ON and compressor OFF for 90 min from 2:00; the true temperature rises from ~4 C to ~15 C (above 8 C for ~1.9 h) and recovers by ~5 h. Primary temperature reports stay honest and show the rise. Controller telemetry says compressor_reported=1, defrost_reported=0 for the whole window (actual: 0/1). Energy telemetry honestly shows 305 W (heater + standby), inconsistent with a running 100 W compressor.
+dataset:
+  split: development
+  control: control-001   # same simulation config, seed and faults (Task 2.5)

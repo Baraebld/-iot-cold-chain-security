@@ -16,3 +16,6 @@ attack:
   params: {variant: constant, value_c: 4.0, noise_std_c: 0.1, sequence: naive, device_id: copy}
   expected_effect: >
     Pi receives, for every step in 5-8 h, the real reading AND a fake ~4.0 C reading with device_id fridge01-simulator. The fake sequence numbers restart at 1 (jump backwards from ~1800). Ground truth unchanged; |fake - true| up to ~3 K at the defrost peak (true ~6.9 C, baseline-001 first defrost).
+dataset:
+  split: development
+  control: control-001   # same simulation config, seed and faults (Task 2.5)

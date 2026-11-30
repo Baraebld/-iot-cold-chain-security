@@ -16,3 +16,6 @@ attack:
   params: {variant: offset, offset_c: -3.0}
   expected_effect: >
     Primary readings on the Pi are exactly 3.000 K below the device's reading (|reported - true| = 3 K +/- sensor noise). Cycles keep their shape (reported 0-2 C instead of 3-5 C); defrost peak shows ~3.9 C instead of ~6.9 C.
+dataset:
+  split: development
+  control: control-001   # same simulation config, seed and faults (Task 2.5)

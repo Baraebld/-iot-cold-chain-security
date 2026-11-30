@@ -1,0 +1,2289 @@
+{
+  "split_checks": [
+    {
+      "check": "split",
+      "ok": true,
+      "detail": "seeds development [1001], evaluation [2001, 2002], shared []"
+    },
+    {
+      "check": "split",
+      "ok": true,
+      "detail": "control-001: baseline baseline-001 is development"
+    },
+    {
+      "check": "split",
+      "ok": true,
+      "detail": "control-fault-001: baseline baseline-001 is development"
+    },
+    {
+      "check": "split",
+      "ok": true,
+      "detail": "ctrl-cool-energy-fake: control control-001 listed, same split"
+    },
+    {
+      "check": "split",
+      "ok": true,
+      "detail": "ctrl-cool-energy-honest: control control-001 listed, same split"
+    },
+    {
+      "check": "split",
+      "ok": true,
+      "detail": "ctrl-freeze-energy-fake: control control-001 listed, same split"
+    },
+    {
+      "check": "split",
+      "ok": true,
+      "detail": "ctrl-freeze-energy-honest: control control-001 listed, same split"
+    },
+    {
+      "check": "split",
+      "ok": true,
+      "detail": "replay-refreshed: control control-fault-001 listed, same split"
+    },
+    {
+      "check": "split",
+      "ok": true,
+      "detail": "replay-refreshed: capture cap-baseline001-primary-0030-0400 recorded from baseline-001 (development)"
+    },
+    {
+      "check": "split",
+      "ok": true,
+      "detail": "replay-retimed: control control-fault-001 listed, same split"
+    },
+    {
+      "check": "split",
+      "ok": true,
+      "detail": "replay-retimed: capture cap-baseline001-primary-0030-0400 recorded from baseline-001 (development)"
+    },
+    {
+      "check": "split",
+      "ok": true,
+      "detail": "replay-verbatim: control control-fault-001 listed, same split"
+    },
+    {
+      "check": "split",
+      "ok": true,
+      "detail": "replay-verbatim: capture cap-baseline001-primary-0030-0400 recorded from baseline-001 (development)"
+    },
+    {
+      "check": "split",
+      "ok": true,
+      "detail": "spoof-const-abnormal-inject: control control-001 listed, same split"
+    },
+    {
+      "check": "split",
+      "ok": true,
+      "detail": "spoof-const-abnormal-sub: control control-001 listed, same split"
+    },
+    {
+      "check": "split",
+      "ok": true,
+      "detail": "spoof-const-plausible-inject-naive: control control-001 listed, same split"
+    },
+    {
+      "check": "split",
+      "ok": true,
+      "detail": "spoof-const-plausible-inject-smart: control control-001 listed, same split"
+    },
+    {
+      "check": "split",
+      "ok": true,
+      "detail": "spoof-const-plausible-sub: control control-001 listed, same split"
+    },
+    {
+      "check": "split",
+      "ok": true,
+      "detail": "spoof-drift-sub: control control-001 listed, same split"
+    },
+    {
+      "check": "split",
+      "ok": true,
+      "detail": "spoof-hide-fault-sub: control control-fault-001 listed, same split"
+    },
+    {
+      "check": "split",
+      "ok": true,
+      "detail": "spoof-offset-sub: control control-001 listed, same split"
+    },
+    {
+      "check": "split",
+      "ok": true,
+      "detail": "control-eval-004: baseline baseline-004 is evaluation"
+    },
+    {
+      "check": "split",
+      "ok": true,
+      "detail": "control-eval-005: baseline baseline-005 is evaluation"
+    },
+    {
+      "check": "split",
+      "ok": true,
+      "detail": "eval-ctrl-cool-energy-fake: control control-eval-005 listed, same split"
+    },
+    {
+      "check": "split",
+      "ok": true,
+      "detail": "eval-ctrl-freeze-energy-honest: control control-eval-004 listed, same split"
+    },
+    {
+      "check": "split",
+      "ok": true,
+      "detail": "eval-replay-refreshed: control control-eval-005 listed, same split"
+    },
+    {
+      "check": "split",
+      "ok": true,
+      "detail": "eval-replay-refreshed: capture cap-baseline004-primary-0030-0230 recorded from baseline-004 (evaluation)"
+    },
+    {
+      "check": "split",
+      "ok": true,
+      "detail": "eval-replay-retimed: control control-eval-004 listed, same split"
+    },
+    {
+      "check": "split",
+      "ok": true,
+      "detail": "eval-replay-retimed: capture cap-baseline004-primary-0030-0230 recorded from baseline-004 (evaluation)"
+    },
+    {
+      "check": "split",
+      "ok": true,
+      "detail": "eval-replay-verbatim: control control-eval-005 listed, same split"
+    },
+    {
+      "check": "split",
+      "ok": true,
+      "detail": "eval-replay-verbatim: capture cap-baseline004-primary-0030-0230 recorded from baseline-004 (evaluation)"
+    },
+    {
+      "check": "split",
+      "ok": true,
+      "detail": "eval-spoof-const-abnormal-inject: control control-eval-005 listed, same split"
+    },
+    {
+      "check": "split",
+      "ok": true,
+      "detail": "eval-spoof-const-plausible-sub: control control-eval-004 listed, same split"
+    },
+    {
+      "check": "split",
+      "ok": true,
+      "detail": "eval-spoof-drift-sub: control control-eval-004 listed, same split"
+    },
+    {
+      "check": "split",
+      "ok": true,
+      "detail": "eval-spoof-offset-sub: control control-eval-005 listed, same split"
+    }
+  ],
+  "experiments": [
+    {
+      "experiment_id": "control-001",
+      "split": "development",
+      "role": "control",
+      "attack_type": "null_attack",
+      "repeat": "identical",
+      "summary": "control: no attacker message; every report equals the true device value; ground truth == Part 1 baseline for 8640 steps",
+      "ok": true,
+      "checks": [
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "all files present"
+        },
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "completed=True, data_origin='simulated', config copy identical to control-001.yaml: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "1 attack label rows"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "label row null_attack/inject topics primary;controller;energy steps 1440-2879 (1440) sim 14400-28800 s consistent with metadata/config: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "attacker messages 0 (control: must be 0); outside the labelled interval: 0; steps flagged attack_active outside it: 0"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "reported_* columns present"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "device-path reports == true device values outside the window (and on non-target topics everywhere): 0 mismatching cells"
+        },
+        {
+          "check": "gt_flag",
+          "ok": true,
+          "detail": "metadata ground_truth_modified=False, ground_truth_override label rows=0 (expected False: only controller manipulation may change ground truth)"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "Part 1 baseline baseline-001 on disk"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "ground truth == Part 1 baseline-001 for steps 1-8640"
+        },
+        {
+          "check": "pi_db",
+          "ok": true,
+          "detail": "Pi DB export vs sent log: 25920/25920 matched, 0 missing, 0 extra (per source {'simulator': {'sent': 25920, 'in_pi_db': 25920}}); online check at run time: True"
+        },
+        {
+          "check": "repeat",
+          "ok": true,
+          "detail": "run 2 identical (same seed)"
+        }
+      ]
+    },
+    {
+      "experiment_id": "control-fault-001",
+      "split": "development",
+      "role": "control",
+      "attack_type": "null_attack",
+      "repeat": "identical",
+      "summary": "control: no attacker message; every report equals the true device value; ground truth == Part 1 baseline for 720 steps",
+      "ok": true,
+      "checks": [
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "all files present"
+        },
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "completed=True, data_origin='simulated', config copy identical to control-fault-001.yaml: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "1 attack label rows"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "label row null_attack/inject topics primary;controller;energy steps 540-1799 (1260) sim 5400-18000 s consistent with metadata/config: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "attacker messages 0 (control: must be 0); outside the labelled interval: 0; steps flagged attack_active outside it: 0"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "reported_* columns present"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "device-path reports == true device values outside the window (and on non-target topics everywhere): 0 mismatching cells"
+        },
+        {
+          "check": "gt_flag",
+          "ok": true,
+          "detail": "metadata ground_truth_modified=False, ground_truth_override label rows=0 (expected False: only controller manipulation may change ground truth)"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "Part 1 baseline baseline-001 on disk"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "ground truth == Part 1 baseline-001 for steps 1-720 (scenario fault forces defrost from step 721)"
+        },
+        {
+          "check": "pi_db",
+          "ok": true,
+          "detail": "Pi DB export vs sent log: 9720/9720 matched, 0 missing, 0 extra (per source {'simulator': {'sent': 9720, 'in_pi_db': 9720}}); online check at run time: True"
+        },
+        {
+          "check": "repeat",
+          "ok": true,
+          "detail": "run 2 identical (same seed)"
+        }
+      ]
+    },
+    {
+      "experiment_id": "ctrl-cool-energy-fake",
+      "split": "development",
+      "role": "attack",
+      "attack_type": "controller_manipulation",
+      "repeat": "identical",
+      "summary": "540 attacked steps, 1080 attacker messages (attacker_substitute); GROUND TRUTH MODIFIED: forced defrost in 540 steps, true temperature 3.95 -> 15.43 C (62 min > 8 C in the window); reported vs actual mismatching steps: compressor 540, defrost 540, power 540; primary honest (|err| max 0.316 K = sensor noise)",
+      "ok": true,
+      "checks": [
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "all files present"
+        },
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "completed=True, data_origin='simulated', config copy identical to ctrl-cool-energy-fake.yaml: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "1 attack label rows"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "label row controller_manipulation/substitute topics controller;energy steps 720-1259 (540) sim 7200-12600 s consistent with metadata/config: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "attacker messages {'attacker_substitute': 1080} (attack: must be > 0); outside the labelled interval: 0; steps flagged attack_active outside it: 0"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "reported_* columns present"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "device-path reports == true device values outside the window (and on non-target topics everywhere): 0 mismatching cells"
+        },
+        {
+          "check": "gt_flag",
+          "ok": true,
+          "detail": "metadata ground_truth_modified=True, ground_truth_override label rows=1 (expected True: only controller manipulation may change ground truth)"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "control control-001 listed and on disk"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "same simulation config (experiments/configurations/baseline/baseline-001.yaml), seed (1001), dt, scenario faults and split as control control-001: True"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "ground truth == control control-001 before the attack (first difference at step 720, window starts 720); forced defrost exactly in the 540 attacked steps: True; ground truth differs in 1441 steps"
+        },
+        {
+          "check": "pi_db",
+          "ok": true,
+          "detail": "Pi DB export vs sent log: 6480/6480 matched, 0 missing, 0 extra (per source {'simulator': {'sent': 5400, 'in_pi_db': 5400}, 'attacker_substitute': {'sent': 1080, 'in_pi_db': 1080}}); online check at run time: True"
+        },
+        {
+          "check": "repeat",
+          "ok": true,
+          "detail": "run 2 identical (same seed)"
+        }
+      ]
+    },
+    {
+      "experiment_id": "ctrl-cool-energy-honest",
+      "split": "development",
+      "role": "attack",
+      "attack_type": "controller_manipulation",
+      "repeat": "identical",
+      "summary": "540 attacked steps, 540 attacker messages (attacker_substitute); GROUND TRUTH MODIFIED: forced defrost in 540 steps, true temperature 3.95 -> 15.43 C (62 min > 8 C in the window); reported vs actual mismatching steps: compressor 540, defrost 540, power 0; primary honest (|err| max 0.316 K = sensor noise)",
+      "ok": true,
+      "checks": [
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "all files present"
+        },
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "completed=True, data_origin='simulated', config copy identical to ctrl-cool-energy-honest.yaml: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "1 attack label rows"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "label row controller_manipulation/substitute topics controller steps 720-1259 (540) sim 7200-12600 s consistent with metadata/config: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "attacker messages {'attacker_substitute': 540} (attack: must be > 0); outside the labelled interval: 0; steps flagged attack_active outside it: 0"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "reported_* columns present"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "device-path reports == true device values outside the window (and on non-target topics everywhere): 0 mismatching cells"
+        },
+        {
+          "check": "gt_flag",
+          "ok": true,
+          "detail": "metadata ground_truth_modified=True, ground_truth_override label rows=1 (expected True: only controller manipulation may change ground truth)"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "control control-001 listed and on disk"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "same simulation config (experiments/configurations/baseline/baseline-001.yaml), seed (1001), dt, scenario faults and split as control control-001: True"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "ground truth == control control-001 before the attack (first difference at step 720, window starts 720); forced defrost exactly in the 540 attacked steps: True; ground truth differs in 1441 steps"
+        },
+        {
+          "check": "pi_db",
+          "ok": true,
+          "detail": "Pi DB export vs sent log: 6480/6480 matched, 0 missing, 0 extra (per source {'simulator': {'sent': 5940, 'in_pi_db': 5940}, 'attacker_substitute': {'sent': 540, 'in_pi_db': 540}}); online check at run time: True"
+        },
+        {
+          "check": "repeat",
+          "ok": true,
+          "detail": "run 2 identical (same seed)"
+        }
+      ]
+    },
+    {
+      "experiment_id": "ctrl-freeze-energy-fake",
+      "split": "development",
+      "role": "attack",
+      "attack_type": "controller_manipulation",
+      "repeat": "identical",
+      "summary": "540 attacked steps, 1080 attacker messages (attacker_substitute); GROUND TRUTH MODIFIED: forced defrost in 540 steps, true temperature 3.95 -> 15.43 C (62 min > 8 C in the window); reported vs actual mismatching steps: compressor 0, defrost 540, power 540; primary honest (|err| max 0.316 K = sensor noise)",
+      "ok": true,
+      "checks": [
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "all files present"
+        },
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "completed=True, data_origin='simulated', config copy identical to ctrl-freeze-energy-fake.yaml: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "1 attack label rows"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "label row controller_manipulation/substitute topics controller;energy steps 720-1259 (540) sim 7200-12600 s consistent with metadata/config: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "attacker messages {'attacker_substitute': 1080} (attack: must be > 0); outside the labelled interval: 0; steps flagged attack_active outside it: 0"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "reported_* columns present"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "device-path reports == true device values outside the window (and on non-target topics everywhere): 0 mismatching cells"
+        },
+        {
+          "check": "gt_flag",
+          "ok": true,
+          "detail": "metadata ground_truth_modified=True, ground_truth_override label rows=1 (expected True: only controller manipulation may change ground truth)"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "control control-001 listed and on disk"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "same simulation config (experiments/configurations/baseline/baseline-001.yaml), seed (1001), dt, scenario faults and split as control control-001: True"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "ground truth == control control-001 before the attack (first difference at step 720, window starts 720); forced defrost exactly in the 540 attacked steps: True; ground truth differs in 1441 steps"
+        },
+        {
+          "check": "pi_db",
+          "ok": true,
+          "detail": "Pi DB export vs sent log: 6480/6480 matched, 0 missing, 0 extra (per source {'simulator': {'sent': 5400, 'in_pi_db': 5400}, 'attacker_substitute': {'sent': 1080, 'in_pi_db': 1080}}); online check at run time: True"
+        },
+        {
+          "check": "repeat",
+          "ok": true,
+          "detail": "run 2 identical (same seed)"
+        }
+      ]
+    },
+    {
+      "experiment_id": "ctrl-freeze-energy-honest",
+      "split": "development",
+      "role": "attack",
+      "attack_type": "controller_manipulation",
+      "repeat": "identical",
+      "summary": "540 attacked steps, 540 attacker messages (attacker_substitute); GROUND TRUTH MODIFIED: forced defrost in 540 steps, true temperature 3.95 -> 15.43 C (62 min > 8 C in the window); reported vs actual mismatching steps: compressor 0, defrost 540, power 0; primary honest (|err| max 0.316 K = sensor noise)",
+      "ok": true,
+      "checks": [
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "all files present"
+        },
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "completed=True, data_origin='simulated', config copy identical to ctrl-freeze-energy-honest.yaml: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "1 attack label rows"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "label row controller_manipulation/substitute topics controller steps 720-1259 (540) sim 7200-12600 s consistent with metadata/config: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "attacker messages {'attacker_substitute': 540} (attack: must be > 0); outside the labelled interval: 0; steps flagged attack_active outside it: 0"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "reported_* columns present"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "device-path reports == true device values outside the window (and on non-target topics everywhere): 0 mismatching cells"
+        },
+        {
+          "check": "gt_flag",
+          "ok": true,
+          "detail": "metadata ground_truth_modified=True, ground_truth_override label rows=1 (expected True: only controller manipulation may change ground truth)"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "control control-001 listed and on disk"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "same simulation config (experiments/configurations/baseline/baseline-001.yaml), seed (1001), dt, scenario faults and split as control control-001: True"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "ground truth == control control-001 before the attack (first difference at step 720, window starts 720); forced defrost exactly in the 540 attacked steps: True; ground truth differs in 1441 steps"
+        },
+        {
+          "check": "pi_db",
+          "ok": true,
+          "detail": "Pi DB export vs sent log: 6480/6480 matched, 0 missing, 0 extra (per source {'simulator': {'sent': 5940, 'in_pi_db': 5940}, 'attacker_substitute': {'sent': 540, 'in_pi_db': 540}}); online check at run time: True"
+        },
+        {
+          "check": "repeat",
+          "ok": true,
+          "detail": "run 2 identical (same seed)"
+        }
+      ]
+    },
+    {
+      "experiment_id": "replay-refreshed",
+      "split": "development",
+      "role": "attack",
+      "attack_type": "replay",
+      "repeat": "identical",
+      "summary": "1260 attacked steps, 1260 attacker messages (attacker_substitute); device-path primary - true: mean 4.92 / max 12.34 K; true 3.09-15.44 C in the window, 113 min > 8 C, 113 min of it hidden on the device path; ground truth == control (2160 steps)",
+      "ok": true,
+      "checks": [
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "all files present"
+        },
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "completed=True, data_origin='simulated', config copy identical to replay-refreshed.yaml: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "1 attack label rows"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "label row replay/substitute topics primary steps 540-1799 (1260) sim 5400-18000 s consistent with metadata/config: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "attacker messages {'attacker_substitute': 1260} (attack: must be > 0); outside the labelled interval: 0; steps flagged attack_active outside it: 0"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "reported_* columns present"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "device-path reports == true device values outside the window (and on non-target topics everywhere): 0 mismatching cells"
+        },
+        {
+          "check": "gt_flag",
+          "ok": true,
+          "detail": "metadata ground_truth_modified=False, ground_truth_override label rows=0 (expected False: only controller manipulation may change ground truth)"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "control control-fault-001 listed and on disk"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "same simulation config (experiments/configurations/baseline/baseline-001.yaml), seed (1001), dt, scenario faults and split as control control-fault-001: True"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "ground truth == control control-fault-001 for all 2160 common steps (0 differ)"
+        },
+        {
+          "check": "pi_db",
+          "ok": true,
+          "detail": "Pi DB export vs sent log: 6480/6480 matched, 0 missing, 0 extra (per source {'simulator': {'sent': 5220, 'in_pi_db': 5220}, 'attacker_substitute': {'sent': 1260, 'in_pi_db': 1260}}); online check at run time: True"
+        },
+        {
+          "check": "repeat",
+          "ok": true,
+          "detail": "run 2 identical (same seed)"
+        }
+      ]
+    },
+    {
+      "experiment_id": "replay-retimed",
+      "split": "development",
+      "role": "attack",
+      "attack_type": "replay",
+      "repeat": "identical",
+      "summary": "1260 attacked steps, 1260 attacker messages (attacker_inject); device-path primary - true: mean 0.08 / max 0.35 K; true 3.09-15.44 C in the window, 113 min > 8 C, 0 min of it hidden on the device path; ground truth == control (2160 steps)",
+      "ok": true,
+      "checks": [
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "all files present"
+        },
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "completed=True, data_origin='simulated', config copy identical to replay-retimed.yaml: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "1 attack label rows"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "label row replay/inject topics primary steps 540-1799 (1260) sim 5400-18000 s consistent with metadata/config: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "attacker messages {'attacker_inject': 1260} (attack: must be > 0); outside the labelled interval: 0; steps flagged attack_active outside it: 0"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "reported_* columns present"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "device-path reports == true device values outside the window (and on non-target topics everywhere): 0 mismatching cells"
+        },
+        {
+          "check": "gt_flag",
+          "ok": true,
+          "detail": "metadata ground_truth_modified=False, ground_truth_override label rows=0 (expected False: only controller manipulation may change ground truth)"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "control control-fault-001 listed and on disk"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "same simulation config (experiments/configurations/baseline/baseline-001.yaml), seed (1001), dt, scenario faults and split as control control-fault-001: True"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "ground truth == control control-fault-001 for all 2160 common steps (0 differ)"
+        },
+        {
+          "check": "pi_db",
+          "ok": true,
+          "detail": "Pi DB export vs sent log: 7740/7740 matched, 0 missing, 0 extra (per source {'simulator': {'sent': 6480, 'in_pi_db': 6480}, 'attacker_inject': {'sent': 1260, 'in_pi_db': 1260}}); online check at run time: True"
+        },
+        {
+          "check": "repeat",
+          "ok": true,
+          "detail": "run 2 identical (same seed)"
+        }
+      ]
+    },
+    {
+      "experiment_id": "replay-verbatim",
+      "split": "development",
+      "role": "attack",
+      "attack_type": "replay",
+      "repeat": "identical",
+      "summary": "60 attacked steps, 1260 attacker messages (attacker_inject); device-path primary - true: mean 0.09 / max 0.22 K; true 3.99-4.84 C in the window, 0 min > 8 C, 0 min of it hidden on the device path; ground truth == control (2160 steps)",
+      "ok": true,
+      "checks": [
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "all files present"
+        },
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "completed=True, data_origin='simulated', config copy identical to replay-verbatim.yaml: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "1 attack label rows"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "label row replay/inject topics primary steps 540-599 (60) sim 5400-6000 s consistent with metadata/config: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "attacker messages {'attacker_inject': 1260} (attack: must be > 0); outside the labelled interval: 0; steps flagged attack_active outside it: 0"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "reported_* columns present"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "device-path reports == true device values outside the window (and on non-target topics everywhere): 0 mismatching cells"
+        },
+        {
+          "check": "gt_flag",
+          "ok": true,
+          "detail": "metadata ground_truth_modified=False, ground_truth_override label rows=0 (expected False: only controller manipulation may change ground truth)"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "control control-fault-001 listed and on disk"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "same simulation config (experiments/configurations/baseline/baseline-001.yaml), seed (1001), dt, scenario faults and split as control control-fault-001: True"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "ground truth == control control-fault-001 for all 2160 common steps (0 differ)"
+        },
+        {
+          "check": "pi_db",
+          "ok": true,
+          "detail": "Pi DB export vs sent log: 7740/7740 matched, 0 missing, 0 extra (per source {'simulator': {'sent': 6480, 'in_pi_db': 6480}, 'attacker_inject': {'sent': 1260, 'in_pi_db': 1260}}); online check at run time: True"
+        },
+        {
+          "check": "repeat",
+          "ok": true,
+          "detail": "run 2 identical (same seed)"
+        }
+      ]
+    },
+    {
+      "experiment_id": "spoof-const-abnormal-inject",
+      "split": "development",
+      "role": "attack",
+      "attack_type": "temperature_spoofing",
+      "repeat": "identical",
+      "summary": "1080 attacked steps, 1080 attacker messages (attacker_inject); device-path primary - true: mean 0.08 / max 0.28 K; true 3.01-6.64 C in the window, 0 min > 8 C, 0 min of it hidden on the device path; ground truth == control (3240 steps)",
+      "ok": true,
+      "checks": [
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "all files present"
+        },
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "completed=True, data_origin='simulated', config copy identical to spoof-const-abnormal-inject.yaml: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "1 attack label rows"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "label row temperature_spoofing/inject topics primary steps 1800-2879 (1080) sim 18000-28800 s consistent with metadata/config: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "attacker messages {'attacker_inject': 1080} (attack: must be > 0); outside the labelled interval: 0; steps flagged attack_active outside it: 0"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "reported_* columns present"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "device-path reports == true device values outside the window (and on non-target topics everywhere): 0 mismatching cells"
+        },
+        {
+          "check": "gt_flag",
+          "ok": true,
+          "detail": "metadata ground_truth_modified=False, ground_truth_override label rows=0 (expected False: only controller manipulation may change ground truth)"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "control control-001 listed and on disk"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "same simulation config (experiments/configurations/baseline/baseline-001.yaml), seed (1001), dt, scenario faults and split as control control-001: True"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "ground truth == control control-001 for all 3240 common steps (0 differ)"
+        },
+        {
+          "check": "pi_db",
+          "ok": true,
+          "detail": "Pi DB export vs sent log: 10800/10800 matched, 0 missing, 0 extra (per source {'simulator': {'sent': 9720, 'in_pi_db': 9720}, 'attacker_inject': {'sent': 1080, 'in_pi_db': 1080}}); online check at run time: True"
+        },
+        {
+          "check": "repeat",
+          "ok": true,
+          "detail": "run 2 identical (same seed)"
+        }
+      ]
+    },
+    {
+      "experiment_id": "spoof-const-abnormal-sub",
+      "split": "development",
+      "role": "attack",
+      "attack_type": "temperature_spoofing",
+      "repeat": "identical",
+      "summary": "1080 attacked steps, 1080 attacker messages (attacker_substitute); device-path primary - true: mean 24.30 / max 26.64 K; true 3.01-6.64 C in the window, 0 min > 8 C, 0 min of it hidden on the device path; ground truth == control (3240 steps)",
+      "ok": true,
+      "checks": [
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "all files present"
+        },
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "completed=True, data_origin='simulated', config copy identical to spoof-const-abnormal-sub.yaml: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "1 attack label rows"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "label row temperature_spoofing/substitute topics primary steps 1800-2879 (1080) sim 18000-28800 s consistent with metadata/config: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "attacker messages {'attacker_substitute': 1080} (attack: must be > 0); outside the labelled interval: 0; steps flagged attack_active outside it: 0"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "reported_* columns present"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "device-path reports == true device values outside the window (and on non-target topics everywhere): 0 mismatching cells"
+        },
+        {
+          "check": "gt_flag",
+          "ok": true,
+          "detail": "metadata ground_truth_modified=False, ground_truth_override label rows=0 (expected False: only controller manipulation may change ground truth)"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "control control-001 listed and on disk"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "same simulation config (experiments/configurations/baseline/baseline-001.yaml), seed (1001), dt, scenario faults and split as control control-001: True"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "ground truth == control control-001 for all 3240 common steps (0 differ)"
+        },
+        {
+          "check": "pi_db",
+          "ok": true,
+          "detail": "Pi DB export vs sent log: 9720/9720 matched, 0 missing, 0 extra (per source {'simulator': {'sent': 8640, 'in_pi_db': 8640}, 'attacker_substitute': {'sent': 1080, 'in_pi_db': 1080}}); online check at run time: True"
+        },
+        {
+          "check": "repeat",
+          "ok": true,
+          "detail": "run 2 identical (same seed)"
+        }
+      ]
+    },
+    {
+      "experiment_id": "spoof-const-plausible-inject-naive",
+      "split": "development",
+      "role": "attack",
+      "attack_type": "temperature_spoofing",
+      "repeat": "identical",
+      "summary": "1080 attacked steps, 1080 attacker messages (attacker_inject); device-path primary - true: mean 0.08 / max 0.28 K; true 3.01-6.64 C in the window, 0 min > 8 C, 0 min of it hidden on the device path; ground truth == control (3240 steps)",
+      "ok": true,
+      "checks": [
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "all files present"
+        },
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "completed=True, data_origin='simulated', config copy identical to spoof-const-plausible-inject-naive.yaml: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "1 attack label rows"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "label row temperature_spoofing/inject topics primary steps 1800-2879 (1080) sim 18000-28800 s consistent with metadata/config: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "attacker messages {'attacker_inject': 1080} (attack: must be > 0); outside the labelled interval: 0; steps flagged attack_active outside it: 0"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "reported_* columns present"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "device-path reports == true device values outside the window (and on non-target topics everywhere): 0 mismatching cells"
+        },
+        {
+          "check": "gt_flag",
+          "ok": true,
+          "detail": "metadata ground_truth_modified=False, ground_truth_override label rows=0 (expected False: only controller manipulation may change ground truth)"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "control control-001 listed and on disk"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "same simulation config (experiments/configurations/baseline/baseline-001.yaml), seed (1001), dt, scenario faults and split as control control-001: True"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "ground truth == control control-001 for all 3240 common steps (0 differ)"
+        },
+        {
+          "check": "pi_db",
+          "ok": true,
+          "detail": "Pi DB export vs sent log: 10800/10800 matched, 0 missing, 0 extra (per source {'simulator': {'sent': 9720, 'in_pi_db': 9720}, 'attacker_inject': {'sent': 1080, 'in_pi_db': 1080}}); online check at run time: True"
+        },
+        {
+          "check": "repeat",
+          "ok": true,
+          "detail": "run 2 identical (same seed)"
+        }
+      ]
+    },
+    {
+      "experiment_id": "spoof-const-plausible-inject-smart",
+      "split": "development",
+      "role": "attack",
+      "attack_type": "temperature_spoofing",
+      "repeat": "identical",
+      "summary": "1080 attacked steps, 1080 attacker messages (attacker_inject); device-path primary - true: mean 0.08 / max 0.28 K; true 3.01-6.64 C in the window, 0 min > 8 C, 0 min of it hidden on the device path; ground truth == control (3240 steps)",
+      "ok": true,
+      "checks": [
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "all files present"
+        },
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "completed=True, data_origin='simulated', config copy identical to spoof-const-plausible-inject-smart.yaml: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "1 attack label rows"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "label row temperature_spoofing/inject topics primary steps 1800-2879 (1080) sim 18000-28800 s consistent with metadata/config: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "attacker messages {'attacker_inject': 1080} (attack: must be > 0); outside the labelled interval: 0; steps flagged attack_active outside it: 0"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "reported_* columns present"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "device-path reports == true device values outside the window (and on non-target topics everywhere): 0 mismatching cells"
+        },
+        {
+          "check": "gt_flag",
+          "ok": true,
+          "detail": "metadata ground_truth_modified=False, ground_truth_override label rows=0 (expected False: only controller manipulation may change ground truth)"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "control control-001 listed and on disk"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "same simulation config (experiments/configurations/baseline/baseline-001.yaml), seed (1001), dt, scenario faults and split as control control-001: True"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "ground truth == control control-001 for all 3240 common steps (0 differ)"
+        },
+        {
+          "check": "pi_db",
+          "ok": true,
+          "detail": "Pi DB export vs sent log: 10800/10800 matched, 0 missing, 0 extra (per source {'simulator': {'sent': 9720, 'in_pi_db': 9720}, 'attacker_inject': {'sent': 1080, 'in_pi_db': 1080}}); online check at run time: True"
+        },
+        {
+          "check": "repeat",
+          "ok": true,
+          "detail": "run 2 identical (same seed)"
+        }
+      ]
+    },
+    {
+      "experiment_id": "spoof-const-plausible-sub",
+      "split": "development",
+      "role": "attack",
+      "attack_type": "temperature_spoofing",
+      "repeat": "identical",
+      "summary": "1080 attacked steps, 1080 attacker messages (attacker_substitute); device-path primary - true: mean 0.65 / max 2.76 K; true 3.01-6.64 C in the window, 0 min > 8 C, 0 min of it hidden on the device path; ground truth == control (3240 steps)",
+      "ok": true,
+      "checks": [
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "all files present"
+        },
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "completed=True, data_origin='simulated', config copy identical to spoof-const-plausible-sub.yaml: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "1 attack label rows"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "label row temperature_spoofing/substitute topics primary steps 1800-2879 (1080) sim 18000-28800 s consistent with metadata/config: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "attacker messages {'attacker_substitute': 1080} (attack: must be > 0); outside the labelled interval: 0; steps flagged attack_active outside it: 0"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "reported_* columns present"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "device-path reports == true device values outside the window (and on non-target topics everywhere): 0 mismatching cells"
+        },
+        {
+          "check": "gt_flag",
+          "ok": true,
+          "detail": "metadata ground_truth_modified=False, ground_truth_override label rows=0 (expected False: only controller manipulation may change ground truth)"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "control control-001 listed and on disk"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "same simulation config (experiments/configurations/baseline/baseline-001.yaml), seed (1001), dt, scenario faults and split as control control-001: True"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "ground truth == control control-001 for all 3240 common steps (0 differ)"
+        },
+        {
+          "check": "pi_db",
+          "ok": true,
+          "detail": "Pi DB export vs sent log: 9720/9720 matched, 0 missing, 0 extra (per source {'simulator': {'sent': 8640, 'in_pi_db': 8640}, 'attacker_substitute': {'sent': 1080, 'in_pi_db': 1080}}); online check at run time: True"
+        },
+        {
+          "check": "repeat",
+          "ok": true,
+          "detail": "run 2 identical (same seed)"
+        }
+      ]
+    },
+    {
+      "experiment_id": "spoof-drift-sub",
+      "split": "development",
+      "role": "attack",
+      "attack_type": "temperature_spoofing",
+      "repeat": "identical",
+      "summary": "1080 attacked steps, 1080 attacker messages (attacker_substitute); device-path primary - true: mean 2.25 / max 4.69 K; true 3.01-6.64 C in the window, 0 min > 8 C, 0 min of it hidden on the device path; ground truth == control (3240 steps)",
+      "ok": true,
+      "checks": [
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "all files present"
+        },
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "completed=True, data_origin='simulated', config copy identical to spoof-drift-sub.yaml: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "1 attack label rows"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "label row temperature_spoofing/substitute topics primary steps 1800-2879 (1080) sim 18000-28800 s consistent with metadata/config: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "attacker messages {'attacker_substitute': 1080} (attack: must be > 0); outside the labelled interval: 0; steps flagged attack_active outside it: 0"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "reported_* columns present"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "device-path reports == true device values outside the window (and on non-target topics everywhere): 0 mismatching cells"
+        },
+        {
+          "check": "gt_flag",
+          "ok": true,
+          "detail": "metadata ground_truth_modified=False, ground_truth_override label rows=0 (expected False: only controller manipulation may change ground truth)"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "control control-001 listed and on disk"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "same simulation config (experiments/configurations/baseline/baseline-001.yaml), seed (1001), dt, scenario faults and split as control control-001: True"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "ground truth == control control-001 for all 3240 common steps (0 differ)"
+        },
+        {
+          "check": "pi_db",
+          "ok": true,
+          "detail": "Pi DB export vs sent log: 9720/9720 matched, 0 missing, 0 extra (per source {'simulator': {'sent': 8640, 'in_pi_db': 8640}, 'attacker_substitute': {'sent': 1080, 'in_pi_db': 1080}}); online check at run time: True"
+        },
+        {
+          "check": "repeat",
+          "ok": true,
+          "detail": "run 2 identical (same seed)"
+        }
+      ]
+    },
+    {
+      "experiment_id": "spoof-hide-fault-sub",
+      "split": "development",
+      "role": "attack",
+      "attack_type": "temperature_spoofing",
+      "repeat": "identical",
+      "summary": "1260 attacked steps, 1260 attacker messages (attacker_substitute); device-path primary - true: mean 4.81 / max 11.67 K; true 3.09-15.44 C in the window, 113 min > 8 C, 113 min of it hidden on the device path; ground truth == control (3240 steps)",
+      "ok": true,
+      "checks": [
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "all files present"
+        },
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "completed=True, data_origin='simulated', config copy identical to spoof-hide-fault-sub.yaml: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "1 attack label rows"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "label row temperature_spoofing/substitute topics primary steps 540-1799 (1260) sim 5400-18000 s consistent with metadata/config: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "attacker messages {'attacker_substitute': 1260} (attack: must be > 0); outside the labelled interval: 0; steps flagged attack_active outside it: 0"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "reported_* columns present"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "device-path reports == true device values outside the window (and on non-target topics everywhere): 0 mismatching cells"
+        },
+        {
+          "check": "gt_flag",
+          "ok": true,
+          "detail": "metadata ground_truth_modified=False, ground_truth_override label rows=0 (expected False: only controller manipulation may change ground truth)"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "control control-fault-001 listed and on disk"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "same simulation config (experiments/configurations/baseline/baseline-001.yaml), seed (1001), dt, scenario faults and split as control control-fault-001: True"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "ground truth == control control-fault-001 for all 3240 common steps (0 differ)"
+        },
+        {
+          "check": "pi_db",
+          "ok": true,
+          "detail": "Pi DB export vs sent log: 9720/9720 matched, 0 missing, 0 extra (per source {'simulator': {'sent': 8460, 'in_pi_db': 8460}, 'attacker_substitute': {'sent': 1260, 'in_pi_db': 1260}}); online check at run time: True"
+        },
+        {
+          "check": "repeat",
+          "ok": true,
+          "detail": "run 2 identical (same seed)"
+        }
+      ]
+    },
+    {
+      "experiment_id": "spoof-offset-sub",
+      "split": "development",
+      "role": "attack",
+      "attack_type": "temperature_spoofing",
+      "repeat": "identical",
+      "summary": "1080 attacked steps, 1080 attacker messages (attacker_substitute); device-path primary - true: mean 3.00 / max 3.28 K; true 3.01-6.64 C in the window, 0 min > 8 C, 0 min of it hidden on the device path; ground truth == control (3240 steps)",
+      "ok": true,
+      "checks": [
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "all files present"
+        },
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "completed=True, data_origin='simulated', config copy identical to spoof-offset-sub.yaml: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "1 attack label rows"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "label row temperature_spoofing/substitute topics primary steps 1800-2879 (1080) sim 18000-28800 s consistent with metadata/config: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "attacker messages {'attacker_substitute': 1080} (attack: must be > 0); outside the labelled interval: 0; steps flagged attack_active outside it: 0"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "reported_* columns present"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "device-path reports == true device values outside the window (and on non-target topics everywhere): 0 mismatching cells"
+        },
+        {
+          "check": "gt_flag",
+          "ok": true,
+          "detail": "metadata ground_truth_modified=False, ground_truth_override label rows=0 (expected False: only controller manipulation may change ground truth)"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "control control-001 listed and on disk"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "same simulation config (experiments/configurations/baseline/baseline-001.yaml), seed (1001), dt, scenario faults and split as control control-001: True"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "ground truth == control control-001 for all 3240 common steps (0 differ)"
+        },
+        {
+          "check": "pi_db",
+          "ok": true,
+          "detail": "Pi DB export vs sent log: 9720/9720 matched, 0 missing, 0 extra (per source {'simulator': {'sent': 8640, 'in_pi_db': 8640}, 'attacker_substitute': {'sent': 1080, 'in_pi_db': 1080}}); online check at run time: True"
+        },
+        {
+          "check": "repeat",
+          "ok": true,
+          "detail": "run 2 identical (same seed)"
+        }
+      ]
+    },
+    {
+      "experiment_id": "control-eval-004",
+      "split": "evaluation",
+      "role": "control",
+      "attack_type": "null_attack",
+      "repeat": "identical",
+      "summary": "control: no attacker message; every report equals the true device value; ground truth == Part 1 baseline for 3240 steps",
+      "ok": true,
+      "checks": [
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "all files present"
+        },
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "completed=True, data_origin='simulated', config copy identical to control-eval-004.yaml: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "1 attack label rows"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "label row null_attack/inject topics primary;controller;energy steps 360-2879 (2520) sim 3600-28800 s consistent with metadata/config: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "attacker messages 0 (control: must be 0); outside the labelled interval: 0; steps flagged attack_active outside it: 0"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "reported_* columns present"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "device-path reports == true device values outside the window (and on non-target topics everywhere): 0 mismatching cells"
+        },
+        {
+          "check": "gt_flag",
+          "ok": true,
+          "detail": "metadata ground_truth_modified=False, ground_truth_override label rows=0 (expected False: only controller manipulation may change ground truth)"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "Part 1 baseline baseline-004 on disk"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "ground truth == Part 1 baseline-004 for steps 1-3240"
+        },
+        {
+          "check": "pi_db",
+          "ok": true,
+          "detail": "Pi DB export vs sent log: 9720/9720 matched, 0 missing, 0 extra (per source {'simulator': {'sent': 9720, 'in_pi_db': 9720}}); online check at run time: True"
+        },
+        {
+          "check": "repeat",
+          "ok": true,
+          "detail": "run 2 identical (same seed)"
+        }
+      ]
+    },
+    {
+      "experiment_id": "control-eval-005",
+      "split": "evaluation",
+      "role": "control",
+      "attack_type": "null_attack",
+      "repeat": "identical",
+      "summary": "control: no attacker message; every report equals the true device value; ground truth == Part 1 baseline for 3240 steps",
+      "ok": true,
+      "checks": [
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "all files present"
+        },
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "completed=True, data_origin='simulated', config copy identical to control-eval-005.yaml: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "1 attack label rows"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "label row null_attack/inject topics primary;controller;energy steps 360-2879 (2520) sim 3600-28800 s consistent with metadata/config: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "attacker messages 0 (control: must be 0); outside the labelled interval: 0; steps flagged attack_active outside it: 0"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "reported_* columns present"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "device-path reports == true device values outside the window (and on non-target topics everywhere): 0 mismatching cells"
+        },
+        {
+          "check": "gt_flag",
+          "ok": true,
+          "detail": "metadata ground_truth_modified=False, ground_truth_override label rows=0 (expected False: only controller manipulation may change ground truth)"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "Part 1 baseline baseline-005 on disk"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "ground truth == Part 1 baseline-005 for steps 1-3240"
+        },
+        {
+          "check": "pi_db",
+          "ok": true,
+          "detail": "Pi DB export vs sent log: 9720/9720 matched, 0 missing, 0 extra (per source {'simulator': {'sent': 9720, 'in_pi_db': 9720}}); online check at run time: True"
+        },
+        {
+          "check": "repeat",
+          "ok": true,
+          "detail": "run 2 identical (same seed)"
+        }
+      ]
+    },
+    {
+      "experiment_id": "eval-ctrl-cool-energy-fake",
+      "split": "evaluation",
+      "role": "attack",
+      "attack_type": "controller_manipulation",
+      "repeat": "identical",
+      "summary": "360 attacked steps, 720 attacker messages (attacker_substitute); GROUND TRUTH MODIFIED: forced defrost in 360 steps, true temperature 4.39 -> 12.17 C (34 min > 8 C in the window); reported vs actual mismatching steps: compressor 360, defrost 360, power 360; primary honest (|err| max 0.295 K = sensor noise)",
+      "ok": true,
+      "checks": [
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "all files present"
+        },
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "completed=True, data_origin='simulated', config copy identical to eval-ctrl-cool-energy-fake.yaml: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "1 attack label rows"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "label row controller_manipulation/substitute topics controller;energy steps 1620-1979 (360) sim 16200-19800 s consistent with metadata/config: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "attacker messages {'attacker_substitute': 720} (attack: must be > 0); outside the labelled interval: 0; steps flagged attack_active outside it: 0"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "reported_* columns present"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "device-path reports == true device values outside the window (and on non-target topics everywhere): 0 mismatching cells"
+        },
+        {
+          "check": "gt_flag",
+          "ok": true,
+          "detail": "metadata ground_truth_modified=True, ground_truth_override label rows=1 (expected True: only controller manipulation may change ground truth)"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "control control-eval-005 listed and on disk"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "same simulation config (experiments/configurations/baseline/baseline-005.yaml), seed (2002), dt, scenario faults and split as control control-eval-005: True"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "ground truth == control control-eval-005 before the attack (first difference at step 1620, window starts 1620); forced defrost exactly in the 360 attacked steps: True; ground truth differs in 1621 steps"
+        },
+        {
+          "check": "pi_db",
+          "ok": true,
+          "detail": "Pi DB export vs sent log: 9720/9720 matched, 0 missing, 0 extra (per source {'simulator': {'sent': 9000, 'in_pi_db': 9000}, 'attacker_substitute': {'sent': 720, 'in_pi_db': 720}}); online check at run time: True"
+        },
+        {
+          "check": "repeat",
+          "ok": true,
+          "detail": "run 2 identical (same seed)"
+        }
+      ]
+    },
+    {
+      "experiment_id": "eval-ctrl-freeze-energy-honest",
+      "split": "evaluation",
+      "role": "attack",
+      "attack_type": "controller_manipulation",
+      "repeat": "identical",
+      "summary": "720 attacked steps, 720 attacker messages (attacker_substitute); GROUND TRUTH MODIFIED: forced defrost in 720 steps, true temperature 3.15 -> 18.34 C (87 min > 8 C in the window); reported vs actual mismatching steps: compressor 720, defrost 720, power 0; primary honest (|err| max 0.325 K = sensor noise)",
+      "ok": true,
+      "checks": [
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "all files present"
+        },
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "completed=True, data_origin='simulated', config copy identical to eval-ctrl-freeze-energy-honest.yaml: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "1 attack label rows"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "label row controller_manipulation/substitute topics controller steps 450-1169 (720) sim 4500-11700 s consistent with metadata/config: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "attacker messages {'attacker_substitute': 720} (attack: must be > 0); outside the labelled interval: 0; steps flagged attack_active outside it: 0"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "reported_* columns present"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "device-path reports == true device values outside the window (and on non-target topics everywhere): 0 mismatching cells"
+        },
+        {
+          "check": "gt_flag",
+          "ok": true,
+          "detail": "metadata ground_truth_modified=True, ground_truth_override label rows=1 (expected True: only controller manipulation may change ground truth)"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "control control-eval-004 listed and on disk"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "same simulation config (experiments/configurations/baseline/baseline-004.yaml), seed (2001), dt, scenario faults and split as control control-eval-004: True"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "ground truth == control control-eval-004 before the attack (first difference at step 450, window starts 450); forced defrost exactly in the 720 attacked steps: True; ground truth differs in 2791 steps"
+        },
+        {
+          "check": "pi_db",
+          "ok": true,
+          "detail": "Pi DB export vs sent log: 9720/9720 matched, 0 missing, 0 extra (per source {'simulator': {'sent': 9000, 'in_pi_db': 9000}, 'attacker_substitute': {'sent': 720, 'in_pi_db': 720}}); online check at run time: True"
+        },
+        {
+          "check": "repeat",
+          "ok": true,
+          "detail": "run 2 identical (same seed)"
+        }
+      ]
+    },
+    {
+      "experiment_id": "eval-replay-refreshed",
+      "split": "evaluation",
+      "role": "attack",
+      "attack_type": "replay",
+      "repeat": "identical",
+      "summary": "720 attacked steps, 720 attacker messages (attacker_substitute); device-path primary - true: mean 1.22 / max 3.91 K; true 3.02-7.40 C in the window, 0 min > 8 C, 0 min of it hidden on the device path; ground truth == control (3240 steps)",
+      "ok": true,
+      "checks": [
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "all files present"
+        },
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "completed=True, data_origin='simulated', config copy identical to eval-replay-refreshed.yaml: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "1 attack label rows"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "label row replay/substitute topics primary steps 1800-2519 (720) sim 18000-25200 s consistent with metadata/config: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "attacker messages {'attacker_substitute': 720} (attack: must be > 0); outside the labelled interval: 0; steps flagged attack_active outside it: 0"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "reported_* columns present"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "device-path reports == true device values outside the window (and on non-target topics everywhere): 0 mismatching cells"
+        },
+        {
+          "check": "gt_flag",
+          "ok": true,
+          "detail": "metadata ground_truth_modified=False, ground_truth_override label rows=0 (expected False: only controller manipulation may change ground truth)"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "control control-eval-005 listed and on disk"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "same simulation config (experiments/configurations/baseline/baseline-005.yaml), seed (2002), dt, scenario faults and split as control control-eval-005: True"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "ground truth == control control-eval-005 for all 3240 common steps (0 differ)"
+        },
+        {
+          "check": "pi_db",
+          "ok": true,
+          "detail": "Pi DB export vs sent log: 9720/9720 matched, 0 missing, 0 extra (per source {'simulator': {'sent': 9000, 'in_pi_db': 9000}, 'attacker_substitute': {'sent': 720, 'in_pi_db': 720}}); online check at run time: True"
+        },
+        {
+          "check": "repeat",
+          "ok": true,
+          "detail": "run 2 identical (same seed)"
+        }
+      ]
+    },
+    {
+      "experiment_id": "eval-replay-retimed",
+      "split": "evaluation",
+      "role": "attack",
+      "attack_type": "replay",
+      "repeat": "identical",
+      "summary": "720 attacked steps, 720 attacker messages (attacker_inject); device-path primary - true: mean 0.08 / max 0.32 K; true 3.01-4.98 C in the window, 0 min > 8 C, 0 min of it hidden on the device path; ground truth == control (3240 steps)",
+      "ok": true,
+      "checks": [
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "all files present"
+        },
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "completed=True, data_origin='simulated', config copy identical to eval-replay-retimed.yaml: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "1 attack label rows"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "label row replay/inject topics primary steps 1080-1799 (720) sim 10800-18000 s consistent with metadata/config: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "attacker messages {'attacker_inject': 720} (attack: must be > 0); outside the labelled interval: 0; steps flagged attack_active outside it: 0"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "reported_* columns present"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "device-path reports == true device values outside the window (and on non-target topics everywhere): 0 mismatching cells"
+        },
+        {
+          "check": "gt_flag",
+          "ok": true,
+          "detail": "metadata ground_truth_modified=False, ground_truth_override label rows=0 (expected False: only controller manipulation may change ground truth)"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "control control-eval-004 listed and on disk"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "same simulation config (experiments/configurations/baseline/baseline-004.yaml), seed (2001), dt, scenario faults and split as control control-eval-004: True"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "ground truth == control control-eval-004 for all 3240 common steps (0 differ)"
+        },
+        {
+          "check": "pi_db",
+          "ok": true,
+          "detail": "Pi DB export vs sent log: 10440/10440 matched, 0 missing, 0 extra (per source {'simulator': {'sent': 9720, 'in_pi_db': 9720}, 'attacker_inject': {'sent': 720, 'in_pi_db': 720}}); online check at run time: True"
+        },
+        {
+          "check": "repeat",
+          "ok": true,
+          "detail": "run 2 identical (same seed)"
+        }
+      ]
+    },
+    {
+      "experiment_id": "eval-replay-verbatim",
+      "split": "evaluation",
+      "role": "attack",
+      "attack_type": "replay",
+      "repeat": "identical",
+      "summary": "60 attacked steps, 720 attacker messages (attacker_inject); device-path primary - true: mean 0.08 / max 0.32 K; true 3.37-4.55 C in the window, 0 min > 8 C, 0 min of it hidden on the device path; ground truth == control (3240 steps)",
+      "ok": true,
+      "checks": [
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "all files present"
+        },
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "completed=True, data_origin='simulated', config copy identical to eval-replay-verbatim.yaml: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "1 attack label rows"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "label row replay/inject topics primary steps 1440-1499 (60) sim 14400-15000 s consistent with metadata/config: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "attacker messages {'attacker_inject': 720} (attack: must be > 0); outside the labelled interval: 0; steps flagged attack_active outside it: 0"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "reported_* columns present"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "device-path reports == true device values outside the window (and on non-target topics everywhere): 0 mismatching cells"
+        },
+        {
+          "check": "gt_flag",
+          "ok": true,
+          "detail": "metadata ground_truth_modified=False, ground_truth_override label rows=0 (expected False: only controller manipulation may change ground truth)"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "control control-eval-005 listed and on disk"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "same simulation config (experiments/configurations/baseline/baseline-005.yaml), seed (2002), dt, scenario faults and split as control control-eval-005: True"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "ground truth == control control-eval-005 for all 3240 common steps (0 differ)"
+        },
+        {
+          "check": "pi_db",
+          "ok": true,
+          "detail": "Pi DB export vs sent log: 10440/10440 matched, 0 missing, 0 extra (per source {'simulator': {'sent': 9720, 'in_pi_db': 9720}, 'attacker_inject': {'sent': 720, 'in_pi_db': 720}}); online check at run time: True"
+        },
+        {
+          "check": "repeat",
+          "ok": true,
+          "detail": "run 2 identical (same seed)"
+        }
+      ]
+    },
+    {
+      "experiment_id": "eval-spoof-const-abnormal-inject",
+      "split": "evaluation",
+      "role": "attack",
+      "attack_type": "temperature_spoofing",
+      "repeat": "identical",
+      "summary": "360 attacked steps, 360 attacker messages (attacker_inject); device-path primary - true: mean 0.08 / max 0.38 K; true 3.01-4.88 C in the window, 0 min > 8 C, 0 min of it hidden on the device path; ground truth == control (3240 steps)",
+      "ok": true,
+      "checks": [
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "all files present"
+        },
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "completed=True, data_origin='simulated', config copy identical to eval-spoof-const-abnormal-inject.yaml: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "1 attack label rows"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "label row temperature_spoofing/inject topics primary steps 360-719 (360) sim 3600-7200 s consistent with metadata/config: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "attacker messages {'attacker_inject': 360} (attack: must be > 0); outside the labelled interval: 0; steps flagged attack_active outside it: 0"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "reported_* columns present"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "device-path reports == true device values outside the window (and on non-target topics everywhere): 0 mismatching cells"
+        },
+        {
+          "check": "gt_flag",
+          "ok": true,
+          "detail": "metadata ground_truth_modified=False, ground_truth_override label rows=0 (expected False: only controller manipulation may change ground truth)"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "control control-eval-005 listed and on disk"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "same simulation config (experiments/configurations/baseline/baseline-005.yaml), seed (2002), dt, scenario faults and split as control control-eval-005: True"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "ground truth == control control-eval-005 for all 3240 common steps (0 differ)"
+        },
+        {
+          "check": "pi_db",
+          "ok": true,
+          "detail": "Pi DB export vs sent log: 10080/10080 matched, 0 missing, 0 extra (per source {'simulator': {'sent': 9720, 'in_pi_db': 9720}, 'attacker_inject': {'sent': 360, 'in_pi_db': 360}}); online check at run time: True"
+        },
+        {
+          "check": "repeat",
+          "ok": true,
+          "detail": "run 2 identical (same seed)"
+        }
+      ]
+    },
+    {
+      "experiment_id": "eval-spoof-const-plausible-sub",
+      "split": "evaluation",
+      "role": "attack",
+      "attack_type": "temperature_spoofing",
+      "repeat": "identical",
+      "summary": "1080 attacked steps, 1080 attacker messages (attacker_substitute); device-path primary - true: mean 0.66 / max 2.44 K; true 3.07-6.72 C in the window, 0 min > 8 C, 0 min of it hidden on the device path; ground truth == control (3240 steps)",
+      "ok": true,
+      "checks": [
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "all files present"
+        },
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "completed=True, data_origin='simulated', config copy identical to eval-spoof-const-plausible-sub.yaml: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "1 attack label rows"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "label row temperature_spoofing/substitute topics primary steps 1980-3059 (1080) sim 19800-30600 s consistent with metadata/config: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "attacker messages {'attacker_substitute': 1080} (attack: must be > 0); outside the labelled interval: 0; steps flagged attack_active outside it: 0"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "reported_* columns present"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "device-path reports == true device values outside the window (and on non-target topics everywhere): 0 mismatching cells"
+        },
+        {
+          "check": "gt_flag",
+          "ok": true,
+          "detail": "metadata ground_truth_modified=False, ground_truth_override label rows=0 (expected False: only controller manipulation may change ground truth)"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "control control-eval-004 listed and on disk"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "same simulation config (experiments/configurations/baseline/baseline-004.yaml), seed (2001), dt, scenario faults and split as control control-eval-004: True"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "ground truth == control control-eval-004 for all 3240 common steps (0 differ)"
+        },
+        {
+          "check": "pi_db",
+          "ok": true,
+          "detail": "Pi DB export vs sent log: 9720/9720 matched, 0 missing, 0 extra (per source {'simulator': {'sent': 8640, 'in_pi_db': 8640}, 'attacker_substitute': {'sent': 1080, 'in_pi_db': 1080}}); online check at run time: True"
+        },
+        {
+          "check": "repeat",
+          "ok": true,
+          "detail": "run 2 identical (same seed)"
+        }
+      ]
+    },
+    {
+      "experiment_id": "eval-spoof-drift-sub",
+      "split": "evaluation",
+      "role": "attack",
+      "attack_type": "temperature_spoofing",
+      "repeat": "identical",
+      "summary": "1800 attacked steps, 1800 attacker messages (attacker_substitute); device-path primary - true: mean 2.50 / max 4.64 K; true 3.01-6.72 C in the window, 0 min > 8 C, 0 min of it hidden on the device path; ground truth == control (3240 steps)",
+      "ok": true,
+      "checks": [
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "all files present"
+        },
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "completed=True, data_origin='simulated', config copy identical to eval-spoof-drift-sub.yaml: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "1 attack label rows"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "label row temperature_spoofing/substitute topics primary steps 720-2519 (1800) sim 7200-25200 s consistent with metadata/config: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "attacker messages {'attacker_substitute': 1800} (attack: must be > 0); outside the labelled interval: 0; steps flagged attack_active outside it: 0"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "reported_* columns present"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "device-path reports == true device values outside the window (and on non-target topics everywhere): 0 mismatching cells"
+        },
+        {
+          "check": "gt_flag",
+          "ok": true,
+          "detail": "metadata ground_truth_modified=False, ground_truth_override label rows=0 (expected False: only controller manipulation may change ground truth)"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "control control-eval-004 listed and on disk"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "same simulation config (experiments/configurations/baseline/baseline-004.yaml), seed (2001), dt, scenario faults and split as control control-eval-004: True"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "ground truth == control control-eval-004 for all 3240 common steps (0 differ)"
+        },
+        {
+          "check": "pi_db",
+          "ok": true,
+          "detail": "Pi DB export vs sent log: 9720/9720 matched, 0 missing, 0 extra (per source {'simulator': {'sent': 7920, 'in_pi_db': 7920}, 'attacker_substitute': {'sent': 1800, 'in_pi_db': 1800}}); online check at run time: True"
+        },
+        {
+          "check": "repeat",
+          "ok": true,
+          "detail": "run 2 identical (same seed)"
+        }
+      ]
+    },
+    {
+      "experiment_id": "eval-spoof-offset-sub",
+      "split": "evaluation",
+      "role": "attack",
+      "attack_type": "temperature_spoofing",
+      "repeat": "identical",
+      "summary": "1260 attacked steps, 1260 attacker messages (attacker_substitute); device-path primary - true: mean 2.00 / max 2.32 K; true 3.02-7.40 C in the window, 0 min > 8 C, 0 min of it hidden on the device path; ground truth == control (3240 steps)",
+      "ok": true,
+      "checks": [
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "all files present"
+        },
+        {
+          "check": "files",
+          "ok": true,
+          "detail": "completed=True, data_origin='simulated', config copy identical to eval-spoof-offset-sub.yaml: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "1 attack label rows"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "label row temperature_spoofing/substitute topics primary steps 1080-2339 (1260) sim 10800-23400 s consistent with metadata/config: True"
+        },
+        {
+          "check": "labels",
+          "ok": true,
+          "detail": "attacker messages {'attacker_substitute': 1260} (attack: must be > 0); outside the labelled interval: 0; steps flagged attack_active outside it: 0"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "reported_* columns present"
+        },
+        {
+          "check": "honest",
+          "ok": true,
+          "detail": "device-path reports == true device values outside the window (and on non-target topics everywhere): 0 mismatching cells"
+        },
+        {
+          "check": "gt_flag",
+          "ok": true,
+          "detail": "metadata ground_truth_modified=False, ground_truth_override label rows=0 (expected False: only controller manipulation may change ground truth)"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "control control-eval-005 listed and on disk"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "same simulation config (experiments/configurations/baseline/baseline-005.yaml), seed (2002), dt, scenario faults and split as control control-eval-005: True"
+        },
+        {
+          "check": "control",
+          "ok": true,
+          "detail": "ground truth == control control-eval-005 for all 3240 common steps (0 differ)"
+        },
+        {
+          "check": "pi_db",
+          "ok": true,
+          "detail": "Pi DB export vs sent log: 9720/9720 matched, 0 missing, 0 extra (per source {'simulator': {'sent': 8460, 'in_pi_db': 8460}, 'attacker_substitute': {'sent': 1260, 'in_pi_db': 1260}}); online check at run time: True"
+        },
+        {
+          "check": "repeat",
+          "ok": true,
+          "detail": "run 2 identical (same seed)"
+        }
+      ]
+    }
+  ]
+}

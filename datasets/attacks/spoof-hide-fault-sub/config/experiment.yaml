@@ -24,3 +24,6 @@ attack:
   params: {variant: constant, value_c: 4.0, noise_std_c: 0.1}
   expected_effect: >
     True temperature (ground truth) rises from ~4 C to ~15 C during the stuck-heater fault and recovers by ~5 h; the Pi sees ~4.0 C on primary the whole time. The cold-chain limit (8 C) is exceeded for tens of minutes without the primary sensor showing it. Controller/energy telemetry are NOT spoofed and still show defrost_reported=1 and 305 W for 90 min.
+dataset:
+  split: development
+  control: control-fault-001   # same simulation config, seed and faults (Task 2.5)

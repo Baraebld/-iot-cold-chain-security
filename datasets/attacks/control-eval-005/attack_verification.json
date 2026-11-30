@@ -1,0 +1,78 @@
+{
+  "verified_utc": "2026-11-30T20:18:36.961Z",
+  "data_origin": "simulated",
+  "effect": {
+    "window_steps": [
+      360,
+      2879
+    ],
+    "window_sim_s": [
+      3600.0,
+      28800.0
+    ],
+    "mode": "inject",
+    "spoofed_messages_sent": 0,
+    "legit_primary_messages_in_window": 2520,
+    "abs_reported_minus_true_c": {
+      "n": 0
+    },
+    "abs_legit_minus_true_outside_window_c": {
+      "n": 720,
+      "mean": 0.08220016508076373,
+      "median": 0.07445628408058158,
+      "p95": 0.1846379918215823,
+      "min": 5.113771261200384e-05,
+      "max": 0.35478710298696203
+    },
+    "true_temperature_in_window_c": {
+      "min": 2.9977204706063567,
+      "max": 7.403064308297068
+    },
+    "spoofed_values_c": {},
+    "minutes_true_above_limit_in_window": 0.0,
+    "minutes_true_above_limit_hidden_on_primary": 0.0,
+    "cold_chain_limit_c": 8.0,
+    "sequence": {
+      "spoof_first": null,
+      "spoof_last": null,
+      "legit_first_in_window": 360,
+      "spoof_equal_to_legit_same_step": 0
+    },
+    "devices_in_spoofed_messages": [],
+    "scenario_faults": []
+  },
+  "pi_db": {
+    "run_id": "control-eval-005",
+    "since_pi": "2026-11-30T20:17:54.016Z",
+    "until_pi": "2026-11-30T20:19:02.771Z",
+    "clock_offset_used_s": -2.963007,
+    "sent_published": 9720,
+    "pi_rows": 9720,
+    "matched": 9720,
+    "missing": 0,
+    "extra": 0,
+    "invalid_rows_in_window": 0,
+    "per_source": {
+      "simulator": {
+        "sent": 9720,
+        "in_pi_db": 9720
+      }
+    },
+    "run_ids_published": {
+      "control-eval-005": 9720
+    },
+    "match": true,
+    "export": {
+      "control-eval-005": {
+        "counts": {
+          "primary_temperature": 3240,
+          "controller_telemetry": 3240,
+          "energy": 3240,
+          "invalid_messages": 0
+        },
+        "exported_utc_pc": "2026-11-30T20:18:36.799Z"
+      }
+    }
+  },
+  "summary": "primary temperature not attacked (inject); true 3.00..7.40 C in the window; Pi DB 9720/9720 messages matched, 0 missing, 0 extra"
+}

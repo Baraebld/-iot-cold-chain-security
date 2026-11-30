@@ -23,10 +23,51 @@
   },
   "expected_effect": "Pi receives ONLY ~4.0 C on primary for 5-8 h (no duplicates, sequence continuous). The defrost peak (~6.9 C true) is invisible on primary; controller and energy still show the defrost. |reported - true| up to ~3 K.",
   "observed_effect": {
-    "status": "measured",
-    "verified_utc": "2026-11-30T18:53:06.462Z",
-    "summary": "1080 spoofed primary messages (substitute); |reported - true| mean 0.652 K, max 2.763 K; true 3.01..6.64 C vs spoofed 3.68..4.31 C; Pi DB 9720/9720 messages matched, 0 missing, 0 extra",
-    "pi_db_match": true,
+    "status": "verified",
+    "verified_utc": "2026-11-30T20:48:26.234Z",
+    "by": "pc/analysis/verify_attacks.py",
+    "checks_passed": true,
+    "summary": "1080 attacked steps, 1080 attacker messages (attacker_substitute); device-path primary - true: mean 0.65 / max 2.76 K; true 3.01-6.64 C in the window, 0 min > 8 C, 0 min of it hidden on the device path; ground truth == control (3240 steps)",
+    "attack_specific": null,
+    "measured": {
+      "attack_window_sim_h": [
+        5.0,
+        8.0
+      ],
+      "attacked_steps": 1080,
+      "attacker_messages": {
+        "attacker_substitute": 1080
+      },
+      "true_temperature_in_window_c": {
+        "min": 3.01,
+        "max": 6.636
+      },
+      "minutes_true_above_8c_in_window": 0.0,
+      "minutes_true_above_8c_hidden_on_primary": 0.0,
+      "device_path_primary_minus_true_abs_c": {
+        "mean": 0.652,
+        "max": 2.763
+      },
+      "device_path_mismatch_steps_in_window": {
+        "reported_temperature_c": 1080,
+        "reported_compressor": 0,
+        "reported_defrost": 0,
+        "reported_power_w": 0,
+        "reported_energy_wh_cumulative": 0
+      },
+      "ground_truth_vs_control": {
+        "compared_steps": 3240,
+        "steps_differing_from_control": 0,
+        "first_differing_step": null
+      },
+      "pi_db": {
+        "matched": 9720,
+        "sent_published": 9720,
+        "missing": 0,
+        "extra": 0
+      }
+    },
+    "plot": "experiments/results/attacks/plots/spoof-const-plausible-sub.png",
     "details": "attack_verification.json"
   },
   "simulation": {
@@ -72,15 +113,21 @@
         "noise_std_c": 0.1
       },
       "expected_effect": "Pi receives ONLY ~4.0 C on primary for 5-8 h (no duplicates, sequence continuous). The defrost peak (~6.9 C true) is invisible on primary; controller and energy still show the defrost. |reported - true| up to ~3 K.\n"
+    },
+    "dataset": {
+      "split": "development",
+      "control": "control-001"
     }
   },
+  "ground_truth_modified": false,
+  "ground_truth_modification": null,
   "scenario_faults": [],
-  "started_utc": "2026-11-30T18:52:31.591Z",
+  "started_utc": "2026-11-30T20:25:21.615Z",
   "timestamp_semantics": "payload 'timestamp' = UTC wall-clock publish time; 'sim_time_s' = simulated time",
   "git": {
-    "commit": "no-commit",
+    "commit": "4abd44dffc819dec2a419da4f52dea523fb8c6a1",
     "dirty": true,
-    "branch": null,
+    "branch": "main",
     "source_sha256": "d9a198491c36dbaa75d02e177ff7df816066796d09fca275990d681598bf8dca"
   },
   "python": "3.12.10",
@@ -105,7 +152,7 @@
     "config/default.yaml",
     "config/params_resolved.json"
   ],
-  "finished_utc": "2026-11-30T18:53:05.301Z",
+  "finished_utc": "2026-11-30T20:25:55.461Z",
   "completed": true,
   "steps": 3240,
   "labels": {
@@ -122,11 +169,12 @@
     "first_attacked_step": 1800,
     "last_attacked_step": 2879,
     "attacked_steps": 1080,
-    "start_wall_utc": "2026-11-30T18:52:49.640Z",
-    "end_wall_utc": "2026-11-30T18:53:00.437Z",
+    "start_wall_utc": "2026-11-30T20:25:39.783Z",
+    "end_wall_utc": "2026-11-30T20:25:50.579Z",
     "truncated_by_run_end": false
   },
   "fault_labels": [],
+  "ground_truth_override_labels": [],
   "messages_published": {
     "attacker_substitute": {
       "primary": 1080
@@ -148,24 +196,30 @@
   },
   "clock_offset": {
     "before": {
-      "measured_utc_pc": "2026-11-30T18:52:31.591Z",
+      "measured_utc_pc": "2026-11-30T20:25:21.614Z",
       "host": "coldpi",
       "samples": 30,
-      "offset_pi_minus_pc_s": -2.890738,
-      "uncertainty_s": 0.004753,
-      "rtt_min_ms": 9.507,
-      "rtt_median_ms": 10.539,
+      "offset_pi_minus_pc_s": -2.9683,
+      "uncertainty_s": 0.004828,
+      "rtt_min_ms": 9.657,
+      "rtt_median_ms": 11.025,
       "method": "min-RTT echo over one ssh channel; offset = t_pi - (t0+t1)/2"
     },
     "after": {
-      "measured_utc_pc": "2026-11-30T18:53:05.300Z",
+      "measured_utc_pc": "2026-11-30T20:25:55.461Z",
       "host": "coldpi",
       "samples": 30,
-      "offset_pi_minus_pc_s": -2.890888,
-      "uncertainty_s": 0.004824,
-      "rtt_min_ms": 9.647,
-      "rtt_median_ms": 10.506,
+      "offset_pi_minus_pc_s": -2.968631,
+      "uncertainty_s": 0.005001,
+      "rtt_min_ms": 10.003,
+      "rtt_median_ms": 10.531,
       "method": "min-RTT echo over one ssh channel; offset = t_pi - (t0+t1)/2"
     }
+  },
+  "dataset": {
+    "split": "development",
+    "role": "attack",
+    "control": "control-001",
+    "baseline": null
   }
 }

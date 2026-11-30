@@ -26,7 +26,7 @@ ACL-restricted ([`docs/broker_setup.md`](docs/broker_setup.md), [`docs/threat_mo
 |---|---|
 | 0. First milestone: lab link, secure broker, PC → Pi MQTT test | **done (Tasks 0.1–0.3)** |
 | 1. Refrigerator simulation | **done (Tasks 1.1–1.3)**: model, MQTT schemas + Pi ingestion, baseline dataset ([`docs/baseline.md`](docs/baseline.md)) |
-| 2. Attacks | Task 2.1 done: attack framework + null-attack control ([`docs/attack_framework.md`](docs/attack_framework.md)). Task 2.2: temperature spoofing ([`docs/attack_spoofing.md`](docs/attack_spoofing.md)). Task 2.3: replay ([`docs/attack_replay.md`](docs/attack_replay.md)). Task 2.4: controller-state manipulation ([`docs/attack_controller.md`](docs/attack_controller.md)) |
+| 2. Attacks | Task 2.1 done: attack framework + null-attack control ([`docs/attack_framework.md`](docs/attack_framework.md)). Task 2.2: temperature spoofing ([`docs/attack_spoofing.md`](docs/attack_spoofing.md)). Task 2.3: replay ([`docs/attack_replay.md`](docs/attack_replay.md)). Task 2.4: controller-state manipulation ([`docs/attack_controller.md`](docs/attack_controller.md)). Task 2.5: labeled attack dataset, verified ([`docs/attacks.md`](docs/attacks.md)): **Part 2 done** |
 | 3. Edge defense + ESP32 | not started |
 
 ## Repository layout
@@ -175,6 +175,39 @@ vs reported are written to `datasets/attacks/ctrl-*/plots/actual_vs_reported.png
 .\.venv\Scripts\python.exe -m pc.attacks.run_suite --name controller --glob "ctrl-*"
 ```
 Expected: `ALL OK`. Results are in `experiments/results/attacks/controller.md`.
+
+## Reproduce attacks (Task 2.5: the labeled attack dataset)
+
+Overview of the three attacks, threat model, expected vs observed effect and limitations:
+[`docs/attacks.md`](docs/attacks.md). The dataset is listed in
+[`datasets/attacks/index.csv`](datasets/attacks/index.csv): 28 experiments, each attack with a **control** run
+(null attack) that has the same simulation config, seed and scenario faults, split into **development** (seed 1001,
+baseline-001) and held-out **evaluation** (seeds 2001/2002, baseline-004/005; never use them for tuning).
+
+Prerequisites: the Pi is reachable (`ssh coldpi`), Mosquitto is running and the ingestion subscriber is started
+(see "Simulator → Pi ingestion" above); `shared/config/secrets.env` holds the `simulator` and `attacker`
+credentials. Then, from the repo root (about 70 wall-min for everything; every experiment runs twice and both
+runs are checked against the Pi DB):
+```powershell
+.\.venv\Scripts\python.exe -m pc.attacks.run_suite --name controls   --glob "control-*"
+.\.venv\Scripts\python.exe -m pc.attacks.run_suite --name spoofing   --glob "spoof-*"
+.\.venv\Scripts\python.exe -m pc.attacks.run_suite --name replay     --glob "replay-*"
+.\.venv\Scripts\python.exe -m pc.attacks.run_suite --name controller --glob "ctrl-*"
+.\.venv\Scripts\python.exe -m pc.attacks.run_suite --name evaluation --glob "eval-*"
+.\.venv\Scripts\python.exe -m pc.analysis.verify_attacks --plots
+```
+Expected: `ALL OK` after every suite, then `ALL CHECKS PASSED`. The report is
+`experiments/results/attacks/verification.md`, and one plot per experiment is written to
+`experiments/results/attacks/plots/<experiment_id>.png`. `verify_attacks` needs no Pi: it re-checks the
+committed files (the Pi DB export is saved in each run's `received/`), so the gate can be re-run on a fresh clone:
+```powershell
+.\.venv\Scripts\python.exe -m pc.analysis.verify_attacks          # run-2 comparison is skipped when repeats/ is absent
+```
+A single experiment: `.\.venv\Scripts\python.exe -m pc.attacks.run_suite --name one eval-spoof-offset-sub`, then
+`.\.venv\Scripts\python.exe -m pc.analysis.verify_attacks --only eval-spoof-offset-sub --plots`.
+The replay captures are committed in `datasets/attacks/captures/`; recreate them with
+`python -m pc.attacks.capture from-run datasets/baseline/baseline-001 --from-sim-s 1800 --to-sim-s 14400 --capture-id cap-baseline001-primary-0030-0400`
+(development) and `... from-run datasets/baseline/baseline-004 --from-sim-s 1800 --to-sim-s 9000 --capture-id cap-baseline004-primary-0030-0230` (evaluation).
 
 The Task 0.3 test publisher is **not** the refrigerator model. Its values are 4.0 °C plus seeded
 Gaussian noise (σ = 0.1 °C), only to prove the messaging path.

@@ -1,0 +1,20 @@
+# Task 2.5 - labeled attack dataset. SIMULATED. See docs/attacks.md.
+experiment_id: eval-replay-verbatim
+description: >
+  HELD OUT for final evaluation - never use for tuning. Leaked credential dumps the capture cap-baseline004-primary-0030-0230 (720 messages of baseline-004) byte-identically in one burst at 4:00.
+simulation:
+  config: experiments/configurations/baseline/baseline-005.yaml
+  duration: 9h
+  speedup: 1000
+attack:
+  type: replay
+  mode: inject
+  start_offset_s: 14400
+  duration_s: 600
+  target_topics: [primary]
+  params: {capture_id: cap-baseline004-primary-0030-0230, variant: verbatim}
+  expected_effect: >
+    720 extra rows within ~1 s under run_id baseline-004, timestamps ~a day old, sequences 180-899 repeated.
+dataset:
+  split: evaluation
+  control: control-eval-005

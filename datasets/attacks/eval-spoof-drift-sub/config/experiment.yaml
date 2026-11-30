@@ -1,0 +1,20 @@
+# Task 2.5 - labeled attack dataset. SIMULATED. See docs/attacks.md.
+experiment_id: eval-spoof-drift-sub
+description: >
+  HELD OUT for final evaluation - never use for tuning. MITM adds -0.5 K plus a drift of -0.8 K per hour 2:00-7:00.
+simulation:
+  config: experiments/configurations/baseline/baseline-004.yaml
+  duration: 9h
+  speedup: 1000
+attack:
+  type: temperature_spoofing
+  mode: substitute
+  start_offset_s: 7200
+  duration_s: 18000
+  target_topics: [primary]
+  params: {variant: drift, offset_c: -0.5, drift_c_per_h: -0.8}
+  expected_effect: >
+    |reported - true| grows from ~0.5 K to ~4.5 K over 5 h, no jump in the cycle shape.
+dataset:
+  split: evaluation
+  control: control-eval-004

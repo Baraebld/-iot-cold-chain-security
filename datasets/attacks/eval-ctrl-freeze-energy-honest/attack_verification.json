@@ -1,0 +1,187 @@
+{
+  "verified_utc": "2026-11-30T20:38:17.438Z",
+  "data_origin": "simulated",
+  "effect": {
+    "window_steps": [
+      450,
+      1169
+    ],
+    "window_sim_s": [
+      4500.0,
+      11700.0
+    ],
+    "mode": "substitute",
+    "spoofed_messages_sent": 0,
+    "legit_primary_messages_in_window": 720,
+    "abs_reported_minus_true_c": {
+      "n": 0
+    },
+    "abs_legit_minus_true_outside_window_c": {
+      "n": 2520,
+      "mean": 0.08157709557638439,
+      "median": 0.07063840866272253,
+      "p95": 0.19683076158322646,
+      "min": 4.543544738666583e-06,
+      "max": 0.34690353138885843
+    },
+    "true_temperature_in_window_c": {
+      "min": 3.1545220809461085,
+      "max": 18.33859654022181
+    },
+    "spoofed_values_c": {},
+    "minutes_true_above_limit_in_window": 87.16666666666667,
+    "minutes_true_above_limit_hidden_on_primary": 0.16666666666666666,
+    "cold_chain_limit_c": 8.0,
+    "sequence": {
+      "spoof_first": null,
+      "spoof_last": null,
+      "legit_first_in_window": 450,
+      "spoof_equal_to_legit_same_step": 0
+    },
+    "devices_in_spoofed_messages": [],
+    "scenario_faults": []
+  },
+  "pi_db": {
+    "run_id": "eval-ctrl-freeze-energy-honest",
+    "since_pi": "2026-11-30T20:37:34.231Z",
+    "until_pi": "2026-11-30T20:38:43.232Z",
+    "clock_offset_used_s": -2.978856,
+    "sent_published": 9720,
+    "pi_rows": 9720,
+    "matched": 9720,
+    "missing": 0,
+    "extra": 0,
+    "invalid_rows_in_window": 0,
+    "per_source": {
+      "simulator": {
+        "sent": 9000,
+        "in_pi_db": 9000
+      },
+      "attacker_substitute": {
+        "sent": 720,
+        "in_pi_db": 720
+      }
+    },
+    "run_ids_published": {
+      "eval-ctrl-freeze-energy-honest": 9720
+    },
+    "match": true,
+    "export": {
+      "eval-ctrl-freeze-energy-honest": {
+        "counts": {
+          "primary_temperature": 3240,
+          "controller_telemetry": 3240,
+          "energy": 3240,
+          "invalid_messages": 0
+        },
+        "exported_utc_pc": "2026-11-30T20:38:17.277Z"
+      }
+    }
+  },
+  "summary": "primary temperature not attacked (substitute); true 3.15..18.34 C in the window; true > 8 C for 87 min in the window, 0 min of it hidden on primary; Pi DB 9720/9720 messages matched, 0 missing, 0 extra; ground truth modified: forced defrost in 720 steps (= attacked steps: True), true 3.15 -> 18.34 C, 158 min > 8 C; mismatch in window: compressor 720, defrost 720, power 0 of 720 steps (outside: 0); primary honest True; hidden energy -0.0 Wh; Pi stored for the window: {'compressor=1,defrost=0': 720}",
+  "attack_specific": {
+    "offline": {
+      "window_steps": [
+        450,
+        1169
+      ],
+      "ground_truth_override": {
+        "label": {
+          "experiment_id": "eval-ctrl-freeze-energy-honest",
+          "run_id": "eval-ctrl-freeze-energy-honest",
+          "label": "ground_truth_override",
+          "attack_type": "controller_manipulation",
+          "mode": "physical:forced_defrost",
+          "target_topics": "",
+          "planned_start_sim_s": "4490.0",
+          "planned_end_sim_s": "11690.0",
+          "start_sim_s": "4490.0",
+          "end_sim_s": "11690.0",
+          "first_attacked_step": "450",
+          "last_attacked_step": "1169",
+          "attacked_steps": "720",
+          "start_wall_utc": "2026-11-30T20:37:47.032Z",
+          "end_wall_utc": "2026-11-30T20:37:54.219Z",
+          "truncated_by_run_end": "False"
+        },
+        "forced_steps": 720,
+        "forced_steps_equal_attacked_steps": true,
+        "true_temperature_at_window_start_c": 3.1545220809461085,
+        "true_temperature_peak_c": 18.33859654022181,
+        "peak_sim_h": 3.2472222222222222,
+        "minutes_true_above_limit": 157.66666666666666,
+        "minutes_true_above_limit_in_window": 87.16666666666667
+      },
+      "actual_vs_reported": {
+        "compressor": {
+          "steps_in_window_mismatched": 720,
+          "steps_in_window": 720,
+          "steps_outside_window_mismatched": 0,
+          "actual_values_in_window": [
+            0.0
+          ],
+          "reported_values_in_window": [
+            1.0
+          ]
+        },
+        "defrost": {
+          "steps_in_window_mismatched": 720,
+          "steps_in_window": 720,
+          "steps_outside_window_mismatched": 0,
+          "actual_values_in_window": [
+            1.0
+          ],
+          "reported_values_in_window": [
+            0.0
+          ]
+        },
+        "power_w": {
+          "steps_in_window_mismatched": 0,
+          "steps_in_window": 720,
+          "steps_outside_window_mismatched": 0,
+          "actual_values_in_window": [
+            305.0
+          ],
+          "reported_values_in_window": [
+            305.0
+          ]
+        },
+        "energy_wh_cumulative": {
+          "steps_in_window_mismatched": 0,
+          "steps_in_window": 720,
+          "steps_outside_window_mismatched": 0,
+          "actual_values_in_window": [
+            89.0277777777775,
+            89.87499999999973,
+            90.72222222222196,
+            91.56944444444419,
+            92.41666666666642,
+            93.26388888888864
+          ],
+          "reported_values_in_window": [
+            89.0278,
+            89.875,
+            90.7222,
+            91.5694,
+            92.4167,
+            93.2639
+          ]
+        }
+      },
+      "primary_reported_equals_measured": true,
+      "energy": {
+        "hidden_wh_at_window_end": -4.4444452669267775e-05,
+        "reported_jump_after_window_wh": 0.29160000000001673,
+        "actual_increase_same_step_wh": 0.29166666666662877
+      }
+    },
+    "plot": "plots/actual_vs_reported.png",
+    "pi_db": {
+      "controller_rows_in_window": 720,
+      "stored_states": {
+        "compressor=1,defrost=0": 720
+      }
+    },
+    "summary": "ground truth modified: forced defrost in 720 steps (= attacked steps: True), true 3.15 -> 18.34 C, 158 min > 8 C; mismatch in window: compressor 720, defrost 720, power 0 of 720 steps (outside: 0); primary honest True; hidden energy -0.0 Wh; Pi stored for the window: {'compressor=1,defrost=0': 720}"
+  }
+}

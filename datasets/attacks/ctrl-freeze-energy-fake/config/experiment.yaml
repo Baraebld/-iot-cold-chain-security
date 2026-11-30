@@ -17,3 +17,6 @@ attack:
   params: {report: freeze, energy: falsified, compressor_power_w: 105.0, idle_power_w: 5.0}
   expected_effect: >
     ACTUAL: heater forced ON and compressor OFF for 90 min from 2:00; the true temperature rises from ~4 C to ~15 C (above 8 C for ~1.9 h) and recovers by ~5 h. Primary temperature reports stay honest and show the rise. Controller repeats the last pre-attack report; energy reports the nominal power of that frozen state (with seed 1001 the last report before 2:00 is idle: compressor 0, defrost 0, so 5 W). Hidden energy: 300 W x 1.5 h = 450 Wh; the cumulative counter jumps by that when the window ends.
+dataset:
+  split: development
+  control: control-001   # same simulation config, seed and faults (Task 2.5)

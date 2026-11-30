@@ -23,3 +23,7 @@ attack:
     None. No extra messages and no changed values: the attacker publishes 0 messages, and
     ground_truth.csv and every reported payload (apart from timestamp and run_id) equal baseline-001's.
     The window is still labelled (labels.csv: 4-8 sim-h, 1440 steps).
+dataset:
+  split: development
+  role: control
+  baseline: baseline-001   # Part 1 baseline with the same simulation config and seed

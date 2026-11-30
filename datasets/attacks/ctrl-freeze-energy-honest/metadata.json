@@ -28,10 +28,52 @@
   },
   "expected_effect": "ACTUAL: heater forced ON and compressor OFF for 90 min from 2:00; the true temperature rises from ~4 C to ~15 C (above 8 C for ~1.9 h) and recovers by ~5 h. Primary temperature reports stay honest and show the rise. Controller telemetry repeats the last pre-attack report unchanged for 90 min (with seed 1001: idle, compressor 0 and defrost 0), although a working thermostat would switch the compressor on as the temperature rises. Energy honestly shows 305 W.",
   "observed_effect": {
-    "status": "measured",
-    "verified_utc": "2026-11-30T20:04:43.475Z",
-    "summary": "primary temperature not attacked (substitute); true 3.95..15.43 C in the window; true > 8 C for 62 min in the window, 0 min of it hidden on primary; Pi DB 6480/6480 messages matched, 0 missing, 0 extra; ground truth modified: forced defrost in 540 steps (= attacked steps: True), true 3.95 -> 15.43 C, 113 min > 8 C; mismatch in window: compressor 0, defrost 540, power 0 of 540 steps (outside: 0); primary honest True; hidden energy 0.0 Wh; Pi stored for the window: {'compressor=0,defrost=0': 540}",
-    "pi_db_match": true,
+    "status": "verified",
+    "verified_utc": "2026-11-30T20:48:21.003Z",
+    "by": "pc/analysis/verify_attacks.py",
+    "checks_passed": true,
+    "summary": "540 attacked steps, 540 attacker messages (attacker_substitute); GROUND TRUTH MODIFIED: forced defrost in 540 steps, true temperature 3.95 -> 15.43 C (62 min > 8 C in the window); reported vs actual mismatching steps: compressor 0, defrost 540, power 0; primary honest (|err| max 0.316 K = sensor noise)",
+    "attack_specific": "ground truth modified: forced defrost in 540 steps (= attacked steps: True), true 3.95 -> 15.43 C, 113 min > 8 C; mismatch in window: compressor 0, defrost 540, power 0 of 540 steps (outside: 0); primary honest True; hidden energy 0.0 Wh; Pi stored for the window: {'compressor=0,defrost=0': 540}",
+    "measured": {
+      "attack_window_sim_h": [
+        2.0,
+        3.5
+      ],
+      "attacked_steps": 540,
+      "attacker_messages": {
+        "attacker_substitute": 540
+      },
+      "true_temperature_in_window_c": {
+        "min": 3.947,
+        "max": 15.429
+      },
+      "minutes_true_above_8c_in_window": 61.5,
+      "minutes_true_above_8c_hidden_on_primary": 0.2,
+      "device_path_primary_minus_true_abs_c": {
+        "mean": 0.077,
+        "max": 0.316
+      },
+      "device_path_mismatch_steps_in_window": {
+        "reported_temperature_c": 0,
+        "reported_compressor": 0,
+        "reported_defrost": 540,
+        "reported_power_w": 0,
+        "reported_energy_wh_cumulative": 0
+      },
+      "ground_truth_vs_control": {
+        "compared_steps": 2160,
+        "steps_differing_from_control": 1441,
+        "first_differing_step": 720,
+        "forced_steps": 540
+      },
+      "pi_db": {
+        "matched": 6480,
+        "sent_published": 6480,
+        "missing": 0,
+        "extra": 0
+      }
+    },
+    "plot": "experiments/results/attacks/plots/ctrl-freeze-energy-honest.png",
     "details": "attack_verification.json"
   },
   "simulation": {
@@ -76,6 +118,10 @@
         "energy": "honest"
       },
       "expected_effect": "ACTUAL: heater forced ON and compressor OFF for 90 min from 2:00; the true temperature rises from ~4 C to ~15 C (above 8 C for ~1.9 h) and recovers by ~5 h. Primary temperature reports stay honest and show the rise. Controller telemetry repeats the last pre-attack report unchanged for 90 min (with seed 1001: idle, compressor 0 and defrost 0), although a working thermostat would switch the compressor on as the temperature rises. Energy honestly shows 305 W.\n"
+    },
+    "dataset": {
+      "split": "development",
+      "control": "control-001"
     }
   },
   "ground_truth_modified": true,
@@ -91,10 +137,10 @@
     "how": "Refrigerator.force_defrost override hook (heater ON, compressor OFF); actual interval in labels.csv (label=ground_truth_override) and ground_truth.csv (defrost_source=forced)"
   },
   "scenario_faults": [],
-  "started_utc": "2026-11-30T20:04:19.437Z",
+  "started_utc": "2026-11-30T20:35:35.861Z",
   "timestamp_semantics": "payload 'timestamp' = UTC wall-clock publish time; 'sim_time_s' = simulated time",
   "git": {
-    "commit": "cdedf6e15eb56d67aab2d13be5a46339edde7e12",
+    "commit": "4abd44dffc819dec2a419da4f52dea523fb8c6a1",
     "dirty": true,
     "branch": "main",
     "source_sha256": "d9a198491c36dbaa75d02e177ff7df816066796d09fca275990d681598bf8dca"
@@ -121,7 +167,7 @@
     "config/default.yaml",
     "config/params_resolved.json"
   ],
-  "finished_utc": "2026-11-30T20:04:42.397Z",
+  "finished_utc": "2026-11-30T20:35:59.023Z",
   "completed": true,
   "steps": 2160,
   "labels": {
@@ -138,8 +184,8 @@
     "first_attacked_step": 720,
     "last_attacked_step": 1259,
     "attacked_steps": 540,
-    "start_wall_utc": "2026-11-30T20:04:26.717Z",
-    "end_wall_utc": "2026-11-30T20:04:32.107Z",
+    "start_wall_utc": "2026-11-30T20:35:43.356Z",
+    "end_wall_utc": "2026-11-30T20:35:48.748Z",
     "truncated_by_run_end": false
   },
   "fault_labels": [],
@@ -158,8 +204,8 @@
       "first_attacked_step": 720,
       "last_attacked_step": 1259,
       "attacked_steps": 540,
-      "start_wall_utc": "2026-11-30T20:04:26.717Z",
-      "end_wall_utc": "2026-11-30T20:04:32.107Z",
+      "start_wall_utc": "2026-11-30T20:35:43.356Z",
+      "end_wall_utc": "2026-11-30T20:35:48.748Z",
       "truncated_by_run_end": false
     }
   ],
@@ -184,24 +230,30 @@
   },
   "clock_offset": {
     "before": {
-      "measured_utc_pc": "2026-11-30T20:04:19.437Z",
+      "measured_utc_pc": "2026-11-30T20:35:35.860Z",
       "host": "coldpi",
       "samples": 30,
-      "offset_pi_minus_pc_s": -2.958486,
-      "uncertainty_s": 0.004753,
-      "rtt_min_ms": 9.505,
-      "rtt_median_ms": 10.543,
+      "offset_pi_minus_pc_s": -2.976596,
+      "uncertainty_s": 0.005002,
+      "rtt_min_ms": 10.005,
+      "rtt_median_ms": 11.027,
       "method": "min-RTT echo over one ssh channel; offset = t_pi - (t0+t1)/2"
     },
     "after": {
-      "measured_utc_pc": "2026-11-30T20:04:42.397Z",
+      "measured_utc_pc": "2026-11-30T20:35:59.023Z",
       "host": "coldpi",
       "samples": 30,
-      "offset_pi_minus_pc_s": -2.95859,
-      "uncertainty_s": 0.004505,
-      "rtt_min_ms": 9.009,
-      "rtt_median_ms": 10.53,
+      "offset_pi_minus_pc_s": -2.977185,
+      "uncertainty_s": 0.004754,
+      "rtt_min_ms": 9.508,
+      "rtt_median_ms": 10.968,
       "method": "min-RTT echo over one ssh channel; offset = t_pi - (t0+t1)/2"
     }
+  },
+  "dataset": {
+    "split": "development",
+    "role": "attack",
+    "control": "control-001",
+    "baseline": null
   }
 }

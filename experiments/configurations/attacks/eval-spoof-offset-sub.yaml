@@ -1,0 +1,20 @@
+# Task 2.5 - labeled attack dataset. SIMULATED. See docs/attacks.md.
+experiment_id: eval-spoof-offset-sub
+description: >
+  HELD OUT for final evaluation - never use for tuning. MITM subtracts 2 K from every primary reading 3:00-6:30 (covers the defrost start).
+simulation:
+  config: experiments/configurations/baseline/baseline-005.yaml
+  duration: 9h
+  speedup: 1000
+attack:
+  type: temperature_spoofing
+  mode: substitute
+  start_offset_s: 10800
+  duration_s: 12600
+  target_topics: [primary]
+  params: {variant: offset, offset_c: -2.0}
+  expected_effect: >
+    Primary is exactly 2 K below the device's reading for 3.5 h (|reported - true| ~ 2 K +/- sensor noise).
+dataset:
+  split: evaluation
+  control: control-eval-005

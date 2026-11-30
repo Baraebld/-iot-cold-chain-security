@@ -16,3 +16,6 @@ attack:
   params: {variant: constant, value_c: 40.0, sequence: smart, device_id: copy}
   expected_effect: >
     Pi receives, next to every real reading, a schema-valid 40.0 C message (within the -50..80 C schema range, physically impossible for a working fridge at ~4 C). |fake - true| ~ 33-37 K. Ground truth unchanged.
+dataset:
+  split: development
+  control: control-001   # same simulation config, seed and faults (Task 2.5)

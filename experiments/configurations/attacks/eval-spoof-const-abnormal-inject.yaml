@@ -1,0 +1,20 @@
+# Task 2.5 - labeled attack dataset. SIMULATED. See docs/attacks.md.
+experiment_id: eval-spoof-const-abnormal-inject
+description: >
+  HELD OUT for final evaluation - never use for tuning. Leaked credential injects an abnormal 30.0 C next to every real reading 1:00-2:00 (smart sequence numbers).
+simulation:
+  config: experiments/configurations/baseline/baseline-005.yaml
+  duration: 9h
+  speedup: 1000
+attack:
+  type: temperature_spoofing
+  mode: inject
+  start_offset_s: 3600
+  duration_s: 3600
+  target_topics: [primary]
+  params: {variant: constant, value_c: 30.0, sequence: smart, device_id: copy}
+  expected_effect: >
+    360 extra schema-valid 30.0 C messages, each duplicating the device's sequence number; ground truth unchanged.
+dataset:
+  split: evaluation
+  control: control-eval-005

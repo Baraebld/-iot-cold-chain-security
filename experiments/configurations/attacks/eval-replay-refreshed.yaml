@@ -1,0 +1,20 @@
+# Task 2.5 - labeled attack dataset. SIMULATED. See docs/attacks.md.
+experiment_id: eval-replay-refreshed
+description: >
+  HELD OUT for final evaluation - never use for tuning. Advanced attacker (MITM) replaces primary 5:00-7:00 by the captured values of cap-baseline004-primary-0030-0230 in the device's fresh envelope; hides the 6:00 defrost.
+simulation:
+  config: experiments/configurations/baseline/baseline-005.yaml
+  duration: 9h
+  speedup: 1000
+attack:
+  type: replay
+  mode: substitute
+  start_offset_s: 18000
+  duration_s: 7200
+  target_topics: [primary]
+  params: {capture_id: cap-baseline004-primary-0030-0230, variant: refreshed}
+  expected_effect: >
+    Only normal-looking captured cycling on primary for 2 h, fresh timestamps and continuous sequence; the defrost peak is hidden on primary.
+dataset:
+  split: evaluation
+  control: control-eval-005

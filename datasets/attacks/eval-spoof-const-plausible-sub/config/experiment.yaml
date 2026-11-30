@@ -1,0 +1,20 @@
+# Task 2.5 - labeled attack dataset. SIMULATED. See docs/attacks.md.
+experiment_id: eval-spoof-const-plausible-sub
+description: >
+  HELD OUT for final evaluation - never use for tuning. MITM replaces primary by a plausible 4.5 C (+ noise 0.15) 5:30-8:30, covering the 6:00 defrost.
+simulation:
+  config: experiments/configurations/baseline/baseline-004.yaml
+  duration: 9h
+  speedup: 1000
+attack:
+  type: temperature_spoofing
+  mode: substitute
+  start_offset_s: 19800
+  duration_s: 10800
+  target_topics: [primary]
+  params: {variant: constant, value_c: 4.5, noise_std_c: 0.15}
+  expected_effect: >
+    Only ~4.5 C on primary for 3 h; the defrost peak is invisible on primary; controller/energy still show the defrost.
+dataset:
+  split: evaluation
+  control: control-eval-004

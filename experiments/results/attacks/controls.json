@@ -1,0 +1,224 @@
+[
+  {
+    "experiment_id": "control-001",
+    "mode": "inject",
+    "variant": "-",
+    "value": null,
+    "drift_c_per_h": null,
+    "sequence": null,
+    "faults": [],
+    "spoofed_sent": 0,
+    "pi": [
+      {
+        "matched": 25920,
+        "sent": 25920,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 25920,
+            "in_pi_db": 25920
+          }
+        },
+        "match": true
+      },
+      {
+        "matched": 25920,
+        "sent": 25920,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 25920,
+            "in_pi_db": 25920
+          }
+        },
+        "match": true
+      }
+    ],
+    "abs_err_mean_c": null,
+    "abs_err_max_c": null,
+    "true_in_window_c": {
+      "min": 3.0098290028259065,
+      "max": 6.635528130514018
+    },
+    "spoofed_c": {},
+    "minutes_above_limit": 0.0,
+    "minutes_hidden": 0.0,
+    "repeat_identical": true,
+    "compare": [
+      "IDENTICAL ground truth for 8640 steps, all columns except wall_time",
+      "sent_messages IDENTICAL: 25920 records (all fields except wall clock, run_id, publish_rc)",
+      "labels IDENTICAL: 1 rows (sim-time columns)",
+      "measured effect IDENTICAL"
+    ],
+    "summary": "primary temperature not attacked (inject); true 3.01..6.64 C in the window; Pi DB 25920/25920 messages matched, 0 missing, 0 extra"
+  },
+  {
+    "experiment_id": "control-eval-004",
+    "mode": "inject",
+    "variant": "-",
+    "value": null,
+    "drift_c_per_h": null,
+    "sequence": null,
+    "faults": [],
+    "spoofed_sent": 0,
+    "pi": [
+      {
+        "matched": 9720,
+        "sent": 9720,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 9720,
+            "in_pi_db": 9720
+          }
+        },
+        "match": true
+      },
+      {
+        "matched": 9720,
+        "sent": 9720,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 9720,
+            "in_pi_db": 9720
+          }
+        },
+        "match": true
+      }
+    ],
+    "abs_err_mean_c": null,
+    "abs_err_max_c": null,
+    "true_in_window_c": {
+      "min": 3.006751541927134,
+      "max": 6.717601273849304
+    },
+    "spoofed_c": {},
+    "minutes_above_limit": 0.0,
+    "minutes_hidden": 0.0,
+    "repeat_identical": true,
+    "compare": [
+      "IDENTICAL ground truth for 3240 steps, all columns except wall_time",
+      "sent_messages IDENTICAL: 9720 records (all fields except wall clock, run_id, publish_rc)",
+      "labels IDENTICAL: 1 rows (sim-time columns)",
+      "measured effect IDENTICAL"
+    ],
+    "summary": "primary temperature not attacked (inject); true 3.01..6.72 C in the window; Pi DB 9720/9720 messages matched, 0 missing, 0 extra"
+  },
+  {
+    "experiment_id": "control-eval-005",
+    "mode": "inject",
+    "variant": "-",
+    "value": null,
+    "drift_c_per_h": null,
+    "sequence": null,
+    "faults": [],
+    "spoofed_sent": 0,
+    "pi": [
+      {
+        "matched": 9720,
+        "sent": 9720,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 9720,
+            "in_pi_db": 9720
+          }
+        },
+        "match": true
+      },
+      {
+        "matched": 9720,
+        "sent": 9720,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 9720,
+            "in_pi_db": 9720
+          }
+        },
+        "match": true
+      }
+    ],
+    "abs_err_mean_c": null,
+    "abs_err_max_c": null,
+    "true_in_window_c": {
+      "min": 2.9977204706063567,
+      "max": 7.403064308297068
+    },
+    "spoofed_c": {},
+    "minutes_above_limit": 0.0,
+    "minutes_hidden": 0.0,
+    "repeat_identical": true,
+    "compare": [
+      "IDENTICAL ground truth for 3240 steps, all columns except wall_time",
+      "sent_messages IDENTICAL: 9720 records (all fields except wall clock, run_id, publish_rc)",
+      "labels IDENTICAL: 1 rows (sim-time columns)",
+      "measured effect IDENTICAL"
+    ],
+    "summary": "primary temperature not attacked (inject); true 3.00..7.40 C in the window; Pi DB 9720/9720 messages matched, 0 missing, 0 extra"
+  },
+  {
+    "experiment_id": "control-fault-001",
+    "mode": "inject",
+    "variant": "-",
+    "value": null,
+    "drift_c_per_h": null,
+    "sequence": null,
+    "faults": [
+      "forced_defrost"
+    ],
+    "spoofed_sent": 0,
+    "pi": [
+      {
+        "matched": 9720,
+        "sent": 9720,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 9720,
+            "in_pi_db": 9720
+          }
+        },
+        "match": true
+      },
+      {
+        "matched": 9720,
+        "sent": 9720,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 9720,
+            "in_pi_db": 9720
+          }
+        },
+        "match": true
+      }
+    ],
+    "abs_err_mean_c": null,
+    "abs_err_max_c": null,
+    "true_in_window_c": {
+      "min": 3.0882700161086873,
+      "max": 15.43736598555271
+    },
+    "spoofed_c": {},
+    "minutes_above_limit": 112.66666666666667,
+    "minutes_hidden": 0.16666666666666666,
+    "repeat_identical": true,
+    "compare": [
+      "IDENTICAL ground truth for 3240 steps, all columns except wall_time",
+      "sent_messages IDENTICAL: 9720 records (all fields except wall clock, run_id, publish_rc)",
+      "labels IDENTICAL: 2 rows (sim-time columns)",
+      "measured effect IDENTICAL"
+    ],
+    "summary": "primary temperature not attacked (inject); true 3.09..15.44 C in the window; true > 8 C for 113 min in the window, 0 min of it hidden on primary; Pi DB 9720/9720 messages matched, 0 missing, 0 extra"
+  }
+]

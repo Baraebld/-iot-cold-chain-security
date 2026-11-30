@@ -1,0 +1,20 @@
+# Task 2.5 - labeled attack dataset. SIMULATED. See docs/attacks.md.
+experiment_id: eval-replay-retimed
+description: >
+  HELD OUT for final evaluation - never use for tuning. Leaked credential re-sends the capture cap-baseline004-primary-0030-0230 at its original pace 3:00-5:00 (stale timestamps, old sequences).
+simulation:
+  config: experiments/configurations/baseline/baseline-004.yaml
+  duration: 9h
+  speedup: 1000
+attack:
+  type: replay
+  mode: inject
+  start_offset_s: 10800
+  duration_s: 7200
+  target_topics: [primary]
+  params: {capture_id: cap-baseline004-primary-0030-0230, variant: retimed}
+  expected_effect: >
+    One replayed row per step next to the live one for 2 h; run_id baseline-004, timestamps ~a day old, repeated sequences.
+dataset:
+  split: evaluation
+  control: control-eval-004

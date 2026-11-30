@@ -1,0 +1,254 @@
+{
+  "experiment_id": "eval-replay-refreshed",
+  "run_id": "eval-replay-refreshed",
+  "data_origin": "simulated",
+  "description": "HELD OUT for final evaluation - never use for tuning. Advanced attacker (MITM) replaces primary 5:00-7:00 by the captured values of cap-baseline004-primary-0030-0230 in the device's fresh envelope; hides the 6:00 defrost.",
+  "attack": {
+    "type": "replay",
+    "threat_scenario": "An attacker who recorded earlier, legitimate primary-temperature telemetry (passive eavesdropping on the broker traffic, here: a capture as the operator account) republishes it so that old, normal-looking values appear current, e.g. while the compartment is actually warming. With the leaked device credential it publishes the recorded messages next to the device's (verbatim / retimed); on the path (simulated MITM) it replaces the device's readings with the recorded values inside a fresh envelope (refreshed).",
+    "mode": "substitute",
+    "start_offset_s": 18000.0,
+    "duration_s": 7200.0,
+    "end_offset_s": 25200.0,
+    "target_topics": [
+      "primary"
+    ],
+    "params": {
+      "capture_id": "cap-baseline004-primary-0030-0230",
+      "variant": "refreshed"
+    },
+    "expected_effect": "Only normal-looking captured cycling on primary for 2 h, fresh timestamps and continuous sequence; the defrost peak is hidden on primary.",
+    "mqtt_user": "simulator (MITM on its connection)",
+    "replay": {
+      "capture_id": "cap-baseline004-primary-0030-0230",
+      "capture_sha256": "9f1bfd510302f67f2099d9c15925e4440bc89e9b044f2f4a426ecdc965884cc7",
+      "variant": "refreshed",
+      "loop": false,
+      "capture_source": {
+        "kind": "run",
+        "run_dir": "datasets/baseline/baseline-004",
+        "file": "published_messages.jsonl",
+        "run_id": "baseline-004",
+        "sim_range_s": [
+          1800.0,
+          9000.0
+        ],
+        "receive_times_from": "received_primary_temperature.csv",
+        "legitimate_messages_only": true
+      },
+      "capture_count": 720,
+      "capture_original_sim_s": [
+        1800.0,
+        8990.0
+      ],
+      "capture_original_timestamps": [
+        "2026-11-30T00:06:07.755Z",
+        "2026-11-30T00:06:14.934Z"
+      ],
+      "replay_interval_planned_sim_s": [
+        18000.0,
+        25200.0
+      ],
+      "replay_interval_actual": "labels.csv (label=attack)"
+    }
+  },
+  "expected_effect": "Only normal-looking captured cycling on primary for 2 h, fresh timestamps and continuous sequence; the defrost peak is hidden on primary.",
+  "observed_effect": {
+    "status": "verified",
+    "verified_utc": "2026-11-30T20:48:36.726Z",
+    "by": "pc/analysis/verify_attacks.py",
+    "checks_passed": true,
+    "summary": "720 attacked steps, 720 attacker messages (attacker_substitute); device-path primary - true: mean 1.22 / max 3.91 K; true 3.02-7.40 C in the window, 0 min > 8 C, 0 min of it hidden on the device path; ground truth == control (3240 steps)",
+    "attack_specific": "replay refreshed of cap-baseline004-primary-0030-0230: 720/720 captured value at the capture position; run_id(s) eval-replay-refreshed; payload sim_time_s 18000-25190 sent at sim 18000-25190; up to 1 msg/step; Pi DB: 720 replayed rows, timestamp age -0.00-0.00 h (live -0.00 s), 0 repeat earlier (run_id, sequence) rows, own run_id: 0 duplicate seq, in order True",
+    "measured": {
+      "attack_window_sim_h": [
+        5.0,
+        7.0
+      ],
+      "attacked_steps": 720,
+      "attacker_messages": {
+        "attacker_substitute": 720
+      },
+      "true_temperature_in_window_c": {
+        "min": 3.016,
+        "max": 7.403
+      },
+      "minutes_true_above_8c_in_window": 0.0,
+      "minutes_true_above_8c_hidden_on_primary": 0.0,
+      "device_path_primary_minus_true_abs_c": {
+        "mean": 1.216,
+        "max": 3.912
+      },
+      "device_path_mismatch_steps_in_window": {
+        "reported_temperature_c": 720,
+        "reported_compressor": 0,
+        "reported_defrost": 0,
+        "reported_power_w": 0,
+        "reported_energy_wh_cumulative": 0
+      },
+      "ground_truth_vs_control": {
+        "compared_steps": 3240,
+        "steps_differing_from_control": 0,
+        "first_differing_step": null
+      },
+      "pi_db": {
+        "matched": 9720,
+        "sent_published": 9720,
+        "missing": 0,
+        "extra": 0
+      }
+    },
+    "plot": "experiments/results/attacks/plots/eval-replay-refreshed.png",
+    "details": "attack_verification.json"
+  },
+  "simulation": {
+    "config": "experiments/configurations/baseline/baseline-005.yaml",
+    "seed": 2002,
+    "duration_sim_s": 32400.0,
+    "dt_s": 10.0,
+    "speedup": 1000.0,
+    "device_id": "fridge01-simulator"
+  },
+  "mqtt": {
+    "host": "192.168.50.10",
+    "port": 1883,
+    "qos": 1,
+    "simulator_user": "simulator",
+    "attacker_user": null,
+    "topics": {
+      "primary": "lab/fridge01/sensors/primary",
+      "controller": "lab/fridge01/ctrl/telemetry",
+      "energy": "lab/fridge01/energy"
+    }
+  },
+  "experiment_config": {
+    "experiment_id": "eval-replay-refreshed",
+    "description": "HELD OUT for final evaluation - never use for tuning. Advanced attacker (MITM) replaces primary 5:00-7:00 by the captured values of cap-baseline004-primary-0030-0230 in the device's fresh envelope; hides the 6:00 defrost.\n",
+    "simulation": {
+      "config": "experiments/configurations/baseline/baseline-005.yaml",
+      "duration": "9h",
+      "speedup": 1000
+    },
+    "attack": {
+      "type": "replay",
+      "mode": "substitute",
+      "start_offset_s": 18000,
+      "duration_s": 7200,
+      "target_topics": [
+        "primary"
+      ],
+      "params": {
+        "capture_id": "cap-baseline004-primary-0030-0230",
+        "variant": "refreshed"
+      },
+      "expected_effect": "Only normal-looking captured cycling on primary for 2 h, fresh timestamps and continuous sequence; the defrost peak is hidden on primary.\n"
+    },
+    "dataset": {
+      "split": "evaluation",
+      "control": "control-eval-005"
+    }
+  },
+  "ground_truth_modified": false,
+  "ground_truth_modification": null,
+  "scenario_faults": [],
+  "started_utc": "2026-11-30T20:38:56.067Z",
+  "timestamp_semantics": "payload 'timestamp' = UTC wall-clock publish time; 'sim_time_s' = simulated time",
+  "git": {
+    "commit": "4abd44dffc819dec2a419da4f52dea523fb8c6a1",
+    "dirty": true,
+    "branch": "main",
+    "source_sha256": "d9a198491c36dbaa75d02e177ff7df816066796d09fca275990d681598bf8dca"
+  },
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "argv": [
+    "eval-replay-refreshed",
+    "--run-id",
+    "eval-replay-refreshed",
+    "--out-root",
+    "C:\\Users\\barae\\OneDrive\\Documents\\IoT Cold-Chain Security\\datasets\\attacks",
+    "--overwrite",
+    "--log-level",
+    "WARNING"
+  ],
+  "files": [
+    "ground_truth.csv",
+    "sent_messages.jsonl",
+    "labels.csv",
+    "metadata.json",
+    "config/experiment.yaml",
+    "config/simulation.yaml",
+    "config/default.yaml",
+    "config/params_resolved.json"
+  ],
+  "finished_utc": "2026-11-30T20:39:30.044Z",
+  "completed": true,
+  "steps": 3240,
+  "labels": {
+    "experiment_id": "eval-replay-refreshed",
+    "run_id": "eval-replay-refreshed",
+    "label": "attack",
+    "attack_type": "replay",
+    "mode": "substitute",
+    "target_topics": "primary",
+    "planned_start_sim_s": 18000.0,
+    "planned_end_sim_s": 25200.0,
+    "start_sim_s": 18000.0,
+    "end_sim_s": 25200.0,
+    "first_attacked_step": 1800,
+    "last_attacked_step": 2519,
+    "attacked_steps": 720,
+    "start_wall_utc": "2026-11-30T20:39:14.377Z",
+    "end_wall_utc": "2026-11-30T20:39:21.575Z",
+    "truncated_by_run_end": false
+  },
+  "fault_labels": [],
+  "ground_truth_override_labels": [],
+  "messages_published": {
+    "attacker_substitute": {
+      "primary": 720
+    },
+    "simulator": {
+      "controller": 3240,
+      "energy": 3240,
+      "primary": 2520
+    }
+  },
+  "messages_dropped": 0,
+  "acknowledged": {
+    "simulator": 9720,
+    "attacker": 0
+  },
+  "unacknowledged": {
+    "simulator": 0,
+    "attacker": 0
+  },
+  "clock_offset": {
+    "before": {
+      "measured_utc_pc": "2026-11-30T20:38:56.067Z",
+      "host": "coldpi",
+      "samples": 30,
+      "offset_pi_minus_pc_s": -2.979463,
+      "uncertainty_s": 0.005002,
+      "rtt_min_ms": 10.004,
+      "rtt_median_ms": 11.026,
+      "method": "min-RTT echo over one ssh channel; offset = t_pi - (t0+t1)/2"
+    },
+    "after": {
+      "measured_utc_pc": "2026-11-30T20:39:30.044Z",
+      "host": "coldpi",
+      "samples": 30,
+      "offset_pi_minus_pc_s": -2.979889,
+      "uncertainty_s": 0.005001,
+      "rtt_min_ms": 10.003,
+      "rtt_median_ms": 11.029,
+      "method": "min-RTT echo over one ssh channel; offset = t_pi - (t0+t1)/2"
+    }
+  },
+  "dataset": {
+    "split": "evaluation",
+    "role": "attack",
+    "control": "control-eval-005",
+    "baseline": null
+  }
+}

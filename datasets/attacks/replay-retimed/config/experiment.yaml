@@ -24,3 +24,6 @@ attack:
   params: {capture_id: cap-baseline001-primary-0030-0400, variant: retimed}
   expected_effect: >
     Pi receives one replayed message per step for 3.5 sim-h next to the live one: normal 3-5 C cycling while the true temperature climbs to ~15 C during the stuck-heater fault (live readings still show it). Replayed rows carry run_id baseline-001, timestamps hours old, sequences 180-1439 repeated from the original run. Ground truth unchanged.
+dataset:
+  split: development
+  control: control-fault-001   # same simulation config, seed and faults (Task 2.5)

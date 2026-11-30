@@ -137,7 +137,21 @@ def pi_match(run_dir: Path, host: str = "coldpi", wait_s: float = 60) -> dict[st
                                                       if own or k != "invalid_messages") >= n, wait_s)
         dirs[rid] = d
         exports[rid] = {k: res[k] for k in ("counts", "exported_utc_pc")}
+    res = match_received(run_dir)
+    return {"run_id": run_id, "since_pi": since, "until_pi": until, "clock_offset_used_s": off, **res,
+            "export": exports}
 
+
+def match_received(run_dir: Path) -> dict[str, Any]:
+    """Compare every published message (sent_messages.jsonl) with the Pi DB rows exported to received/
+    (own run_id) and received/foreign/<run_id>/ (other run_ids, e.g. replayed payloads). Offline: it uses
+    the export saved by pi_match, so the check can be repeated without the Pi (Task 2.5)."""
+    run_id = json.loads((run_dir / "metadata.json").read_text(encoding="utf-8"))["run_id"]
+    published = [r for r in load_sent(run_dir) if r["published"]]
+    rx_dir = run_dir / "received"
+    per_run_id = Counter(r["payload"]["run_id"] for r in published)
+    per_run_id.setdefault(run_id, 0)
+    dirs = {rid: rx_dir if rid == run_id else rx_dir / "foreign" / rid for rid in per_run_id}
     sent_keys: Counter[tuple[Any, ...]] = Counter()
     source_of: dict[tuple[Any, ...], str] = {}
     for r in published:
@@ -168,11 +182,10 @@ def pi_match(run_dir: Path, host: str = "coldpi", wait_s: float = 60) -> dict[st
         d = per_source.setdefault(source_of[k], {"sent": 0, "in_pi_db": 0})
         d["sent"] += n
         d["in_pi_db"] += matched.get(k, 0)
-    return {"run_id": run_id, "since_pi": since, "until_pi": until, "clock_offset_used_s": off,
-            "sent_published": sum(sent_keys.values()), "pi_rows": sum(pi_keys.values()),
+    return {"sent_published": sum(sent_keys.values()), "pi_rows": sum(pi_keys.values()),
             "matched": sum(matched.values()), "missing": sum(missing.values()), "extra": sum(extra.values()),
             "invalid_rows_in_window": invalid_rows, "per_source": per_source,
-            "run_ids_published": dict(per_run_id), "match": not missing and not extra, "export": exports}
+            "run_ids_published": dict(per_run_id), "match": not missing and not extra}
 
 
 def summarize(e: dict[str, Any], pi: dict[str, Any] | None) -> str:

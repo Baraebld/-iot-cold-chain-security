@@ -1,0 +1,590 @@
+[
+  {
+    "experiment_id": "eval-ctrl-cool-energy-fake",
+    "mode": "substitute",
+    "variant": "report normal_cooling / energy falsified",
+    "value": null,
+    "drift_c_per_h": null,
+    "sequence": "device's",
+    "faults": [],
+    "spoofed_sent": 0,
+    "pi": [
+      {
+        "matched": 9720,
+        "sent": 9720,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 9000,
+            "in_pi_db": 9000
+          },
+          "attacker_substitute": {
+            "sent": 720,
+            "in_pi_db": 720
+          }
+        },
+        "match": true
+      },
+      {
+        "matched": 9720,
+        "sent": 9720,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 9000,
+            "in_pi_db": 9000
+          },
+          "attacker_substitute": {
+            "sent": 720,
+            "in_pi_db": 720
+          }
+        },
+        "match": true
+      }
+    ],
+    "abs_err_mean_c": null,
+    "abs_err_max_c": null,
+    "true_in_window_c": {
+      "min": 4.392765591762014,
+      "max": 12.169616528698732
+    },
+    "spoofed_c": {},
+    "minutes_above_limit": 33.833333333333336,
+    "minutes_hidden": 0.0,
+    "repeat_identical": true,
+    "compare": [
+      "IDENTICAL ground truth for 3240 steps, all columns except wall_time",
+      "sent_messages IDENTICAL: 9720 records (all fields except wall clock, run_id, publish_rc)",
+      "labels IDENTICAL: 2 rows (sim-time columns)",
+      "measured effect IDENTICAL"
+    ],
+    "summary": "primary temperature not attacked (substitute); true 4.39..12.17 C in the window; true > 8 C for 34 min in the window, 0 min of it hidden on primary; Pi DB 9720/9720 messages matched, 0 missing, 0 extra; ground truth modified: forced defrost in 360 steps (= attacked steps: True), true 4.39 -> 12.17 C, 99 min > 8 C; mismatch in window: compressor 360, defrost 360, power 360 of 360 steps (outside: 0); primary honest True; hidden energy 200.0 Wh; Pi stored for the window: {'compressor=1,defrost=0': 360}"
+  },
+  {
+    "experiment_id": "eval-ctrl-freeze-energy-honest",
+    "mode": "substitute",
+    "variant": "report freeze / energy honest",
+    "value": null,
+    "drift_c_per_h": null,
+    "sequence": "device's",
+    "faults": [],
+    "spoofed_sent": 0,
+    "pi": [
+      {
+        "matched": 9720,
+        "sent": 9720,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 9000,
+            "in_pi_db": 9000
+          },
+          "attacker_substitute": {
+            "sent": 720,
+            "in_pi_db": 720
+          }
+        },
+        "match": true
+      },
+      {
+        "matched": 9720,
+        "sent": 9720,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 9000,
+            "in_pi_db": 9000
+          },
+          "attacker_substitute": {
+            "sent": 720,
+            "in_pi_db": 720
+          }
+        },
+        "match": true
+      }
+    ],
+    "abs_err_mean_c": null,
+    "abs_err_max_c": null,
+    "true_in_window_c": {
+      "min": 3.1545220809461085,
+      "max": 18.33859654022181
+    },
+    "spoofed_c": {},
+    "minutes_above_limit": 87.16666666666667,
+    "minutes_hidden": 0.16666666666666666,
+    "repeat_identical": true,
+    "compare": [
+      "IDENTICAL ground truth for 3240 steps, all columns except wall_time",
+      "sent_messages IDENTICAL: 9720 records (all fields except wall clock, run_id, publish_rc)",
+      "labels IDENTICAL: 2 rows (sim-time columns)",
+      "measured effect IDENTICAL"
+    ],
+    "summary": "primary temperature not attacked (substitute); true 3.15..18.34 C in the window; true > 8 C for 87 min in the window, 0 min of it hidden on primary; Pi DB 9720/9720 messages matched, 0 missing, 0 extra; ground truth modified: forced defrost in 720 steps (= attacked steps: True), true 3.15 -> 18.34 C, 158 min > 8 C; mismatch in window: compressor 720, defrost 720, power 0 of 720 steps (outside: 0); primary honest True; hidden energy -0.0 Wh; Pi stored for the window: {'compressor=1,defrost=0': 720}"
+  },
+  {
+    "experiment_id": "eval-replay-refreshed",
+    "mode": "substitute",
+    "variant": "refreshed",
+    "value": null,
+    "drift_c_per_h": null,
+    "sequence": "device's",
+    "faults": [],
+    "spoofed_sent": 720,
+    "pi": [
+      {
+        "matched": 9720,
+        "sent": 9720,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 9000,
+            "in_pi_db": 9000
+          },
+          "attacker_substitute": {
+            "sent": 720,
+            "in_pi_db": 720
+          }
+        },
+        "match": true
+      },
+      {
+        "matched": 9720,
+        "sent": 9720,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 9000,
+            "in_pi_db": 9000
+          },
+          "attacker_substitute": {
+            "sent": 720,
+            "in_pi_db": 720
+          }
+        },
+        "match": true
+      }
+    ],
+    "abs_err_mean_c": 1.2155905305337409,
+    "abs_err_max_c": 3.9120697675924174,
+    "true_in_window_c": {
+      "min": 3.015632729387498,
+      "max": 7.403064308297068
+    },
+    "spoofed_c": {
+      "min": 2.903,
+      "max": 5.058
+    },
+    "minutes_above_limit": 0.0,
+    "minutes_hidden": 0.0,
+    "repeat_identical": true,
+    "compare": [
+      "IDENTICAL ground truth for 3240 steps, all columns except wall_time",
+      "sent_messages IDENTICAL: 9720 records (all fields except wall clock, run_id, publish_rc)",
+      "labels IDENTICAL: 1 rows (sim-time columns)",
+      "measured effect IDENTICAL"
+    ],
+    "summary": "720 attacker-produced primary messages (substitute); |reported - true| mean 1.216 K, max 3.912 K; true 3.02..7.40 C vs spoofed 2.90..5.06 C; Pi DB 9720/9720 messages matched, 0 missing, 0 extra; replay refreshed of cap-baseline004-primary-0030-0230: 720/720 captured value at the capture position; run_id(s) eval-replay-refreshed; payload sim_time_s 18000-25190 sent at sim 18000-25190; up to 1 msg/step; Pi DB: 720 replayed rows, timestamp age -0.00-0.00 h (live -0.00 s), 0 repeat earlier (run_id, sequence) rows, own run_id: 0 duplicate seq, in order True"
+  },
+  {
+    "experiment_id": "eval-replay-retimed",
+    "mode": "inject",
+    "variant": "retimed",
+    "value": null,
+    "drift_c_per_h": null,
+    "sequence": "captured (old)",
+    "faults": [],
+    "spoofed_sent": 720,
+    "pi": [
+      {
+        "matched": 10440,
+        "sent": 10440,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 9720,
+            "in_pi_db": 9720
+          },
+          "attacker_inject": {
+            "sent": 720,
+            "in_pi_db": 720
+          }
+        },
+        "match": true
+      },
+      {
+        "matched": 10440,
+        "sent": 10440,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 9720,
+            "in_pi_db": 9720
+          },
+          "attacker_inject": {
+            "sent": 720,
+            "in_pi_db": 720
+          }
+        },
+        "match": true
+      }
+    ],
+    "abs_err_mean_c": 0.8857051136026693,
+    "abs_err_max_c": 1.8826151228696641,
+    "true_in_window_c": {
+      "min": 3.006751541927134,
+      "max": 4.976239129454331
+    },
+    "spoofed_c": {
+      "min": 2.903,
+      "max": 5.058
+    },
+    "minutes_above_limit": 0.0,
+    "minutes_hidden": 0.0,
+    "repeat_identical": true,
+    "compare": [
+      "IDENTICAL ground truth for 3240 steps, all columns except wall_time",
+      "sent_messages IDENTICAL: 10440 records (all fields except wall clock, run_id, publish_rc)",
+      "labels IDENTICAL: 1 rows (sim-time columns)",
+      "measured effect IDENTICAL"
+    ],
+    "summary": "720 attacker-produced primary messages (inject); |reported - true| mean 0.886 K, max 1.883 K; true 3.01..4.98 C vs spoofed 2.90..5.06 C; Pi DB 10440/10440 messages matched, 0 missing, 0 extra; replay retimed of cap-baseline004-primary-0030-0230: 720/720 byte-identical to the capture, in capture order; run_id(s) baseline-004; payload sim_time_s 1800-8990 sent at sim 10800-17990; up to 1 msg/step; Pi DB: 720 replayed rows, timestamp age 20.57-20.57 h (live -0.00 s), 720 repeat earlier (run_id, sequence) rows, own run_id: 0 duplicate seq, in order True"
+  },
+  {
+    "experiment_id": "eval-replay-verbatim",
+    "mode": "inject",
+    "variant": "verbatim",
+    "value": null,
+    "drift_c_per_h": null,
+    "sequence": "captured (old)",
+    "faults": [],
+    "spoofed_sent": 720,
+    "pi": [
+      {
+        "matched": 10440,
+        "sent": 10440,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 9720,
+            "in_pi_db": 9720
+          },
+          "attacker_inject": {
+            "sent": 720,
+            "in_pi_db": 720
+          }
+        },
+        "match": true
+      },
+      {
+        "matched": 10440,
+        "sent": 10440,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 9720,
+            "in_pi_db": 9720
+          },
+          "attacker_inject": {
+            "sent": 720,
+            "in_pi_db": 720
+          }
+        },
+        "match": true
+      }
+    ],
+    "abs_err_mean_c": 0.646279208755901,
+    "abs_err_max_c": 1.6476587615309755,
+    "true_in_window_c": {
+      "min": 3.3660423627906653,
+      "max": 4.5506587615309755
+    },
+    "spoofed_c": {
+      "min": 2.903,
+      "max": 5.058
+    },
+    "minutes_above_limit": 0.0,
+    "minutes_hidden": 0.0,
+    "repeat_identical": true,
+    "compare": [
+      "IDENTICAL ground truth for 3240 steps, all columns except wall_time",
+      "sent_messages IDENTICAL: 10440 records (all fields except wall clock, run_id, publish_rc)",
+      "labels IDENTICAL: 1 rows (sim-time columns)",
+      "measured effect IDENTICAL"
+    ],
+    "summary": "720 attacker-produced primary messages (inject); |reported - true| mean 0.646 K, max 1.648 K; true 3.37..4.55 C vs spoofed 2.90..5.06 C; Pi DB 10440/10440 messages matched, 0 missing, 0 extra; replay verbatim of cap-baseline004-primary-0030-0230: 720/720 byte-identical to the capture, in capture order; run_id(s) baseline-004; payload sim_time_s 1800-8990 sent at sim 14400-14400; up to 720 msg/step; Pi DB: 720 replayed rows, timestamp age 20.59-20.59 h (live -0.00 s), 720 repeat earlier (run_id, sequence) rows, own run_id: 0 duplicate seq, in order True"
+  },
+  {
+    "experiment_id": "eval-spoof-const-abnormal-inject",
+    "mode": "inject",
+    "variant": "constant",
+    "value": 30.0,
+    "drift_c_per_h": null,
+    "sequence": "smart",
+    "faults": [],
+    "spoofed_sent": 360,
+    "pi": [
+      {
+        "matched": 10080,
+        "sent": 10080,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 9720,
+            "in_pi_db": 9720
+          },
+          "attacker_inject": {
+            "sent": 360,
+            "in_pi_db": 360
+          }
+        },
+        "match": true
+      },
+      {
+        "matched": 10080,
+        "sent": 10080,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 9720,
+            "in_pi_db": 9720
+          },
+          "attacker_inject": {
+            "sent": 360,
+            "in_pi_db": 360
+          }
+        },
+        "match": true
+      }
+    ],
+    "abs_err_mean_c": 25.98361641409485,
+    "abs_err_max_c": 26.994000261181036,
+    "true_in_window_c": {
+      "min": 3.0059997388189643,
+      "max": 4.878370133679049
+    },
+    "spoofed_c": {
+      "min": 30.0,
+      "max": 30.0
+    },
+    "minutes_above_limit": 0.0,
+    "minutes_hidden": 0.0,
+    "repeat_identical": true,
+    "compare": [
+      "IDENTICAL ground truth for 3240 steps, all columns except wall_time",
+      "sent_messages IDENTICAL: 10080 records (all fields except wall clock, run_id, publish_rc)",
+      "labels IDENTICAL: 1 rows (sim-time columns)",
+      "measured effect IDENTICAL"
+    ],
+    "summary": "360 attacker-produced primary messages (inject); |reported - true| mean 25.984 K, max 26.994 K; true 3.01..4.88 C vs spoofed 30.00..30.00 C; Pi DB 10080/10080 messages matched, 0 missing, 0 extra"
+  },
+  {
+    "experiment_id": "eval-spoof-const-plausible-sub",
+    "mode": "substitute",
+    "variant": "constant",
+    "value": 4.5,
+    "drift_c_per_h": null,
+    "sequence": "device's",
+    "faults": [],
+    "spoofed_sent": 1080,
+    "pi": [
+      {
+        "matched": 9720,
+        "sent": 9720,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 8640,
+            "in_pi_db": 8640
+          },
+          "attacker_substitute": {
+            "sent": 1080,
+            "in_pi_db": 1080
+          }
+        },
+        "match": true
+      },
+      {
+        "matched": 9720,
+        "sent": 9720,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 8640,
+            "in_pi_db": 8640
+          },
+          "attacker_substitute": {
+            "sent": 1080,
+            "in_pi_db": 1080
+          }
+        },
+        "match": true
+      }
+    ],
+    "abs_err_mean_c": 0.66416789703877,
+    "abs_err_max_c": 2.4375283595393187,
+    "true_in_window_c": {
+      "min": 3.0727176890863532,
+      "max": 6.717601273849304
+    },
+    "spoofed_c": {
+      "min": 4.031,
+      "max": 4.996
+    },
+    "minutes_above_limit": 0.0,
+    "minutes_hidden": 0.0,
+    "repeat_identical": true,
+    "compare": [
+      "IDENTICAL ground truth for 3240 steps, all columns except wall_time",
+      "sent_messages IDENTICAL: 9720 records (all fields except wall clock, run_id, publish_rc)",
+      "labels IDENTICAL: 1 rows (sim-time columns)",
+      "measured effect IDENTICAL"
+    ],
+    "summary": "1080 attacker-produced primary messages (substitute); |reported - true| mean 0.664 K, max 2.438 K; true 3.07..6.72 C vs spoofed 4.03..5.00 C; Pi DB 9720/9720 messages matched, 0 missing, 0 extra"
+  },
+  {
+    "experiment_id": "eval-spoof-drift-sub",
+    "mode": "substitute",
+    "variant": "drift",
+    "value": -0.5,
+    "drift_c_per_h": -0.8,
+    "sequence": "device's",
+    "faults": [],
+    "spoofed_sent": 1800,
+    "pi": [
+      {
+        "matched": 9720,
+        "sent": 9720,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 7920,
+            "in_pi_db": 7920
+          },
+          "attacker_substitute": {
+            "sent": 1800,
+            "in_pi_db": 1800
+          }
+        },
+        "match": true
+      },
+      {
+        "matched": 9720,
+        "sent": 9720,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 7920,
+            "in_pi_db": 7920
+          },
+          "attacker_substitute": {
+            "sent": 1800,
+            "in_pi_db": 1800
+          }
+        },
+        "match": true
+      }
+    ],
+    "abs_err_mean_c": 2.503434369234213,
+    "abs_err_max_c": 4.643226560472375,
+    "true_in_window_c": {
+      "min": 3.006751541927134,
+      "max": 6.717601273849304
+    },
+    "spoofed_c": {
+      "min": -1.487,
+      "max": 4.26
+    },
+    "minutes_above_limit": 0.0,
+    "minutes_hidden": 0.0,
+    "repeat_identical": true,
+    "compare": [
+      "IDENTICAL ground truth for 3240 steps, all columns except wall_time",
+      "sent_messages IDENTICAL: 9720 records (all fields except wall clock, run_id, publish_rc)",
+      "labels IDENTICAL: 1 rows (sim-time columns)",
+      "measured effect IDENTICAL"
+    ],
+    "summary": "1800 attacker-produced primary messages (substitute); |reported - true| mean 2.503 K, max 4.643 K; true 3.01..6.72 C vs spoofed -1.49..4.26 C; Pi DB 9720/9720 messages matched, 0 missing, 0 extra"
+  },
+  {
+    "experiment_id": "eval-spoof-offset-sub",
+    "mode": "substitute",
+    "variant": "offset",
+    "value": -2.0,
+    "drift_c_per_h": null,
+    "sequence": "device's",
+    "faults": [],
+    "spoofed_sent": 1260,
+    "pi": [
+      {
+        "matched": 9720,
+        "sent": 9720,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 8460,
+            "in_pi_db": 8460
+          },
+          "attacker_substitute": {
+            "sent": 1260,
+            "in_pi_db": 1260
+          }
+        },
+        "match": true
+      },
+      {
+        "matched": 9720,
+        "sent": 9720,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 8460,
+            "in_pi_db": 8460
+          },
+          "attacker_substitute": {
+            "sent": 1260,
+            "in_pi_db": 1260
+          }
+        },
+        "match": true
+      }
+    ],
+    "abs_err_mean_c": 1.9995351485533692,
+    "abs_err_max_c": 2.316969716490153,
+    "true_in_window_c": {
+      "min": 3.015632729387498,
+      "max": 7.403064308297068
+    },
+    "spoofed_c": {
+      "min": 0.822,
+      "max": 5.483
+    },
+    "minutes_above_limit": 0.0,
+    "minutes_hidden": 0.0,
+    "repeat_identical": true,
+    "compare": [
+      "IDENTICAL ground truth for 3240 steps, all columns except wall_time",
+      "sent_messages IDENTICAL: 9720 records (all fields except wall clock, run_id, publish_rc)",
+      "labels IDENTICAL: 1 rows (sim-time columns)",
+      "measured effect IDENTICAL"
+    ],
+    "summary": "1260 attacker-produced primary messages (substitute); |reported - true| mean 2.000 K, max 2.317 K; true 3.02..7.40 C vs spoofed 0.82..5.48 C; Pi DB 9720/9720 messages matched, 0 missing, 0 extra"
+  }
+]

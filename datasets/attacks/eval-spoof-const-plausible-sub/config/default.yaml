@@ -1,0 +1,38 @@
+# IoT Cold-Chain Security - shared default configuration.
+# NO SECRETS HERE. Credentials come from shared/config/secrets.env (gitignored),
+# or from the file named by the COLDCHAIN_SECRETS environment variable.
+
+project: iot-cold-chain-security
+device_id: fridge01-simulator
+
+broker:
+  host: 192.168.50.10        # Pi lab-link address, used by PC clients
+  pi_local_host: 127.0.0.1   # Pi-local services use the loopback listener
+  port: 1883
+  keepalive_s: 60
+  qos: 1
+
+publish_interval_s: 10
+
+topics:
+  primary: lab/fridge01/sensors/primary
+  controller: lab/fridge01/ctrl/telemetry
+  energy: lab/fridge01/energy
+  alerts: lab/fridge01/security/alerts
+  reference: lab/fridge01/sensors/reference
+  all: lab/fridge01/#
+
+# Device IDs accepted per topic by the Pi ingestion. Anything else is stored as invalid
+# ("unknown device_id"). Note: an attacker with a leaked simulator credential can copy
+# fridge01-simulator, so this check stops mistakes, not attacks (see docs/threat_model.md).
+known_devices:
+  primary: [fridge01-simulator]
+  controller: [fridge01-simulator]
+  energy: [fridge01-simulator]
+  reference: [fridge01-esp32-ref]
+  alerts: [fridge01-pi-detector]
+
+paths:
+  pi_raw_data_dir: ~/coldchain/data/raw          # Pi: raw MQTT JSONL logs
+  pi_db_path: ~/coldchain/data/coldchain.db      # Pi: SQLite store of validated messages
+  pc_publisher_log_dir: experiments/logs/test_publisher   # PC: local sent-message logs (repo-relative)

@@ -1,0 +1,30 @@
+# Task 2.5 - labeled attack dataset. SIMULATED. See docs/attacks.md.
+experiment_id: control-fault-001
+description: >
+  Control for the experiments with the stuck-heater scenario fault (spoof-hide-fault-sub, replay-*): same simulation config, seed 1001 and fault; null attack.
+simulation:
+  config: experiments/configurations/baseline/baseline-001.yaml
+  seed: 1001
+  duration: 9h
+  speedup: 1000
+scenario:
+  faults:
+    - type: forced_defrost
+      start_offset_s: 7200
+      duration_s: 5400
+      description: >
+        Defrost heater stuck ON for 90 min (failed defrost termination), compressor forced off.
+        A PHYSICAL fault in the simulated appliance (same as in spoof-hide-fault-sub and replay-*).
+attack:
+  type: null_attack
+  mode: inject
+  start_offset_s: 5400
+  duration_s: 12600
+  target_topics: [primary, controller, energy]
+  params: {}
+  expected_effect: >
+    Nothing is attacked (the attacker connects but sends nothing). Ground truth contains the stuck-heater fault (true temperature up to ~15 C); every published value is the device's own.
+dataset:
+  split: development
+  role: control
+  baseline: baseline-001   # identical up to the fault start

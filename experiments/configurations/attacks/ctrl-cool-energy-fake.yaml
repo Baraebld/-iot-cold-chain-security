@@ -17,3 +17,6 @@ attack:
   params: {report: normal_cooling, energy: falsified, compressor_power_w: 105.0, idle_power_w: 5.0}
   expected_effect: >
     ACTUAL: heater forced ON and compressor OFF for 90 min from 2:00; the true temperature rises from ~4 C to ~15 C (above 8 C for ~1.9 h) and recovers by ~5 h. Primary temperature reports stay honest and show the rise. Controller says cooling and energy says 105 W, so the reports agree with each other; only the rising primary temperature contradicts them. Actual energy exceeds reported by 200 W x 1.5 h = 300 Wh; when the window ends the device reports its real counter again and the cumulative value jumps by ~300 Wh.
+dataset:
+  split: development
+  control: control-001   # same simulation config, seed and faults (Task 2.5)

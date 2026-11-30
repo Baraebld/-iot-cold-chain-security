@@ -24,3 +24,6 @@ attack:
   params: {capture_id: cap-baseline001-primary-0030-0400, variant: refreshed}
   expected_effect: >
     Pi receives only plausible, real-looking 3-5 C cycling on primary for 3.5 sim-h; nothing is stale or repeated in timestamp/sequence/run_id. The stuck-heater excursion (true ~15 C, >8 C for ~113 min) is completely hidden on primary; only controller/energy telemetry (defrost on, 305 W, compressor off) and, in Part 3, the ESP32 reference sensor contradict it.
+dataset:
+  split: development
+  control: control-fault-001   # same simulation config, seed and faults (Task 2.5)
