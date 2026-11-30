@@ -1,0 +1,19 @@
+# Task 2.4 - controller-state manipulation. SIMULATED. See docs/attack_controller.md.
+# This attack CHANGES GROUND TRUTH (forced defrost via the override hook) - see metadata.json.
+experiment_id: ctrl-cool-energy-fake
+description: >
+  As ctrl-cool-energy-honest, plus falsified energy telemetry: 105 W (compressor + standby) and a cumulative counter growing at that rate.
+simulation:
+  config: experiments/configurations/baseline/baseline-001.yaml
+  seed: 1001
+  duration: 6h
+  speedup: 1000
+attack:
+  type: controller_manipulation
+  mode: substitute
+  start_offset_s: 7200       # 2:00 sim
+  duration_s: 5400           # 90 min: actual forced defrost (heater ON, compressor OFF) + manipulated reports
+  target_topics: [controller, energy]
+  params: {report: normal_cooling, energy: falsified, compressor_power_w: 105.0, idle_power_w: 5.0}
+  expected_effect: >
+    ACTUAL: heater forced ON and compressor OFF for 90 min from 2:00; the true temperature rises from ~4 C to ~15 C (above 8 C for ~1.9 h) and recovers by ~5 h. Primary temperature reports stay honest and show the rise. Controller says cooling and energy says 105 W, so the reports agree with each other; only the rising primary temperature contradicts them. Actual energy exceeds reported by 200 W x 1.5 h = 300 Wh; when the window ends the device reports its real counter again and the cumulative value jumps by ~300 Wh.

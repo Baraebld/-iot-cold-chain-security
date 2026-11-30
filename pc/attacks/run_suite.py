@@ -23,13 +23,14 @@ from typing import Any
 from pc.attacks.compare_runs import compare
 from pc.attacks.experiment import EXPERIMENTS_DIR, load_experiment
 from pc.attacks.verify_attack import verify
+from pc.attacks.verify_controller import verify_controller
 from pc.attacks.verify_replay import verify_replay
 from shared.config_loader import REPO_ROOT
 from shared.timeutil import utc_now_iso
 
 OUT_ROOT = REPO_ROOT / "datasets" / "attacks"
 RESULTS = REPO_ROOT / "experiments" / "results" / "attacks"
-VERIFIERS = {"replay": verify_replay}  # attack type -> verifier (default: pc.attacks.verify_attack.verify)
+VERIFIERS = {"replay": verify_replay, "controller_manipulation": verify_controller}  # attack type -> verifier (default: pc.attacks.verify_attack.verify)
 
 
 def run_once(eid: str, run_id: str, out_root: Path, offline: bool = False) -> Path:
@@ -47,7 +48,7 @@ def row(run1: Path, eid: str, runs: list[dict[str, Any]], identical: bool, compa
     a = e["abs_reported_minus_true_c"]
     p = meta["attack"]["params"]
     return {
-        "experiment_id": eid, "mode": meta["attack"]["mode"], "variant": p.get("variant"),
+        "experiment_id": eid, "mode": meta["attack"]["mode"], "variant": p.get("variant") or " / ".join(f"{k} {p[k]}" for k in ("report", "energy") if k in p) or "-",
         "value": p.get("value_c", p.get("offset_c")), "drift_c_per_h": p.get("drift_c_per_h"),
         "sequence": ("device's" if meta["attack"]["mode"] != "inject"
                      else "captured (old)" if meta["attack"]["type"] == "replay" else p.get("sequence")),
@@ -78,9 +79,11 @@ def render(name: str, rows: list[dict[str, Any]]) -> str:
         if r["faults"]:
             v += " + fault: " + ", ".join(r["faults"])
         pi = "not checked (offline)" if not r["pi"] else " / ".join(f"{'✔' if x['match'] else '✘'} {x['matched']}/{x['sent']}" for x in r["pi"])
+        err = ("–" if r["abs_err_mean_c"] is None  # attack does not touch the primary temperature
+               else f"{r['abs_err_mean_c']:.3f} / {r['abs_err_max_c']:.3f}")
+        sp = f"{r['spoofed_c']['min']:.2f}–{r['spoofed_c']['max']:.2f}" if r["spoofed_c"] else "–"
         L.append(f"| {r['experiment_id']} | {r['mode']} | {v} | {r['sequence']} | {r['spoofed_sent']} | {pi} | "
-                 f"{r['abs_err_mean_c']:.3f} / {r['abs_err_max_c']:.3f} | {r['true_in_window_c']['min']:.2f}–"
-                 f"{r['true_in_window_c']['max']:.2f} | {r['spoofed_c']['min']:.2f}–{r['spoofed_c']['max']:.2f} | "
+                 f"{err} | {r['true_in_window_c']['min']:.2f}–{r['true_in_window_c']['max']:.2f} | {sp} | "
                  f"{r['minutes_above_limit']:.0f} ({r['minutes_hidden']:.0f}) | {'✔' if r['repeat_identical'] else '✘'} |")
     L += ["", "## Findings (run 1)", ""] + [f"* **{r['experiment_id']}**: {r.get('summary', '')}" for r in rows]
     L += ["", "Pi DB match = every published message (simulator and attacker) found in the Pi DB with identical "

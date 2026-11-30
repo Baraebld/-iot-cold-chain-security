@@ -3,7 +3,7 @@
 Attack experiments (Part 2). One folder per `experiment_id`, written by `pc/attacks/attack_runner.py`.
 All values are **simulated**.
 
-Each folder: `ground_truth.csv` (actual state), `sent_messages.jsonl` (every simulator and attacker message,
+Each folder: `ground_truth.csv` (actual state; from Task 2.4 on followed by `reported_*` columns), `sent_messages.jsonl` (every simulator and attacker message,
 with a local `source` label), `labels.csv` (attack interval in sim and wall time), `metadata.json`
 (config, expected and observed effect), `config/`, and after verification `attack_verification.json`
 and `received/` (the Pi DB export for that run). Repeat runs (`<id>.r2`) go to `repeats/`, which is gitignored.
@@ -24,3 +24,7 @@ and `received/` (the Pi DB export for that run). Repeat runs (`<id>.r2`) go to `
 | replay-verbatim | replay (inject) | the capture's 1260 old messages re-sent byte-identically in one burst |
 | replay-retimed | replay (inject) | the same old messages at their original pace, next to the live ones |
 | replay-refreshed | replay (substitute) | captured values in the device's fresh envelope; hides a stuck-heater excursion |
+| ctrl-cool-energy-honest | controller_manipulation | **ground truth modified**: forced defrost; controller reports cooling; energy honest |
+| ctrl-cool-energy-fake | controller_manipulation | as above, energy also falsified (105 W) |
+| ctrl-freeze-energy-honest | controller_manipulation | forced defrost; controller report frozen; energy honest |
+| ctrl-freeze-energy-fake | controller_manipulation | forced defrost; frozen report; energy falsified (5 W) |

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pc.attacks.base import Attack, AttackSpec
+from pc.attacks.controller_manipulation import ControllerManipulation
 from pc.attacks.null_attack import NullAttack
 from pc.attacks.replay import Replay
 from pc.attacks.spoofing import TemperatureSpoofing
@@ -11,6 +12,7 @@ ATTACK_TYPES: dict[str, type[Attack]] = {
     NullAttack.type_name: NullAttack,
     TemperatureSpoofing.type_name: TemperatureSpoofing,
     Replay.type_name: Replay,
+    ControllerManipulation.type_name: ControllerManipulation,
 }
 
 

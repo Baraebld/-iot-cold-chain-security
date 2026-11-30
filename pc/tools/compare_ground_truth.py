@@ -26,16 +26,28 @@ from typing import Any
 IGNORED_PAYLOAD_FIELDS = ("timestamp", "run_id")
 
 
-def rows(run_dir: Path) -> list[list[str]]:
+REPORTED_PREFIX = "reported_"  # attack runs (Task 2.4+) add reported values next to the actual ones
+
+
+def header(run_dir: Path) -> list[str]:
+    with (run_dir / "ground_truth.csv").open(encoding="utf-8", newline="") as fh:
+        return next(csv.reader(fh))
+
+
+def rows(run_dir: Path, drop_reported: bool = False) -> list[list[str]]:
     with (run_dir / "ground_truth.csv").open(encoding="utf-8", newline="") as fh:
         r = csv.reader(fh)
         header = next(r)
-        keep = [i for i, h in enumerate(header) if h != "wall_time"]
+        keep = [i for i, h in enumerate(header)
+                if h != "wall_time" and not (drop_reported and h.startswith(REPORTED_PREFIX))]
         return [[header[i] for i in keep]] + [[row[i] for i in keep] for row in r]
 
 
 def compare_ground_truth(a_dir: Path, b_dir: Path) -> tuple[bool, str]:
-    a, b = rows(a_dir), rows(b_dir)
+    # reported_* columns are compared when both runs have them; a run without them (baseline, older attack
+    # runs) is compared on the model columns only
+    drop = header(a_dir) != header(b_dir)
+    a, b = rows(a_dir, drop), rows(b_dir, drop)
     if a[0] != b[0]:
         return False, f"DIFFERENT columns: {a[0]} vs {b[0]}"
     n = min(len(a), len(b)) - 1
@@ -43,7 +55,8 @@ def compare_ground_truth(a_dir: Path, b_dir: Path) -> tuple[bool, str]:
         if a[i] != b[i]:
             return False, f"DIFFERENT at step {a[i][0]}:\n  {a[i]}\n  {b[i]}"
     note = "" if len(a) == len(b) else f" (common prefix only: {len(a) - 1} vs {len(b) - 1} steps)"
-    return True, f"IDENTICAL ground truth for {n} steps, all model columns except wall_time{note}"
+    cols = "model columns only (reported_* not in both runs)" if drop else "all columns except wall_time"
+    return True, f"IDENTICAL ground truth for {n} steps, {cols}{note}"
 
 
 def reported_streams(run_dir: Path) -> tuple[dict[str, list[dict[str, Any]]], Counter[str]]:

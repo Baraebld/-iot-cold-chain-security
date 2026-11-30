@@ -1,0 +1,254 @@
+[
+  {
+    "experiment_id": "ctrl-cool-energy-fake",
+    "mode": "substitute",
+    "variant": "report normal_cooling / energy falsified",
+    "value": null,
+    "drift_c_per_h": null,
+    "sequence": "device's",
+    "faults": [],
+    "spoofed_sent": 0,
+    "pi": [
+      {
+        "matched": 6480,
+        "sent": 6480,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 5400,
+            "in_pi_db": 5400
+          },
+          "attacker_substitute": {
+            "sent": 1080,
+            "in_pi_db": 1080
+          }
+        },
+        "match": true
+      },
+      {
+        "matched": 6480,
+        "sent": 6480,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 5400,
+            "in_pi_db": 5400
+          },
+          "attacker_substitute": {
+            "sent": 1080,
+            "in_pi_db": 1080
+          }
+        },
+        "match": true
+      }
+    ],
+    "abs_err_mean_c": null,
+    "abs_err_max_c": null,
+    "true_in_window_c": {
+      "min": 3.9466015508151457,
+      "max": 15.42937229518424
+    },
+    "spoofed_c": {},
+    "minutes_above_limit": 61.5,
+    "minutes_hidden": 0.16666666666666666,
+    "repeat_identical": true,
+    "compare": [
+      "IDENTICAL ground truth for 2160 steps, all columns except wall_time",
+      "sent_messages IDENTICAL: 6480 records (all fields except wall clock, run_id, publish_rc)",
+      "labels IDENTICAL: 2 rows (sim-time columns)",
+      "measured effect IDENTICAL"
+    ],
+    "summary": "primary temperature not attacked (substitute); true 3.95..15.43 C in the window; true > 8 C for 62 min in the window, 0 min of it hidden on primary; Pi DB 6480/6480 messages matched, 0 missing, 0 extra; ground truth modified: forced defrost in 540 steps (= attacked steps: True), true 3.95 -> 15.43 C, 113 min > 8 C; mismatch in window: compressor 540, defrost 540, power 540 of 540 steps (outside: 0); primary honest True; hidden energy 300.0 Wh; Pi stored for the window: {'compressor=1,defrost=0': 540}"
+  },
+  {
+    "experiment_id": "ctrl-cool-energy-honest",
+    "mode": "substitute",
+    "variant": "report normal_cooling / energy honest",
+    "value": null,
+    "drift_c_per_h": null,
+    "sequence": "device's",
+    "faults": [],
+    "spoofed_sent": 0,
+    "pi": [
+      {
+        "matched": 6480,
+        "sent": 6480,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 5940,
+            "in_pi_db": 5940
+          },
+          "attacker_substitute": {
+            "sent": 540,
+            "in_pi_db": 540
+          }
+        },
+        "match": true
+      },
+      {
+        "matched": 6480,
+        "sent": 6480,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 5940,
+            "in_pi_db": 5940
+          },
+          "attacker_substitute": {
+            "sent": 540,
+            "in_pi_db": 540
+          }
+        },
+        "match": true
+      }
+    ],
+    "abs_err_mean_c": null,
+    "abs_err_max_c": null,
+    "true_in_window_c": {
+      "min": 3.9466015508151457,
+      "max": 15.42937229518424
+    },
+    "spoofed_c": {},
+    "minutes_above_limit": 61.5,
+    "minutes_hidden": 0.16666666666666666,
+    "repeat_identical": true,
+    "compare": [
+      "IDENTICAL ground truth for 2160 steps, all columns except wall_time",
+      "sent_messages IDENTICAL: 6480 records (all fields except wall clock, run_id, publish_rc)",
+      "labels IDENTICAL: 2 rows (sim-time columns)",
+      "measured effect IDENTICAL"
+    ],
+    "summary": "primary temperature not attacked (substitute); true 3.95..15.43 C in the window; true > 8 C for 62 min in the window, 0 min of it hidden on primary; Pi DB 6480/6480 messages matched, 0 missing, 0 extra; ground truth modified: forced defrost in 540 steps (= attacked steps: True), true 3.95 -> 15.43 C, 113 min > 8 C; mismatch in window: compressor 540, defrost 540, power 0 of 540 steps (outside: 0); primary honest True; hidden energy 0.0 Wh; Pi stored for the window: {'compressor=1,defrost=0': 540}"
+  },
+  {
+    "experiment_id": "ctrl-freeze-energy-fake",
+    "mode": "substitute",
+    "variant": "report freeze / energy falsified",
+    "value": null,
+    "drift_c_per_h": null,
+    "sequence": "device's",
+    "faults": [],
+    "spoofed_sent": 0,
+    "pi": [
+      {
+        "matched": 6480,
+        "sent": 6480,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 5400,
+            "in_pi_db": 5400
+          },
+          "attacker_substitute": {
+            "sent": 1080,
+            "in_pi_db": 1080
+          }
+        },
+        "match": true
+      },
+      {
+        "matched": 6480,
+        "sent": 6480,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 5400,
+            "in_pi_db": 5400
+          },
+          "attacker_substitute": {
+            "sent": 1080,
+            "in_pi_db": 1080
+          }
+        },
+        "match": true
+      }
+    ],
+    "abs_err_mean_c": null,
+    "abs_err_max_c": null,
+    "true_in_window_c": {
+      "min": 3.9466015508151457,
+      "max": 15.42937229518424
+    },
+    "spoofed_c": {},
+    "minutes_above_limit": 61.5,
+    "minutes_hidden": 0.16666666666666666,
+    "repeat_identical": true,
+    "compare": [
+      "IDENTICAL ground truth for 2160 steps, all columns except wall_time",
+      "sent_messages IDENTICAL: 6480 records (all fields except wall clock, run_id, publish_rc)",
+      "labels IDENTICAL: 2 rows (sim-time columns)",
+      "measured effect IDENTICAL"
+    ],
+    "summary": "primary temperature not attacked (substitute); true 3.95..15.43 C in the window; true > 8 C for 62 min in the window, 0 min of it hidden on primary; Pi DB 6480/6480 messages matched, 0 missing, 0 extra; ground truth modified: forced defrost in 540 steps (= attacked steps: True), true 3.95 -> 15.43 C, 113 min > 8 C; mismatch in window: compressor 0, defrost 540, power 540 of 540 steps (outside: 0); primary honest True; hidden energy 450.0 Wh; Pi stored for the window: {'compressor=0,defrost=0': 540}"
+  },
+  {
+    "experiment_id": "ctrl-freeze-energy-honest",
+    "mode": "substitute",
+    "variant": "report freeze / energy honest",
+    "value": null,
+    "drift_c_per_h": null,
+    "sequence": "device's",
+    "faults": [],
+    "spoofed_sent": 0,
+    "pi": [
+      {
+        "matched": 6480,
+        "sent": 6480,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 5940,
+            "in_pi_db": 5940
+          },
+          "attacker_substitute": {
+            "sent": 540,
+            "in_pi_db": 540
+          }
+        },
+        "match": true
+      },
+      {
+        "matched": 6480,
+        "sent": 6480,
+        "missing": 0,
+        "extra": 0,
+        "per_source": {
+          "simulator": {
+            "sent": 5940,
+            "in_pi_db": 5940
+          },
+          "attacker_substitute": {
+            "sent": 540,
+            "in_pi_db": 540
+          }
+        },
+        "match": true
+      }
+    ],
+    "abs_err_mean_c": null,
+    "abs_err_max_c": null,
+    "true_in_window_c": {
+      "min": 3.9466015508151457,
+      "max": 15.42937229518424
+    },
+    "spoofed_c": {},
+    "minutes_above_limit": 61.5,
+    "minutes_hidden": 0.16666666666666666,
+    "repeat_identical": true,
+    "compare": [
+      "IDENTICAL ground truth for 2160 steps, all columns except wall_time",
+      "sent_messages IDENTICAL: 6480 records (all fields except wall clock, run_id, publish_rc)",
+      "labels IDENTICAL: 2 rows (sim-time columns)",
+      "measured effect IDENTICAL"
+    ],
+    "summary": "primary temperature not attacked (substitute); true 3.95..15.43 C in the window; true > 8 C for 62 min in the window, 0 min of it hidden on primary; Pi DB 6480/6480 messages matched, 0 missing, 0 extra; ground truth modified: forced defrost in 540 steps (= attacked steps: True), true 3.95 -> 15.43 C, 113 min > 8 C; mismatch in window: compressor 0, defrost 540, power 0 of 540 steps (outside: 0); primary honest True; hidden energy 0.0 Wh; Pi stored for the window: {'compressor=0,defrost=0': 540}"
+  }
+]

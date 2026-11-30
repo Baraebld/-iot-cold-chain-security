@@ -47,7 +47,8 @@ from pc.attacks.registry import create_attack
 from pc.simulation.mqtt_publisher import MqttTransport, TelemetryPublisher, Transport
 from pc.simulation.refrigerator import Refrigerator
 from pc.simulation.reporting import REPORTED_TOPICS, IdentityReporter, InterceptingReporter
-from pc.simulation.run_simulator import GroundTruthWriter, NullTransport, git_info, prepare_run_dir
+from pc.simulation.refrigerator import TrueState
+from pc.simulation.run_simulator import GROUND_TRUTH_FIELDS, NullTransport, git_info, prepare_run_dir
 from shared.config_loader import REPO_ROOT, AppConfig, ConfigError, load_config, load_credentials
 from shared.timeutil import utc_now_iso
 
@@ -126,6 +127,41 @@ class _AttackInterceptor:
         return self.attack.substitute(self.ctx, topic_name, values)
 
 
+# Reported values next to the actual ones (Task 2.4): what the DEVICE PATH published for this step (after a
+# substitute-mode rewrite; empty if dropped). Attacker-injected messages are NOT here: see sent_messages.jsonl.
+REPORTED_COLUMNS = {
+    "primary": {"temperature_c": "reported_temperature_c"},
+    "controller": {"compressor_reported": "reported_compressor", "defrost_reported": "reported_defrost"},
+    "energy": {"power_w": "reported_power_w", "energy_wh_cumulative": "reported_energy_wh_cumulative"},
+}
+REPORTED_FIELDS = [c for m in REPORTED_COLUMNS.values() for c in m.values()]
+
+
+class AttackGroundTruthWriter:
+    """ground_truth.csv of an attack run: the model columns (ACTUAL state, as in the baseline) followed by
+    reported_* columns. The actual columns are never derived from what was reported."""
+
+    def __init__(self, path: Path) -> None:
+        self._fh = path.open("w", newline="", encoding="utf-8")
+        self._w = csv.DictWriter(self._fh, fieldnames=GROUND_TRUTH_FIELDS + REPORTED_FIELDS, lineterminator="\n")
+        self._w.writeheader()
+        self.rows = 0
+
+    def write(self, state: TrueState, wall_time: str, reported: dict[str, Any]) -> None:
+        row = {"wall_time": wall_time, **state.to_dict(), **reported}
+        row["defrost_source"] = row["defrost_source"] or ""
+        self._w.writerow(row)
+        self.rows += 1
+
+    def close(self) -> None:
+        self._fh.close()
+
+
+def _note_reported(reported: dict[str, Any], name: str, payload: dict[str, Any]) -> None:
+    for field_name, col in REPORTED_COLUMNS.get(name, {}).items():
+        reported[col] = payload.get(field_name)
+
+
 @dataclass
 class ExperimentResult:
     run_dir: Path
@@ -135,6 +171,7 @@ class ExperimentResult:
     messages: dict[str, dict[str, int]] = field(default_factory=dict)  # source -> topic_name -> published count
     dropped: int = 0
     fault_labels: list[dict[str, Any]] = field(default_factory=list)
+    override_labels: list[dict[str, Any]] = field(default_factory=list)
 
 
 class _SentLog:
@@ -181,11 +218,16 @@ def run_experiment(
     fridge = Refrigerator(p)
     for f in cfg.faults:  # PHYSICAL scenario events (not the attack), via the model's override hook
         fridge.force_defrost(f.start_offset_s, f.duration_s)
+    overrides = attack.physical_overrides(dt)
+    if overrides and not attack.modifies_ground_truth:
+        raise ValueError(f"{attack.type_name} returned physical overrides but does not declare modifies_ground_truth")
+    for o in overrides:  # the ONE kind of attack allowed to change the actual state (Task 2.4)
+        fridge.force_defrost(o.start_s, o.duration_s)
     forced: list[tuple[int, float, str]] = []  # steps where a forced defrost was actually running
     sim_pub = TelemetryPublisher(sim_transport, dict(app.topics), app.device_id, run_id)
     reporter = InterceptingReporter(IdentityReporter(), _AttackInterceptor(attack, ctx))
     window = AttackWindow(attack, ctx)
-    gt = GroundTruthWriter(run_dir / "ground_truth.csv")
+    gt = AttackGroundTruthWriter(run_dir / "ground_truth.csv")
     sent = _SentLog(run_dir / "sent_messages.jsonl")
     n_steps = int(round(cfg.duration_s / dt))
     wall_per_step = dt / cfg.speedup if cfg.speedup > 0 else 0.0
@@ -200,7 +242,7 @@ def run_experiment(
             ctx.sim_time_s = t
             active = window.update(k, t)
             wall_now = utc_now_iso()
-            gt.write(state, wall_now)
+            reported: dict[str, Any] = {}
             if state.defrost_source and "forced" in state.defrost_source:
                 forced.append((k, t, wall_now))
             base = {"step": k, "sim_time_s": t, "attack_active": active}
@@ -217,13 +259,17 @@ def run_experiment(
                         continue
                     topic, payload = sim_pub.build(name, t, values)
                     rc = sim_pub.send(topic, payload)
+                    _note_reported(reported, name, payload)
                     sent.write({"source": SOURCE_SUBSTITUTE, **base, "topic": topic, "topic_name": name,
                                 "published": True, "publish_rc": rc, "payload": payload, "original_values": orig})
                 elif values is not None:
                     topic, payload, rc = sim_pub.publish(name, t, values)
+                    _note_reported(reported, name, payload)
                     sent.write({"source": SOURCE_SIMULATOR, **base, "topic": topic, "topic_name": name,
                                 "published": True, "publish_rc": rc, "payload": payload})
                     ctx.last_legit[name] = dict(payload)
+
+            gt.write(state, wall_now, reported)
 
             if active and attack.spec.mode == INJECT:
                 for msg in attack.inject(ctx):
@@ -250,30 +296,38 @@ def run_experiment(
         sent.close()
     labels = window.label_row(cfg.experiment_id, run_id)
     fault_rows = _fault_labels(cfg, run_id, forced, dt)
+    override_rows = [_forced_row(cfg.experiment_id, run_id, "ground_truth_override", attack.type_name,
+                                 f"physical:{o.kind}", o.start_s, o.duration_s, forced, dt) for o in overrides]
     with (run_dir / "labels.csv").open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=LABEL_FIELDS, lineterminator="\n")
         w.writeheader()
         if window.start_sim_s is not None:
             w.writerow(labels)
         w.writerows(fault_rows)
-    return ExperimentResult(run_dir, gt.rows, completed, labels, sent.by_source(), sent.dropped, fault_rows)
+        w.writerows(override_rows)
+    return ExperimentResult(run_dir, gt.rows, completed, labels, sent.by_source(), sent.dropped, fault_rows,
+                            override_rows)
+
+
+def _forced_row(experiment_id: str, run_id: str, label: str, typ: str, mode: str, start: float, dur: float,
+                forced: list[tuple[int, float, str]], dt: float) -> dict[str, Any]:
+    """Label row with the interval a forced defrost ACTUALLY ran for a planned window
+    (its start can be deferred by the compressor's minimum ON time)."""
+    hit = [(k, t, w) for k, t, w in forced if start <= t - dt + 1e-9 < start + dur + 600]
+    return {"experiment_id": experiment_id, "run_id": run_id, "label": label,
+            "attack_type": typ, "mode": mode, "target_topics": "",
+            "planned_start_sim_s": start, "planned_end_sim_s": start + dur,
+            "start_sim_s": hit[0][1] - dt if hit else None, "end_sim_s": hit[-1][1] if hit else None,
+            "first_attacked_step": hit[0][0] if hit else None, "last_attacked_step": hit[-1][0] if hit else None,
+            "attacked_steps": len(hit), "start_wall_utc": hit[0][2] if hit else None,
+            "end_wall_utc": hit[-1][2] if hit else None, "truncated_by_run_end": False}
 
 
 def _fault_labels(cfg: ExperimentConfig, run_id: str, forced: list[tuple[int, float, str]],
                   dt: float) -> list[dict[str, Any]]:
-    """One row per scenario fault, with the interval the forced defrost ACTUALLY ran
-    (its start can be deferred by the compressor's minimum ON time)."""
-    rows = []
-    for f in cfg.faults:
-        hit = [(k, t, w) for k, t, w in forced if f.start_offset_s <= t - dt + 1e-9 < f.start_offset_s + f.duration_s + 600]
-        rows.append({"experiment_id": cfg.experiment_id, "run_id": run_id, "label": "scenario_fault",
-                     "attack_type": f.type, "mode": "", "target_topics": "",
-                     "planned_start_sim_s": f.start_offset_s, "planned_end_sim_s": f.start_offset_s + f.duration_s,
-                     "start_sim_s": hit[0][1] - dt if hit else None, "end_sim_s": hit[-1][1] if hit else None,
-                     "first_attacked_step": hit[0][0] if hit else None, "last_attacked_step": hit[-1][0] if hit else None,
-                     "attacked_steps": len(hit), "start_wall_utc": hit[0][2] if hit else None,
-                     "end_wall_utc": hit[-1][2] if hit else None, "truncated_by_run_end": False})
-    return rows
+    """One row per scenario fault (a physical event that is NOT the attack)."""
+    return [_forced_row(cfg.experiment_id, run_id, "scenario_fault", f.type, "", f.start_offset_s, f.duration_s,
+                        forced, dt) for f in cfg.faults]
 
 
 def _write_json(path: Path, obj: Any) -> None:
@@ -351,6 +405,12 @@ def main(argv: list[str] | None = None) -> int:
             "attacker_user": ATTACKER_MQTT_ROLE if cfg.attack.mode == INJECT else None,
             "topics": {k: app.topics[k] for k in REPORTED_TOPICS}},
         "experiment_config": cfg.raw,
+        "ground_truth_modified": bool(attack.modifies_ground_truth and attack.physical_overrides(cfg.params.dt_s)),
+        "ground_truth_modification": None if not attack.physical_overrides(cfg.params.dt_s) else {
+            "reason": attack.ground_truth_reason,
+            "overrides": [dict(kind=o.kind, start_s=o.start_s, duration_s=o.duration_s)
+                          for o in attack.physical_overrides(cfg.params.dt_s)],
+            "how": "Refrigerator.force_defrost override hook (heater ON, compressor OFF); actual interval in labels.csv (label=ground_truth_override) and ground_truth.csv (defrost_source=forced)"},
         "scenario_faults": [dict(type=f.type, start_offset_s=f.start_offset_s, duration_s=f.duration_s,
                                  description=f.description) for f in cfg.faults],
         "started_utc": utc_now_iso(),
@@ -391,6 +451,7 @@ def main(argv: list[str] | None = None) -> int:
         steps=res.steps,
         labels=res.labels,
         fault_labels=res.fault_labels,
+        ground_truth_override_labels=res.override_labels,
         messages_published=res.messages,
         messages_dropped=res.dropped,
         acknowledged={"simulator": getattr(sim_tr, "acked", None), "attacker": getattr(att_tr, "acked", None)},

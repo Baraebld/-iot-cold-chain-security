@@ -177,6 +177,16 @@ def pi_match(run_dir: Path, host: str = "coldpi", wait_s: float = 60) -> dict[st
 
 def summarize(e: dict[str, Any], pi: dict[str, Any] | None) -> str:
     a = e["abs_reported_minus_true_c"]
+    if not e["spoofed_messages_sent"]:  # the attack does not touch the primary temperature
+        s = (f"primary temperature not attacked ({e['mode']}); true {e['true_temperature_in_window_c']['min']:.2f}.."
+             f"{e['true_temperature_in_window_c']['max']:.2f} C in the window")
+        if e["minutes_true_above_limit_in_window"]:
+            s += (f"; true > {e['cold_chain_limit_c']:g} C for {e['minutes_true_above_limit_in_window']:.0f} min "
+                  f"in the window, {e['minutes_true_above_limit_hidden_on_primary']:.0f} min of it hidden on primary")
+        if pi is not None:
+            s += (f"; Pi DB {pi['matched']}/{pi['sent_published']} messages matched, {pi['missing']} missing, "
+                  f"{pi['extra']} extra")
+        return s
     s = (f"{e['spoofed_messages_sent']} attacker-produced primary messages ({e['mode']}); |reported - true| mean "
          f"{a.get('mean', float('nan')):.3f} K, max {a.get('max', float('nan')):.3f} K; true {e['true_temperature_in_window_c']['min']:.2f}"
          f"..{e['true_temperature_in_window_c']['max']:.2f} C vs spoofed {e['spoofed_values_c'].get('min', float('nan')):.2f}.."

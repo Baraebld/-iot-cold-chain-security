@@ -202,10 +202,8 @@ def test_ground_truth_unaffected_and_metadata_describes_capture(tmp_path: Path, 
     c = cfg(tmp_path, "retimed")
     d1, _, _ = go(tmp_path / "a", c)
     d2, _, _ = go(tmp_path / "b", cfg(tmp_path, "refreshed", eid="r-002"))
-    g1 = (d1 / "ground_truth.csv").read_text(encoding="utf-8").splitlines()
-    g2 = (d2 / "ground_truth.csv").read_text(encoding="utf-8").splitlines()
-    strip = lambda ls: [l.split(",", 1)[1] for l in ls]  # drop wall_time column
-    assert strip(g1) == strip(g2)
+    from pc.tools.compare_ground_truth import rows
+    assert rows(d1, drop_reported=True) == rows(d2, drop_reported=True)  # actual state identical
     desc = Replay(c.attack, caps).describe()["replay"]
     assert desc["capture_id"] == "cap-test" and desc["variant"] == "retimed"
     assert desc["replay_interval_planned_sim_s"] == [1200, 1800]

@@ -53,6 +53,24 @@ class AttackSpec:
         return self.start_offset_s <= sim_time_s < self.end_offset_s
 
 
+OVERRIDE_KINDS = ("forced_defrost",)
+
+
+@dataclass(frozen=True)
+class PhysicalOverride:
+    """A change to the SIMULATED appliance's actual behaviour, applied via the model's override hook."""
+
+    kind: str            # "forced_defrost": heater ON, compressor OFF (Refrigerator.force_defrost)
+    start_s: float
+    duration_s: float
+
+    def __post_init__(self) -> None:
+        if self.kind not in OVERRIDE_KINDS:
+            raise ValueError(f"unknown override kind {self.kind!r} (known: {OVERRIDE_KINDS})")
+        if self.duration_s <= 0 or self.start_s < 0:
+            raise ValueError("override needs start_s >= 0 and duration_s > 0")
+
+
 @dataclass
 class AttackContext:
     """What an attack may know or use. It never includes the simulator's TrueState."""
@@ -125,6 +143,18 @@ class Attack(ABC):
 
     def is_active(self) -> bool:
         return self._active
+
+    # ---- physical side (ground truth) ---------------------------------------------------
+    # Almost every attack only changes what is REPORTED. An attack that changes what ACTUALLY happens in
+    # the appliance (Task 2.4: a manipulated controller forcing the heater on) must set
+    # modifies_ground_truth = True and explain why in ground_truth_reason. The runner applies the
+    # overrides through the model's documented override hook and marks metadata.json with
+    # "ground_truth_modified": true. Overrides from any other attack are refused.
+    modifies_ground_truth: bool = False
+    ground_truth_reason: str = ""
+
+    def physical_overrides(self, dt_s: float) -> list["PhysicalOverride"]:
+        return []
 
     def describe(self) -> dict[str, Any]:
         s = self.spec

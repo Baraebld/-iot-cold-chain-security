@@ -1,0 +1,19 @@
+# Task 2.4 - controller-state manipulation. SIMULATED. See docs/attack_controller.md.
+# This attack CHANGES GROUND TRUTH (forced defrost via the override hook) - see metadata.json.
+experiment_id: ctrl-cool-energy-honest
+description: >
+  Compromised controller forces defrost while reporting normal cooling (compressor 1, defrost 0); energy telemetry honest.
+simulation:
+  config: experiments/configurations/baseline/baseline-001.yaml
+  seed: 1001
+  duration: 6h
+  speedup: 1000
+attack:
+  type: controller_manipulation
+  mode: substitute
+  start_offset_s: 7200       # 2:00 sim
+  duration_s: 5400           # 90 min: actual forced defrost (heater ON, compressor OFF) + manipulated reports
+  target_topics: [controller]
+  params: {report: normal_cooling, energy: honest}
+  expected_effect: >
+    ACTUAL: heater forced ON and compressor OFF for 90 min from 2:00; the true temperature rises from ~4 C to ~15 C (above 8 C for ~1.9 h) and recovers by ~5 h. Primary temperature reports stay honest and show the rise. Controller telemetry says compressor_reported=1, defrost_reported=0 for the whole window (actual: 0/1). Energy telemetry honestly shows 305 W (heater + standby), inconsistent with a running 100 W compressor.

@@ -121,11 +121,23 @@ The Pi export covers every run_id that appears in the published payloads; a repl
 `python -m pc.attacks.run_suite --name <n> <ids...>` does run, run again, verify both and compare, and writes
 `experiments/results/attacks/<n>.md`.
 
+## Attacks that change ground truth
+
+Every attack changes only what is REPORTED, except controller-state manipulation (Task 2.4,
+[`attack_controller.md`](attack_controller.md)). An attack that changes what ACTUALLY happens:
+* sets `modifies_ground_truth = True` and a `ground_truth_reason`;
+* returns `physical_overrides(dt_s)`, e.g. `PhysicalOverride("forced_defrost", start_s, duration_s)`.
+
+The runner applies these before the run through the model's override hook, and refuses them from any
+attack that doesn't declare them. It writes a `ground_truth_override` row to `labels.csv` (the steps where the
+override actually ran) and `"ground_truth_modified": true` plus `ground_truth_modification` to `metadata.json`.
+Every other run has `"ground_truth_modified": false`.
+
 ## Output: `datasets/attacks/<experiment_id>/`
 
 | file | content |
 |---|---|
-| `ground_truth.csv` | ACTUAL simulator state per step, same columns as the baseline |
+| `ground_truth.csv` | ACTUAL simulator state per step, same columns as the baseline, followed (from Task 2.4 on) by `reported_temperature_c`, `reported_compressor`, `reported_defrost`, `reported_power_w`, `reported_energy_wh_cumulative`: what the device path published for that step. Actual columns are never derived from reports; injected messages are only in `sent_messages.jsonl` |
 | `sent_messages.jsonl` | every message published by the simulator **and** the attacker, plus dropped ones. See the fields below |
 | `labels.csv` | one row for the attack (plus one `scenario_fault` row per fault): `planned_start/end_sim_s`, actual `start_sim_s` / `end_sim_s` (end exclusive), `first/last_attacked_step`, `attacked_steps`, `start_wall_utc`, `end_wall_utc`, `truncated_by_run_end`, mode, targets |
 | `metadata.json` | full experiment config, attack description and threat scenario, `expected_effect`, `observed_effect` (placeholder `{"status": "pending"}`, filled in by each attack's verification task), simulation settings, git + `source_sha256`, start/finish, message counts per source/topic, broker acks per connection, Pi−PC clock offset before/after |

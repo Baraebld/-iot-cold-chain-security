@@ -137,10 +137,11 @@ def test_drift_grows_linearly_from_attack_start(tmp_path: Path) -> None:
 def test_ground_truth_never_changed_by_spoofing(tmp_path: Path) -> None:
     c = cfg(tmp_path, params="{variant: constant, value_c: 40.0}")
     _, d1, _, _ = go(tmp_path, c)
-    gt1 = gt(d1).drop(columns=["wall_time"], errors="ignore")
+    actual = lambda d: gt(d).drop(columns=["wall_time"]).filter(regex="^(?!reported_)")
     c0 = cfg(tmp_path, params="{variant: offset, offset_c: 0.0}", eid="s-002")
     _, d2, _, _ = go(tmp_path, c0)
-    pd.testing.assert_frame_equal(gt1, gt(d2).drop(columns=["wall_time"], errors="ignore"))
+    pd.testing.assert_frame_equal(actual(d1), actual(d2))
+    assert (gt(d1)["reported_temperature_c"] != gt(d2)["reported_temperature_c"]).sum() == 60  # only the window
 
 
 # --- inject: identity and sequence strategies ----------------------------------------------------
