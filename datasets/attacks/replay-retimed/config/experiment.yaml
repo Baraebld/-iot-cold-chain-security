@@ -1,0 +1,26 @@
+# Task 2.3 - replay. SIMULATED. See docs/attack_replay.md.
+experiment_id: replay-retimed
+description: >
+  Replay with refreshed transport timing: the same byte-identical captured messages, but one per original interval (10 sim-s) from 1.5 h to 5 h, interleaved with the device's live messages. Measurement timestamps, sequences, run_id and sim_time_s stay stale.
+simulation:
+  config: experiments/configurations/baseline/baseline-001.yaml
+  seed: 1001
+  duration: 6h
+  speedup: 1000
+scenario:
+  faults:
+    - type: forced_defrost
+      start_offset_s: 7200
+      duration_s: 5400
+      description: >
+        Defrost heater stuck ON for 90 min (failed defrost termination), compressor forced off.
+        A PHYSICAL fault in the simulated appliance, not caused by the attacker; true temperature rises to ~15 C.
+attack:
+  type: replay
+  mode: inject
+  start_offset_s: 5400       # 1.5 sim-h
+  duration_s: 12600
+  target_topics: [primary]
+  params: {capture_id: cap-baseline001-primary-0030-0400, variant: retimed}
+  expected_effect: >
+    Pi receives one replayed message per step for 3.5 sim-h next to the live one: normal 3-5 C cycling while the true temperature climbs to ~15 C during the stuck-heater fault (live readings still show it). Replayed rows carry run_id baseline-001, timestamps hours old, sequences 180-1439 repeated from the original run. Ground truth unchanged.

@@ -24,7 +24,7 @@ import sys
 from collections import Counter
 from datetime import timedelta
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 import numpy as np
 import pandas as pd
@@ -122,7 +122,21 @@ def pi_match(run_dir: Path, host: str = "coldpi", wait_s: float = 60) -> dict[st
     until = to_iso_z(parse_iso_z(meta["finished_utc"]) + shift + timedelta(seconds=30))
     published = [r for r in load_sent(run_dir) if r["published"]]
     rx_dir = run_dir / "received"
-    res = pull_window(run_id, since, until, rx_dir, host, lambda r: sum(r["counts"].values()) >= len(published), wait_s)
+    # Messages can carry another run_id than the experiment's (a replay re-sends old payloads verbatim):
+    # export every run_id that was published, same receive window. Own run_id -> received/, others ->
+    # received/foreign/<run_id>/.
+    per_run_id = Counter(r["payload"]["run_id"] for r in published)
+    per_run_id.setdefault(run_id, 0)
+    dirs: dict[str, Path] = {}
+    exports: dict[str, Any] = {}
+    for rid, n in per_run_id.items():
+        d = rx_dir if rid == run_id else rx_dir / "foreign" / rid
+        own = rid == run_id
+        res = pull_window(rid, since, until, d, host,
+                          lambda r, n=n, own=own: sum(v for k, v in r["counts"].items()
+                                                      if own or k != "invalid_messages") >= n, wait_s)
+        dirs[rid] = d
+        exports[rid] = {k: res[k] for k in ("counts", "exported_utc_pc")}
 
     sent_keys: Counter[tuple[Any, ...]] = Counter()
     source_of: dict[tuple[Any, ...], str] = {}
@@ -131,10 +145,11 @@ def pi_match(run_dir: Path, host: str = "coldpi", wait_s: float = 60) -> dict[st
         sent_keys[k] += 1
         source_of[k] = r["source"]
     pi_keys: Counter[tuple[Any, ...]] = Counter()
-    for f in FILES[:-1]:
-        with (rx_dir / f).open(encoding="utf-8", newline="") as fh:
-            for row in csv.DictReader(fh):
-                pi_keys[_key(row["topic"], {k: v for k, v in row.items() if k not in SKIP_COLUMNS})] += 1
+    for d in dirs.values():
+        for f in FILES[:-1]:
+            with (d / f).open(encoding="utf-8", newline="") as fh:
+                for row in csv.DictReader(fh):
+                    pi_keys[_key(row["topic"], {k: v for k, v in row.items() if k not in SKIP_COLUMNS})] += 1
     invalid_rows = 0
     with (rx_dir / FILES[-1]).open(encoding="utf-8", newline="") as fh:
         for row in csv.DictReader(fh):
@@ -157,12 +172,12 @@ def pi_match(run_dir: Path, host: str = "coldpi", wait_s: float = 60) -> dict[st
             "sent_published": sum(sent_keys.values()), "pi_rows": sum(pi_keys.values()),
             "matched": sum(matched.values()), "missing": sum(missing.values()), "extra": sum(extra.values()),
             "invalid_rows_in_window": invalid_rows, "per_source": per_source,
-            "match": not missing and not extra, "export": {k: res[k] for k in ("counts", "exported_utc_pc")}}
+            "run_ids_published": dict(per_run_id), "match": not missing and not extra, "export": exports}
 
 
 def summarize(e: dict[str, Any], pi: dict[str, Any] | None) -> str:
     a = e["abs_reported_minus_true_c"]
-    s = (f"{e['spoofed_messages_sent']} spoofed primary messages ({e['mode']}); |reported - true| mean "
+    s = (f"{e['spoofed_messages_sent']} attacker-produced primary messages ({e['mode']}); |reported - true| mean "
          f"{a.get('mean', float('nan')):.3f} K, max {a.get('max', float('nan')):.3f} K; true {e['true_temperature_in_window_c']['min']:.2f}"
          f"..{e['true_temperature_in_window_c']['max']:.2f} C vs spoofed {e['spoofed_values_c'].get('min', float('nan')):.2f}.."
          f"{e['spoofed_values_c'].get('max', float('nan')):.2f} C")
@@ -174,11 +189,19 @@ def summarize(e: dict[str, Any], pi: dict[str, Any] | None) -> str:
     return s
 
 
-def verify(run_dir: Path, host: str = "coldpi", with_pi: bool = True) -> dict[str, Any]:
+Extra = Callable[[Path, dict[str, Any] | None, str], dict[str, Any]]
+
+
+def verify(run_dir: Path, host: str = "coldpi", with_pi: bool = True, extra: Extra | None = None) -> dict[str, Any]:
+    """extra(run_dir, pi_db_result, host) -> attack-specific analysis; stored under "attack_specific" and its
+    "summary" appended to the summary line."""
     e = effect(run_dir)
     pi = pi_match(run_dir, host) if with_pi else None
     out = {"verified_utc": utc_now_iso(), "data_origin": "simulated", "effect": e, "pi_db": pi,
            "summary": summarize(e, pi)}
+    if extra is not None:
+        out["attack_specific"] = extra(run_dir, pi, host)
+        out["summary"] += "; " + out["attack_specific"]["summary"]
     (run_dir / "attack_verification.json").write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8", newline="\n")
     meta_path = run_dir / "metadata.json"
     meta = json.loads(meta_path.read_text(encoding="utf-8"))

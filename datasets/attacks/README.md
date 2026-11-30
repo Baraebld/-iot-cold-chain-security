@@ -6,7 +6,9 @@ All values are **simulated**.
 Each folder: `ground_truth.csv` (actual state), `sent_messages.jsonl` (every simulator and attacker message,
 with a local `source` label), `labels.csv` (attack interval in sim and wall time), `metadata.json`
 (config, expected and observed effect), `config/`, and after verification `attack_verification.json`
-and `received/` (the Pi DB export for that run). Repeat runs (`<id>.r2`) go to `repeats/`, which is gitignored. Format: [`docs/attack_framework.md`](../../docs/attack_framework.md).
+and `received/` (the Pi DB export for that run). Repeat runs (`<id>.r2`) go to `repeats/`, which is gitignored.
+
+`captures/` holds the recorded legitimate telemetry used by the replay attack (`<capture_id>.jsonl` + `.meta.json` with sha256), written by `pc/attacks/capture.py`. Format: [`docs/attack_framework.md`](../../docs/attack_framework.md).
 
 | experiment | attack | purpose |
 |---|---|---|
@@ -19,3 +21,6 @@ and `received/` (the Pi DB export for that run). Repeat runs (`<id>.r2`) go to `
 | spoof-offset-sub | temperature_spoofing (substitute) | reading - 3 K |
 | spoof-drift-sub | temperature_spoofing (substitute) | reading - 1.5 K/h drift |
 | spoof-hide-fault-sub | temperature_spoofing (substitute) + stuck-heater fault | 4.0 °C hides a real excursion to ~15 °C |
+| replay-verbatim | replay (inject) | the capture's 1260 old messages re-sent byte-identically in one burst |
+| replay-retimed | replay (inject) | the same old messages at their original pace, next to the live ones |
+| replay-refreshed | replay (substitute) | captured values in the device's fresh envelope; hides a stuck-heater excursion |

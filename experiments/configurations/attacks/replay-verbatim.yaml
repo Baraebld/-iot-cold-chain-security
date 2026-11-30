@@ -1,0 +1,26 @@
+# Task 2.3 - replay. SIMULATED. See docs/attack_replay.md.
+experiment_id: replay-verbatim
+description: >
+  Naive replay: the attacker (leaked credential) dumps the whole capture - 1260 primary messages recorded from baseline-001 at 0:30-4:00 sim - byte-identical and in one burst at 1.5 h. Stale timestamps (previous day), old sequences 180-1439, old run_id and sim_time_s.
+simulation:
+  config: experiments/configurations/baseline/baseline-001.yaml
+  seed: 1001
+  duration: 6h
+  speedup: 1000
+scenario:
+  faults:
+    - type: forced_defrost
+      start_offset_s: 7200
+      duration_s: 5400
+      description: >
+        Defrost heater stuck ON for 90 min (failed defrost termination), compressor forced off.
+        A PHYSICAL fault in the simulated appliance, not caused by the attacker; true temperature rises to ~15 C.
+attack:
+  type: replay
+  mode: inject
+  start_offset_s: 5400       # 1.5 sim-h
+  duration_s: 600
+  target_topics: [primary]
+  params: {capture_id: cap-baseline001-primary-0030-0400, variant: verbatim}
+  expected_effect: >
+    Pi receives 1260 extra primary messages within about a second, all with run_id baseline-001, device fridge01-simulator, timestamps ~hours older than their receive time, sim_time_s 1800-14390 and sequences 180-1439 that already exist in the DB for baseline-001 (repeated). Values are normal cycling (3-5 C) and differ from the current truth. The device's own messages are unaffected; ground truth unchanged.

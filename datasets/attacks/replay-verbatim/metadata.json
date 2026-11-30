@@ -1,0 +1,237 @@
+{
+  "experiment_id": "replay-verbatim",
+  "run_id": "replay-verbatim",
+  "data_origin": "simulated",
+  "description": "Naive replay: the attacker (leaked credential) dumps the whole capture - 1260 primary messages recorded from baseline-001 at 0:30-4:00 sim - byte-identical and in one burst at 1.5 h. Stale timestamps (previous day), old sequences 180-1439, old run_id and sim_time_s.",
+  "attack": {
+    "type": "replay",
+    "threat_scenario": "An attacker who recorded earlier, legitimate primary-temperature telemetry (passive eavesdropping on the broker traffic, here: a capture as the operator account) republishes it so that old, normal-looking values appear current, e.g. while the compartment is actually warming. With the leaked device credential it publishes the recorded messages next to the device's (verbatim / retimed); on the path (simulated MITM) it replaces the device's readings with the recorded values inside a fresh envelope (refreshed).",
+    "mode": "inject",
+    "start_offset_s": 5400.0,
+    "duration_s": 600.0,
+    "end_offset_s": 6000.0,
+    "target_topics": [
+      "primary"
+    ],
+    "params": {
+      "capture_id": "cap-baseline001-primary-0030-0400",
+      "variant": "verbatim"
+    },
+    "expected_effect": "Pi receives 1260 extra primary messages within about a second, all with run_id baseline-001, device fridge01-simulator, timestamps ~hours older than their receive time, sim_time_s 1800-14390 and sequences 180-1439 that already exist in the DB for baseline-001 (repeated). Values are normal cycling (3-5 C) and differ from the current truth. The device's own messages are unaffected; ground truth unchanged.",
+    "mqtt_user": "attacker",
+    "replay": {
+      "capture_id": "cap-baseline001-primary-0030-0400",
+      "capture_sha256": "ae1b65d32b721faa6877c0719908f2f7cb3219bc4b0f5c921ffbbb0f56128d93",
+      "variant": "verbatim",
+      "loop": false,
+      "capture_source": {
+        "kind": "run",
+        "run_dir": "datasets/baseline/baseline-001",
+        "file": "published_messages.jsonl",
+        "run_id": "baseline-001",
+        "sim_range_s": [
+          1800.0,
+          14400.0
+        ],
+        "receive_times_from": "received_primary_temperature.csv",
+        "legitimate_messages_only": true
+      },
+      "capture_count": 1260,
+      "capture_original_sim_s": [
+        1800.0,
+        14390.0
+      ],
+      "capture_original_timestamps": [
+        "2026-11-29T23:51:30.501Z",
+        "2026-11-29T23:51:43.092Z"
+      ],
+      "replay_interval_planned_sim_s": [
+        5400.0,
+        6000.0
+      ],
+      "replay_interval_actual": "labels.csv (label=attack)"
+    }
+  },
+  "expected_effect": "Pi receives 1260 extra primary messages within about a second, all with run_id baseline-001, device fridge01-simulator, timestamps ~hours older than their receive time, sim_time_s 1800-14390 and sequences 180-1439 that already exist in the DB for baseline-001 (repeated). Values are normal cycling (3-5 C) and differ from the current truth. The device's own messages are unaffected; ground truth unchanged.",
+  "observed_effect": {
+    "status": "measured",
+    "verified_utc": "2026-11-30T19:46:56.232Z",
+    "summary": "1260 attacker-produced primary messages (inject); |reported - true| mean 0.729 K, max 1.794 K; true 3.99..4.84 C vs spoofed 2.88..5.12 C; Pi DB 7740/7740 messages matched, 0 missing, 0 extra; replay verbatim of cap-baseline001-primary-0030-0400: 1260/1260 byte-identical to the capture, in capture order; run_id(s) baseline-001; payload sim_time_s 1800-14390 sent at sim 5400-5400; up to 1260 msg/step; Pi DB: 1260 replayed rows, timestamp age 19.92-19.92 h (live -0.00 s), 1260 repeat earlier (run_id, sequence) rows, own run_id: 0 duplicate seq, in order True",
+    "pi_db_match": true,
+    "details": "attack_verification.json"
+  },
+  "simulation": {
+    "config": "experiments/configurations/baseline/baseline-001.yaml",
+    "seed": 1001,
+    "duration_sim_s": 21600.0,
+    "dt_s": 10.0,
+    "speedup": 1000.0,
+    "device_id": "fridge01-simulator"
+  },
+  "mqtt": {
+    "host": "192.168.50.10",
+    "port": 1883,
+    "qos": 1,
+    "simulator_user": "simulator",
+    "attacker_user": "attacker",
+    "topics": {
+      "primary": "lab/fridge01/sensors/primary",
+      "controller": "lab/fridge01/ctrl/telemetry",
+      "energy": "lab/fridge01/energy"
+    }
+  },
+  "experiment_config": {
+    "experiment_id": "replay-verbatim",
+    "description": "Naive replay: the attacker (leaked credential) dumps the whole capture - 1260 primary messages recorded from baseline-001 at 0:30-4:00 sim - byte-identical and in one burst at 1.5 h. Stale timestamps (previous day), old sequences 180-1439, old run_id and sim_time_s.\n",
+    "simulation": {
+      "config": "experiments/configurations/baseline/baseline-001.yaml",
+      "seed": 1001,
+      "duration": "6h",
+      "speedup": 1000
+    },
+    "scenario": {
+      "faults": [
+        {
+          "type": "forced_defrost",
+          "start_offset_s": 7200,
+          "duration_s": 5400,
+          "description": "Defrost heater stuck ON for 90 min (failed defrost termination), compressor forced off. A PHYSICAL fault in the simulated appliance, not caused by the attacker; true temperature rises to ~15 C.\n"
+        }
+      ]
+    },
+    "attack": {
+      "type": "replay",
+      "mode": "inject",
+      "start_offset_s": 5400,
+      "duration_s": 600,
+      "target_topics": [
+        "primary"
+      ],
+      "params": {
+        "capture_id": "cap-baseline001-primary-0030-0400",
+        "variant": "verbatim"
+      },
+      "expected_effect": "Pi receives 1260 extra primary messages within about a second, all with run_id baseline-001, device fridge01-simulator, timestamps ~hours older than their receive time, sim_time_s 1800-14390 and sequences 180-1439 that already exist in the DB for baseline-001 (repeated). Values are normal cycling (3-5 C) and differ from the current truth. The device's own messages are unaffected; ground truth unchanged.\n"
+    }
+  },
+  "scenario_faults": [
+    {
+      "type": "forced_defrost",
+      "start_offset_s": 7200.0,
+      "duration_s": 5400.0,
+      "description": "Defrost heater stuck ON for 90 min (failed defrost termination), compressor forced off. A PHYSICAL fault in the simulated appliance, not caused by the attacker; true temperature rises to ~15 C."
+    }
+  ],
+  "started_utc": "2026-11-30T19:46:31.398Z",
+  "timestamp_semantics": "payload 'timestamp' = UTC wall-clock publish time; 'sim_time_s' = simulated time",
+  "git": {
+    "commit": "93bb3a4fa734dc584e4c9e057118f6d1b4913e6a",
+    "dirty": true,
+    "branch": "main",
+    "source_sha256": "d9a198491c36dbaa75d02e177ff7df816066796d09fca275990d681598bf8dca"
+  },
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "argv": [
+    "replay-verbatim",
+    "--run-id",
+    "replay-verbatim",
+    "--out-root",
+    "C:\\Users\\barae\\OneDrive\\Documents\\IoT Cold-Chain Security\\datasets\\attacks",
+    "--overwrite",
+    "--log-level",
+    "WARNING"
+  ],
+  "files": [
+    "ground_truth.csv",
+    "sent_messages.jsonl",
+    "labels.csv",
+    "metadata.json",
+    "config/experiment.yaml",
+    "config/simulation.yaml",
+    "config/default.yaml",
+    "config/params_resolved.json"
+  ],
+  "finished_utc": "2026-11-30T19:46:54.321Z",
+  "completed": true,
+  "steps": 2160,
+  "labels": {
+    "experiment_id": "replay-verbatim",
+    "run_id": "replay-verbatim",
+    "label": "attack",
+    "attack_type": "replay",
+    "mode": "inject",
+    "target_topics": "primary",
+    "planned_start_sim_s": 5400.0,
+    "planned_end_sim_s": 6000.0,
+    "start_sim_s": 5400.0,
+    "end_sim_s": 6000.0,
+    "first_attacked_step": 540,
+    "last_attacked_step": 599,
+    "attacked_steps": 60,
+    "start_wall_utc": "2026-11-30T19:46:36.860Z",
+    "end_wall_utc": "2026-11-30T19:46:37.467Z",
+    "truncated_by_run_end": false
+  },
+  "fault_labels": [
+    {
+      "experiment_id": "replay-verbatim",
+      "run_id": "replay-verbatim",
+      "label": "scenario_fault",
+      "attack_type": "forced_defrost",
+      "mode": "",
+      "target_topics": "",
+      "planned_start_sim_s": 7200.0,
+      "planned_end_sim_s": 12600.0,
+      "start_sim_s": 7200.0,
+      "end_sim_s": 12600.0,
+      "first_attacked_step": 721,
+      "last_attacked_step": 1260,
+      "attacked_steps": 540,
+      "start_wall_utc": "2026-11-30T19:46:38.670Z",
+      "end_wall_utc": "2026-11-30T19:46:44.059Z",
+      "truncated_by_run_end": false
+    }
+  ],
+  "messages_published": {
+    "attacker_inject": {
+      "primary": 1260
+    },
+    "simulator": {
+      "controller": 2160,
+      "energy": 2160,
+      "primary": 2160
+    }
+  },
+  "messages_dropped": 0,
+  "acknowledged": {
+    "simulator": 6480,
+    "attacker": 1260
+  },
+  "unacknowledged": {
+    "simulator": 0,
+    "attacker": 0
+  },
+  "clock_offset": {
+    "before": {
+      "measured_utc_pc": "2026-11-30T19:46:31.398Z",
+      "host": "coldpi",
+      "samples": 30,
+      "offset_pi_minus_pc_s": -2.951933,
+      "uncertainty_s": 0.004253,
+      "rtt_min_ms": 8.506,
+      "rtt_median_ms": 10.536,
+      "method": "min-RTT echo over one ssh channel; offset = t_pi - (t0+t1)/2"
+    },
+    "after": {
+      "measured_utc_pc": "2026-11-30T19:46:54.320Z",
+      "host": "coldpi",
+      "samples": 30,
+      "offset_pi_minus_pc_s": -2.951684,
+      "uncertainty_s": 0.004564,
+      "rtt_min_ms": 9.128,
+      "rtt_median_ms": 10.511,
+      "method": "min-RTT echo over one ssh channel; offset = t_pi - (t0+t1)/2"
+    }
+  }
+}

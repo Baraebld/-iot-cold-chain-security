@@ -1,0 +1,29 @@
+{
+  "capture_id": "cap-baseline001-primary-0030-0400",
+  "data_origin": "simulated",
+  "created_utc": "2026-11-30T19:32:09.850Z",
+  "tool": "pc.attacks.capture",
+  "source": {
+    "kind": "run",
+    "run_dir": "datasets/baseline/baseline-001",
+    "file": "published_messages.jsonl",
+    "run_id": "baseline-001",
+    "sim_range_s": [
+      1800.0,
+      14400.0
+    ],
+    "receive_times_from": "received_primary_temperature.csv",
+    "legitimate_messages_only": true
+  },
+  "topic": "lab/fridge01/sensors/primary",
+  "topic_name": "primary",
+  "count": 1260,
+  "first_original_sim_time_s": 1800.0,
+  "last_original_sim_time_s": 14390.0,
+  "interval_sim_s": 10.0,
+  "gaps": 0,
+  "first_original_timestamp": "2026-11-29T23:51:30.501Z",
+  "last_original_timestamp": "2026-11-29T23:51:43.092Z",
+  "receive_clock": "pi",
+  "sha256": "ae1b65d32b721faa6877c0719908f2f7cb3219bc4b0f5c921ffbbb0f56128d93"
+}

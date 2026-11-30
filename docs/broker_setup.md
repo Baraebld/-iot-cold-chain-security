@@ -43,11 +43,19 @@ acl_file /etc/mosquitto/acl
 listener 1883 192.168.50.10
 listener 1883 127.0.0.1
 autosave_interval 60
+max_queued_messages 20000
 log_dest syslog
 log_type error / warning / notice / information / subscribe / unsubscribe
 connection_messages true
 log_timestamp_format %Y-%m-%dT%H:%M:%SZ
 ```
+
+`max_queued_messages 20000` (added 2026-11-30, Task 2.3) is the number of QoS 1 messages the broker queues
+per client while that client catches up (Mosquitto default: 1000). The verbatim replay attack publishes 1260
+messages in under a second. With the default, the broker logged `Outgoing messages are being dropped for
+client coldchain-pi-ingestion` and the Pi lost replayed AND legitimate messages, a different number in each
+run. This is a capacity setting, not a security one: auth, ACL and listeners are unchanged, and anonymous
+access is still refused (checked after the change). Installed with the `install` + restart procedure below.
 
 ## Users and ACL
 

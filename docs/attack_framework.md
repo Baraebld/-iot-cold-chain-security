@@ -116,6 +116,7 @@ After a run: `python -m pc.attacks.verify_attack datasets/attacks/<id>` measures
 over the window, hidden excursions above 8 °C). It also exports the Pi DB rows for the run's run_id and receive
 window into `<run>/received/` and matches them message by message against `sent_messages.jsonl`. Results go to
 `attack_verification.json` and fill `metadata.json → observed_effect`.
+The Pi export covers every run_id that appears in the published payloads; a replay re-sends old run_ids, which go to `received/foreign/<run_id>/`. Attack types can add their own analysis: `run_suite` uses `pc.attacks.verify_replay` for `replay` (VERIFIERS in `run_suite.py`).
 `python -m pc.attacks.compare_runs <run1> <run2>` checks that two runs are identical apart from the wall clock.
 `python -m pc.attacks.run_suite --name <n> <ids...>` does run, run again, verify both and compare, and writes
 `experiments/results/attacks/<n>.md`.

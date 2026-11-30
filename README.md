@@ -26,7 +26,7 @@ ACL-restricted ([`docs/broker_setup.md`](docs/broker_setup.md), [`docs/threat_mo
 |---|---|
 | 0. First milestone: lab link, secure broker, PC → Pi MQTT test | **done (Tasks 0.1–0.3)** |
 | 1. Refrigerator simulation | **done (Tasks 1.1–1.3)**: model, MQTT schemas + Pi ingestion, baseline dataset ([`docs/baseline.md`](docs/baseline.md)) |
-| 2. Attacks | Task 2.1 done: attack framework + null-attack control ([`docs/attack_framework.md`](docs/attack_framework.md)). Task 2.2: temperature spoofing ([`docs/attack_spoofing.md`](docs/attack_spoofing.md)) |
+| 2. Attacks | Task 2.1 done: attack framework + null-attack control ([`docs/attack_framework.md`](docs/attack_framework.md)). Task 2.2: temperature spoofing ([`docs/attack_spoofing.md`](docs/attack_spoofing.md)). Task 2.3: replay ([`docs/attack_replay.md`](docs/attack_replay.md)) |
 | 3. Edge defense + ESP32 | not started |
 
 ## Repository layout
@@ -161,6 +161,13 @@ Attack 1, temperature spoofing (8 experiments, each run twice, verified against 
 .\.venv\Scripts\python.exe -m pc.attacks.run_suite --name spoofing --glob "spoof-*"
 ```
 Expected: `ALL OK`. Results are in `experiments/results/attacks/spoofing.md`; details in [`docs/attack_spoofing.md`](docs/attack_spoofing.md).
+
+Attack 2, replay (3 experiments, each run twice and verified against the Pi DB, about 4 wall-min). The capture
+`cap-baseline001-primary-0030-0400` is committed; to recreate it, see [`docs/attack_replay.md`](docs/attack_replay.md):
+```powershell
+.\.venv\Scripts\python.exe -m pc.attacks.run_suite --name replay replay-verbatim replay-retimed replay-refreshed
+```
+Expected: `ALL OK`. Results are in `experiments/results/attacks/replay.md`.
 
 The Task 0.3 test publisher is **not** the refrigerator model. Its values are 4.0 °C plus seeded
 Gaussian noise (σ = 0.1 °C), only to prove the messaging path.

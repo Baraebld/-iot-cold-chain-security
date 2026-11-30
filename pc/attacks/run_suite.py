@@ -21,13 +21,15 @@ from pathlib import Path
 from typing import Any
 
 from pc.attacks.compare_runs import compare
-from pc.attacks.experiment import EXPERIMENTS_DIR
+from pc.attacks.experiment import EXPERIMENTS_DIR, load_experiment
 from pc.attacks.verify_attack import verify
+from pc.attacks.verify_replay import verify_replay
 from shared.config_loader import REPO_ROOT
 from shared.timeutil import utc_now_iso
 
 OUT_ROOT = REPO_ROOT / "datasets" / "attacks"
 RESULTS = REPO_ROOT / "experiments" / "results" / "attacks"
+VERIFIERS = {"replay": verify_replay}  # attack type -> verifier (default: pc.attacks.verify_attack.verify)
 
 
 def run_once(eid: str, run_id: str, out_root: Path, offline: bool = False) -> Path:
@@ -47,7 +49,8 @@ def row(run1: Path, eid: str, runs: list[dict[str, Any]], identical: bool, compa
     return {
         "experiment_id": eid, "mode": meta["attack"]["mode"], "variant": p.get("variant"),
         "value": p.get("value_c", p.get("offset_c")), "drift_c_per_h": p.get("drift_c_per_h"),
-        "sequence": p.get("sequence") if meta["attack"]["mode"] == "inject" else "device's",
+        "sequence": ("device's" if meta["attack"]["mode"] != "inject"
+                     else "captured (old)" if meta["attack"]["type"] == "replay" else p.get("sequence")),
         "faults": [f["type"] for f in meta.get("scenario_faults", [])],
         "spoofed_sent": e["spoofed_messages_sent"],
         "pi": [{"matched": r["pi_db"]["matched"], "sent": r["pi_db"]["sent_published"], "missing": r["pi_db"]["missing"],
@@ -57,7 +60,7 @@ def row(run1: Path, eid: str, runs: list[dict[str, Any]], identical: bool, compa
         "true_in_window_c": e["true_temperature_in_window_c"], "spoofed_c": e["spoofed_values_c"],
         "minutes_above_limit": e["minutes_true_above_limit_in_window"],
         "minutes_hidden": e["minutes_true_above_limit_hidden_on_primary"],
-        "repeat_identical": identical, "compare": compare_lines,
+        "repeat_identical": identical, "compare": compare_lines, "summary": runs[0]["summary"],
     }
 
 
@@ -66,7 +69,7 @@ def render(name: str, rows: list[dict[str, Any]]) -> str:
          f"Generated {utc_now_iso()} by `pc/attacks/run_suite.py`. All data **SIMULATED**. Each experiment ran twice "
          "with the same config and seed (run 1 in `datasets/attacks/<id>/`, run 2 in `datasets/attacks/repeats/<id>.r2/`).",
          "",
-         "| experiment | mode | variant | sequence | spoofed msgs | Pi DB match run 1 / run 2 (matched/sent) | "
+         "| experiment | mode | variant | sequence | attack msgs | Pi DB match run 1 / run 2 (matched/sent) | "
          "abs(reported−true) mean / max [K] | true in window [°C] | spoofed [°C] | min > 8 °C (hidden) | repeat identical |",
          "|---|---|---|---|---:|---|---|---|---|---|---|"]
     for r in rows:
@@ -79,6 +82,7 @@ def render(name: str, rows: list[dict[str, Any]]) -> str:
                  f"{r['abs_err_mean_c']:.3f} / {r['abs_err_max_c']:.3f} | {r['true_in_window_c']['min']:.2f}–"
                  f"{r['true_in_window_c']['max']:.2f} | {r['spoofed_c']['min']:.2f}–{r['spoofed_c']['max']:.2f} | "
                  f"{r['minutes_above_limit']:.0f} ({r['minutes_hidden']:.0f}) | {'✔' if r['repeat_identical'] else '✘'} |")
+    L += ["", "## Findings (run 1)", ""] + [f"* **{r['experiment_id']}**: {r.get('summary', '')}" for r in rows]
     L += ["", "Pi DB match = every published message (simulator and attacker) found in the Pi DB with identical "
           "payload fields (incl. timestamp and sequence), and nothing extra for that run_id and time window.", ""]
     return "\n".join(L) + "\n"
@@ -121,12 +125,13 @@ def main(argv: list[str] | None = None) -> int:
         print(f"== {eid}", flush=True)
         runs, dirs = [], []
         out_root = Path(args.out_root)
+        check = VERIFIERS.get(load_experiment(EXPERIMENTS_DIR / f"{eid}.yaml").attack.type, verify)
         for run_id, root in ((eid, out_root), (f"{eid}.r2", out_root / "repeats")):
             d = root / run_id
             v = _verified(d) if args.reuse_verified else None
             if v is None:
                 d = run_once(eid, run_id, root, args.offline)
-                v = verify(d, args.pi_host, with_pi=not args.offline)
+                v = check(d, args.pi_host, with_pi=not args.offline)
             else:
                 print(f"   {run_id}: reused (verified {v['verified_utc']})", flush=True)
             print(f"   {run_id}: {v['summary']}", flush=True)

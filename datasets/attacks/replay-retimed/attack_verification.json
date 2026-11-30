@@ -1,0 +1,224 @@
+{
+  "verified_utc": "2026-11-30T19:47:59.704Z",
+  "data_origin": "simulated",
+  "effect": {
+    "window_steps": [
+      540,
+      1799
+    ],
+    "window_sim_s": [
+      5400.0,
+      18000.0
+    ],
+    "mode": "inject",
+    "spoofed_messages_sent": 1260,
+    "legit_primary_messages_in_window": 1260,
+    "abs_reported_minus_true_c": {
+      "n": 1260,
+      "mean": 4.915368752563674,
+      "median": 4.537681145622719,
+      "p95": 11.259171089991854,
+      "min": 0.0016272387868170313,
+      "max": 12.3393007659029
+    },
+    "abs_legit_minus_true_outside_window_c": {
+      "n": 900,
+      "mean": 0.07904020088694735,
+      "median": 0.06871804679500215,
+      "p95": 0.19363171098280924,
+      "min": 0.0001094442448872357,
+      "max": 0.2897562373827265
+    },
+    "true_temperature_in_window_c": {
+      "min": 3.0882700161086873,
+      "max": 15.43736598555271
+    },
+    "spoofed_values_c": {
+      "min": 2.875,
+      "max": 5.115
+    },
+    "minutes_true_above_limit_in_window": 112.66666666666667,
+    "minutes_true_above_limit_hidden_on_primary": 0.16666666666666666,
+    "cold_chain_limit_c": 8.0,
+    "sequence": {
+      "spoof_first": 180,
+      "spoof_last": 1439,
+      "legit_first_in_window": 540,
+      "spoof_equal_to_legit_same_step": 0
+    },
+    "devices_in_spoofed_messages": [
+      "fridge01-simulator"
+    ],
+    "scenario_faults": [
+      {
+        "experiment_id": "replay-retimed",
+        "run_id": "replay-retimed",
+        "label": "scenario_fault",
+        "attack_type": "forced_defrost",
+        "mode": "",
+        "target_topics": "",
+        "planned_start_sim_s": "7200.0",
+        "planned_end_sim_s": "12600.0",
+        "start_sim_s": "7200.0",
+        "end_sim_s": "12600.0",
+        "first_attacked_step": "721",
+        "last_attacked_step": "1260",
+        "attacked_steps": "540",
+        "start_wall_utc": "2026-11-30T19:47:42.000Z",
+        "end_wall_utc": "2026-11-30T19:47:47.389Z",
+        "truncated_by_run_end": "False"
+      }
+    ]
+  },
+  "pi_db": {
+    "run_id": "replay-retimed",
+    "since_pi": "2026-11-30T19:47:26.774Z",
+    "until_pi": "2026-11-30T19:48:24.717Z",
+    "clock_offset_used_s": -2.95178,
+    "sent_published": 7740,
+    "pi_rows": 7740,
+    "matched": 7740,
+    "missing": 0,
+    "extra": 0,
+    "invalid_rows_in_window": 0,
+    "per_source": {
+      "simulator": {
+        "sent": 6480,
+        "in_pi_db": 6480
+      },
+      "attacker_inject": {
+        "sent": 1260,
+        "in_pi_db": 1260
+      }
+    },
+    "run_ids_published": {
+      "replay-retimed": 6480,
+      "baseline-001": 1260
+    },
+    "match": true,
+    "export": {
+      "replay-retimed": {
+        "counts": {
+          "primary_temperature": 2160,
+          "controller_telemetry": 2160,
+          "energy": 2160,
+          "invalid_messages": 0
+        },
+        "exported_utc_pc": "2026-11-30T19:47:58.766Z"
+      },
+      "baseline-001": {
+        "counts": {
+          "primary_temperature": 1260,
+          "controller_telemetry": 0,
+          "energy": 0,
+          "invalid_messages": 0
+        },
+        "exported_utc_pc": "2026-11-30T19:47:59.622Z"
+      }
+    }
+  },
+  "summary": "1260 attacker-produced primary messages (inject); |reported - true| mean 4.915 K, max 12.339 K; true 3.09..15.44 C vs spoofed 2.88..5.12 C; true > 8 C for 113 min, 0 min of it hidden on primary; Pi DB 7740/7740 messages matched, 0 missing, 0 extra; replay retimed of cap-baseline001-primary-0030-0400: 1260/1260 byte-identical to the capture, in capture order; run_id(s) baseline-001; payload sim_time_s 1800-14390 sent at sim 5400-17990; up to 1 msg/step; Pi DB: 1260 replayed rows, timestamp age 19.94-19.94 h (live -0.00 s), 1260 repeat earlier (run_id, sequence) rows, own run_id: 0 duplicate seq, in order True",
+  "attack_specific": {
+    "offline": {
+      "variant": "retimed",
+      "capture_id": "cap-baseline001-primary-0030-0400",
+      "capture_sha256": "ae1b65d32b721faa6877c0719908f2f7cb3219bc4b0f5c921ffbbb0f56128d93",
+      "capture_source": {
+        "kind": "run",
+        "run_dir": "datasets/baseline/baseline-001",
+        "file": "published_messages.jsonl",
+        "run_id": "baseline-001",
+        "sim_range_s": [
+          1800.0,
+          14400.0
+        ],
+        "receive_times_from": "received_primary_temperature.csv",
+        "legitimate_messages_only": true
+      },
+      "replay_window_sim_s": [
+        5400.0,
+        18000.0
+      ],
+      "replayed_messages": 1260,
+      "content_matches_capture": {
+        "matched": 1260,
+        "of": 1260,
+        "kind": "byte-identical to the capture, in capture order"
+      },
+      "run_ids_in_replayed_payloads": {
+        "baseline-001": 1260
+      },
+      "experiment_run_id": "replay-retimed",
+      "payload_sim_time_s": {
+        "n": 1260,
+        "min": 1800.0,
+        "median": 8095.0,
+        "max": 14390.0
+      },
+      "current_sim_time_s_at_send": {
+        "n": 1260,
+        "min": 5400.0,
+        "median": 11695.0,
+        "max": 17990.0
+      },
+      "payload_sim_time_equals_current": 0,
+      "replayed_sequences": {
+        "n": 1260,
+        "min": 180.0,
+        "median": 809.5,
+        "max": 1439.0
+      },
+      "device_live_sequences_in_window": {
+        "n": 1260,
+        "min": 540.0,
+        "median": 1169.5,
+        "max": 1799.0
+      },
+      "replayed_sequences_equal_capture_original": 1260,
+      "messages_per_step": {
+        "steps_with_replay": 1260,
+        "max": 1
+      }
+    },
+    "pi_db": {
+      "replayed_rows_in_pi_db": 1260,
+      "replayed_age_h": {
+        "n": 1260,
+        "min": 19.93602105,
+        "median": 19.936026883333334,
+        "max": 19.936177994444442
+      },
+      "live_age_s": {
+        "n": 2160,
+        "min": -0.00522,
+        "median": -0.00422,
+        "max": 0.55678
+      },
+      "replayed_run_ids": {
+        "baseline-001": 1260
+      },
+      "replayed_rows_repeating_earlier_db_rows": 1260,
+      "history": {
+        "baseline-001": {
+          "rows_before_experiment": 8640,
+          "replayed_rows_repeating_them": 1260,
+          "export_counts": {
+            "primary_temperature": 17177,
+            "controller_telemetry": 8640,
+            "energy": 8640,
+            "invalid_messages": 5
+          }
+        }
+      },
+      "replayed_receive_span_s": 12.593,
+      "replayed_timestamps_utc": [
+        "2026-11-29T23:51:30.501Z",
+        "2026-11-29T23:51:43.092Z"
+      ],
+      "own_run_id_rows": 2160,
+      "own_run_id_duplicate_sequences": 0,
+      "own_run_id_in_order": true
+    },
+    "summary": "replay retimed of cap-baseline001-primary-0030-0400: 1260/1260 byte-identical to the capture, in capture order; run_id(s) baseline-001; payload sim_time_s 1800-14390 sent at sim 5400-17990; up to 1 msg/step; Pi DB: 1260 replayed rows, timestamp age 19.94-19.94 h (live -0.00 s), 1260 repeat earlier (run_id, sequence) rows, own run_id: 0 duplicate seq, in order True"
+  }
+}

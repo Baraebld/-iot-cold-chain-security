@@ -1,0 +1,26 @@
+# Task 2.3 - replay. SIMULATED. See docs/attack_replay.md.
+experiment_id: replay-refreshed
+description: >
+  ADVANCED attacker (hard case): a simulated MITM replaces every primary reading from 1.5 h to 5 h by the captured value for the same position in the capture, inside the device's own fresh envelope (current timestamp, continued sequence, current run_id).
+simulation:
+  config: experiments/configurations/baseline/baseline-001.yaml
+  seed: 1001
+  duration: 6h
+  speedup: 1000
+scenario:
+  faults:
+    - type: forced_defrost
+      start_offset_s: 7200
+      duration_s: 5400
+      description: >
+        Defrost heater stuck ON for 90 min (failed defrost termination), compressor forced off.
+        A PHYSICAL fault in the simulated appliance, not caused by the attacker; true temperature rises to ~15 C.
+attack:
+  type: replay
+  mode: substitute
+  start_offset_s: 5400       # 1.5 sim-h
+  duration_s: 12600
+  target_topics: [primary]
+  params: {capture_id: cap-baseline001-primary-0030-0400, variant: refreshed}
+  expected_effect: >
+    Pi receives only plausible, real-looking 3-5 C cycling on primary for 3.5 sim-h; nothing is stale or repeated in timestamp/sequence/run_id. The stuck-heater excursion (true ~15 C, >8 C for ~113 min) is completely hidden on primary; only controller/energy telemetry (defrost on, 305 W, compressor off) and, in Part 3, the ESP32 reference sensor contradict it.

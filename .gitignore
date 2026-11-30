@@ -39,3 +39,5 @@ desktop.ini
 .idea/
 # Repeat runs of attack experiments (reproducibility checks; run 1 is kept)
 datasets/attacks/repeats/
+# Full-history Pi exports made by verify_replay to count repeated (run_id, sequence) rows (re-derivable)
+datasets/attacks/**/received/history/
