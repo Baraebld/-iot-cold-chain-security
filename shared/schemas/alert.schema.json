@@ -1,29 +1,38 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "coldchain/alert.schema.json",
-  "title": "Security alert (Pi detection service, DRAFT - finalised in Task 3.1)",
-  "description": "Topic lab/fridge01/security/alerts. Published only by the Pi detector.",
+  "title": "Security alert (Pi detection service, Task 3.1)",
+  "description": "Topic lab/fridge01/security/alerts. Published only by the Pi detection service (MQTT user detector). Also stored in the SQLite alerts table and in alerts_YYYYMMDD.jsonl. `timestamp` is the EVENT time: the Pi receive time of the message that triggered the alert, so live and offline replay give identical alerts. `emitted_time` is the wall-clock time the alert was produced.",
   "type": "object",
   "additionalProperties": false,
   "required": ["device_id", "run_id", "sequence", "timestamp", "alert_id", "type", "severity", "detector", "reason", "evidence"],
   "properties": {
-    "device_id":  {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"},
-    "run_id":     {"type": ["string", "null"]},
-    "sequence":   {"type": "integer", "minimum": 1},
-    "timestamp":  {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?Z$"},
-    "sim_time_s": {"type": ["number", "null"], "minimum": 0},
-    "alert_id":   {"type": "string", "minLength": 1, "maxLength": 64},
-    "type":       {"type": "string", "minLength": 1, "maxLength": 64},
-    "severity":   {"type": "string", "enum": ["info", "low", "medium", "high", "critical"]},
-    "detector":   {"type": "string", "minLength": 1, "maxLength": 64},
-    "reason":     {"type": "string", "maxLength": 1000},
-    "evidence":   {"type": "object"},
+    "device_id":     {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}$", "description": "the detector device: fridge01-pi-detector"},
+    "run_id":        {"type": ["string", "null"], "description": "run_id of the monitored telemetry; null for service-level alerts"},
+    "experiment_id": {"type": ["string", "null"], "description": "experiment the run belongs to (run_id without a repeat suffix such as .r2)"},
+    "sequence":      {"type": "integer", "minimum": 1, "description": "alert counter per run_id (per service start for run_id null)"},
+    "timestamp":     {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?Z$"},
+    "emitted_time":  {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?Z$"},
+    "sim_time_s":    {"type": ["number", "null"], "minimum": 0},
+    "mode":          {"type": "string", "enum": ["live", "replay"]},
+    "alert_id":      {"type": "string", "minLength": 1, "maxLength": 64},
+    "type":          {"type": "string", "minLength": 1, "maxLength": 64},
+    "severity":      {"type": "string", "enum": ["info", "low", "medium", "high", "critical"]},
+    "detector":      {"type": "string", "minLength": 1, "maxLength": 64},
+    "reason":        {"type": "string", "maxLength": 1000},
+    "evidence":      {"type": "object"},
     "triggering_messages": {
       "type": "array",
+      "maxItems": 50,
       "items": {
         "type": "object",
         "required": ["topic", "sequence"],
-        "properties": {"topic": {"type": "string"}, "sequence": {"type": "integer"}, "receive_time": {"type": "string"}}
+        "properties": {
+          "topic": {"type": "string"},
+          "sequence": {"type": "integer"},
+          "receive_time": {"type": "string"},
+          "run_id": {"type": ["string", "null"]}
+        }
       }
     }
   }

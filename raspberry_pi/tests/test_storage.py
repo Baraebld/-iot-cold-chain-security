@@ -76,4 +76,6 @@ def test_tables_persist_and_schema_version(tmp_path: Path) -> None:
     names = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
     assert {"primary_temperature", "controller_telemetry", "energy", "reference_temperature", "alerts",
             "invalid_messages"} <= names
-    assert conn.execute("PRAGMA user_version").fetchone()[0] == 1
+    assert conn.execute("PRAGMA user_version").fetchone()[0] == 3  # 2: unique alert_id, 3: ingest_seq (Task 3.1)
+    idx = conn.execute("SELECT sql FROM sqlite_master WHERE name='idx_alerts_alert_id'").fetchone()[0]
+    assert "UNIQUE" in idx

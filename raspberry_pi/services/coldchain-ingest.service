@@ -1,0 +1,43 @@
+# IoT Cold-Chain Security - Pi ingest service (Task 3.1)
+# Source: raspberry_pi/services/coldchain-ingest.service -> /etc/systemd/system/ (install_services.sh
+# replaces @USER@ / @HOME@). Validates every MQTT message under lab/fridge01/# and stores it in SQLite.
+#
+# Relation to mosquitto: After= only orders the start; there is deliberately NO Requires=/BindsTo=/PartOf=
+# in either direction, so this service can fail, restart or be stopped without touching mosquitto, and a
+# mosquitto restart only makes this client reconnect (persistent session, nothing lost).
+[Unit]
+Description=Cold-chain MQTT ingestion (validate + store) on the Pi
+Wants=network-online.target
+After=network-online.target mosquitto.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=@USER@
+Group=@USER@
+WorkingDirectory=@HOME@/coldchain/app
+Environment=COLDCHAIN_SECRETS=@HOME@/coldchain/config/secrets.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+ExecStart=@HOME@/coldchain/venv/bin/python -m raspberry_pi.mqtt.subscriber
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+# keep the broker the priority: lower CPU priority, bounded memory, OOM killer picks this before mosquitto
+Nice=5
+MemoryMax=512M
+OOMScoreAdjust=300
+# hardening: read-only system and home, only the data directory is writable
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=@HOME@/coldchain/data
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target

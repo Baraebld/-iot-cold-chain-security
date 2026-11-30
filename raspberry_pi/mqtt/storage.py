@@ -13,7 +13,7 @@ import sqlite3
 from pathlib import Path
 from typing import Any
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 3  # 2: unique alert_id; 3: ingest_seq arrival order (Task 3.1)
 
 COMMON_COLUMNS = [
     ("receive_time", "TEXT NOT NULL"),
@@ -58,7 +58,10 @@ class MessageStore:
         self.path = Path(path)
         if str(path) != ":memory:":
             self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.conn = sqlite3.connect(str(path))
+        # check_same_thread=False: the services open the store in the main thread and write from one worker
+        # thread; timeout: the ingest and detect services both write (alerts), WAL lets them wait, not fail
+        self.conn = sqlite3.connect(str(path), timeout=10.0, check_same_thread=False)
+        self.conn.execute("PRAGMA busy_timeout=10000")
         self.conn.execute("PRAGMA journal_mode=WAL")
         self.conn.execute("PRAGMA synchronous=NORMAL")
         self._create()
@@ -69,28 +72,39 @@ class MessageStore:
                 cols = ", ".join(f"{n} {t}" for n, t in COMMON_COLUMNS + values)
                 self.conn.execute(f"CREATE TABLE IF NOT EXISTS {table} (id INTEGER PRIMARY KEY, {cols}, payload_json TEXT NOT NULL)")
                 self.conn.execute(f"CREATE INDEX IF NOT EXISTS idx_{table}_run_seq ON {table} (run_id, sequence)")
+            # an alert reaches the DB twice: stored by the detect service and received again over MQTT by the
+            # ingest service; the unique alert_id keeps one row (INSERT OR IGNORE)
+            self.conn.execute("CREATE UNIQUE INDEX IF NOT EXISTS idx_alerts_alert_id ON alerts (alert_id)")
             self.conn.execute(INVALID_DDL)
+            # ingest_seq: arrival order inside the ingest service (receive_time has ms resolution, so messages of
+            # different topics can tie); an offline replay from the DB sorts by (receive_time, ingest_seq)
+            for table in [t for t, _ in TABLES.values()] + ["invalid_messages"]:
+                cols = {r[1] for r in self.conn.execute(f"PRAGMA table_info({table})")}
+                if "ingest_seq" not in cols:
+                    self.conn.execute(f"ALTER TABLE {table} ADD COLUMN ingest_seq INTEGER")
             self.conn.execute("CREATE INDEX IF NOT EXISTS idx_invalid_time ON invalid_messages (receive_time)")
             self.conn.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
 
-    def insert_valid(self, message_type: str, topic: str, receive_time: str, payload: dict[str, Any]) -> int:
+    def insert_valid(self, message_type: str, topic: str, receive_time: str, payload: dict[str, Any],
+                     ingest_seq: int | None = None) -> int:
         table, values = TABLES[message_type]
-        names = [n for n, _ in COMMON_COLUMNS] + [n for n, _ in values] + ["payload_json"]
+        names = [n for n, _ in COMMON_COLUMNS] + [n for n, _ in values] + ["payload_json", "ingest_seq"]
         row: dict[str, Any] = {"receive_time": receive_time, "topic": topic}
         for n, _ in COMMON_COLUMNS[2:] + values:
             v = payload.get(n)
             row[n] = int(v) if isinstance(v, bool) else v
         row["payload_json"] = json.dumps(payload, separators=(",", ":"), ensure_ascii=False)
+        row["ingest_seq"] = ingest_seq
         with self.conn:
             cur = self.conn.execute(
-                f"INSERT INTO {table} ({', '.join(names)}) VALUES ({', '.join('?' for _ in names)})",
+                f"INSERT {'OR IGNORE ' if message_type == 'alerts' else ''}INTO {table} ({', '.join(names)}) VALUES ({', '.join('?' for _ in names)})",
                 [row[n] for n in names],
             )
         return int(cur.lastrowid or 0)
 
     def insert_invalid(self, topic: str, receive_time: str, reason: str, payload: bytes,
                        message_type: str | None = None, device_id: str | None = None,
-                       sequence: int | None = None) -> int:
+                       sequence: int | None = None, ingest_seq: int | None = None) -> int:
         try:
             text: str | None = payload[:MAX_STORED_PAYLOAD].decode("utf-8")
             b64 = None
@@ -99,8 +113,8 @@ class MessageStore:
         with self.conn:
             cur = self.conn.execute(
                 "INSERT INTO invalid_messages (receive_time, topic, message_type, reason, device_id, sequence,"
-                " payload_bytes, payload_text, payload_base64) VALUES (?,?,?,?,?,?,?,?,?)",
-                (receive_time, topic, message_type, reason, device_id, sequence, len(payload), text, b64),
+                " payload_bytes, payload_text, payload_base64, ingest_seq) VALUES (?,?,?,?,?,?,?,?,?,?)",
+                (receive_time, topic, message_type, reason, device_id, sequence, len(payload), text, b64, ingest_seq),
             )
         return int(cur.lastrowid or 0)
 

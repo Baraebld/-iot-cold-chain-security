@@ -1,0 +1,43 @@
+# IoT Cold-Chain Security - Pi detection service (Task 3.1)
+# Source: raspberry_pi/services/coldchain-detect.service -> /etc/systemd/system/ (install_services.sh
+# replaces @USER@ / @HOME@). Runs the detectors on every MQTT message and emits alerts.
+#
+# Isolation: a separate process with its own MQTT session. It never affects mosquitto (no Requires=/
+# BindsTo=/PartOf=, lowest priority, capped CPU and memory, first in line for the OOM killer) and it does
+# not depend on coldchain-ingest: killing or crashing it leaves ingestion running.
+# Restart=on-failure restarts it after a crash or SIGKILL; `systemctl stop` / SIGTERM is a clean stop.
+[Unit]
+Description=Cold-chain detection (detectors + alerts) on the Pi
+Wants=network-online.target
+After=network-online.target mosquitto.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=@USER@
+Group=@USER@
+WorkingDirectory=@HOME@/coldchain/app
+Environment=COLDCHAIN_SECRETS=@HOME@/coldchain/config/secrets.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+ExecStart=@HOME@/coldchain/venv/bin/python -m raspberry_pi.detection.service
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+Nice=10
+CPUQuota=100%
+MemoryMax=512M
+OOMScoreAdjust=500
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=@HOME@/coldchain/data
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target

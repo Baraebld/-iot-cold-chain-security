@@ -27,7 +27,7 @@ ACL-restricted ([`docs/broker_setup.md`](docs/broker_setup.md), [`docs/threat_mo
 | 0. First milestone: lab link, secure broker, PC → Pi MQTT test | **done (Tasks 0.1–0.3)** |
 | 1. Refrigerator simulation | **done (Tasks 1.1–1.3)**: model, MQTT schemas + Pi ingestion, baseline dataset ([`docs/baseline.md`](docs/baseline.md)) |
 | 2. Attacks | Task 2.1 done: attack framework + null-attack control ([`docs/attack_framework.md`](docs/attack_framework.md)). Task 2.2: temperature spoofing ([`docs/attack_spoofing.md`](docs/attack_spoofing.md)). Task 2.3: replay ([`docs/attack_replay.md`](docs/attack_replay.md)). Task 2.4: controller-state manipulation ([`docs/attack_controller.md`](docs/attack_controller.md)). Task 2.5: labeled attack dataset, verified ([`docs/attacks.md`](docs/attacks.md)): **Part 2 done** |
-| 3. Edge defense + ESP32 | not started |
+| 3. Edge defense + ESP32 | Task 3.1 done: Pi detection framework, systemd services `coldchain-ingest` + `coldchain-detect`, heartbeat detector, offline replay ([`docs/detection_framework.md`](docs/detection_framework.md)) |
 
 ## Repository layout
 
@@ -70,13 +70,9 @@ scripts/deploy_pi.sh --secrets --venv --test   # code -> ~/coldchain/app, venv, 
 
 ## First milestone: PC → Pi MQTT test
 
-1. Start the raw logger on the Pi. It subscribes as `detector` to `lab/fridge01/#` and writes
-   `~/coldchain/data/raw/mqtt_raw_YYYYMMDD.jsonl`:
-   ```bash
-   ssh coldpi
-   cd ~/coldchain/app
-   COLDCHAIN_SECRETS=~/coldchain/config/secrets.env ~/coldchain/venv/bin/python -m raspberry_pi.mqtt.subscriber
-   ```
+1. On the Pi the raw logger is part of the `coldchain-ingest` systemd service (since Task 3.1; it starts at boot).
+   It subscribes as `detector` to `lab/fridge01/#` and writes `~/coldchain/data/raw/mqtt_raw_YYYYMMDD.jsonl`.
+   Check it with `ssh coldpi systemctl is-active coldchain-ingest`.
 2. On the PC, publish a **synthetic test** temperature every 10 s as `simulator`:
    ```powershell
    .\.venv\Scripts\python.exe -m pc.tools.test_publisher                   # Ctrl+C to stop
@@ -92,12 +88,10 @@ scripts/deploy_pi.sh --secrets --venv --test   # code -> ~/coldchain/app, venv, 
 
 Topics, schemas and storage: [`docs/mqtt_schema.md`](docs/mqtt_schema.md). Model: [`docs/simulation_model.md`](docs/simulation_model.md).
 
-1. Pi: start the ingestion service. It validates every message, writes SQLite
-   `~/coldchain/data/coldchain.db` plus the raw JSONL, and puts invalid messages in `invalid_messages`:
-   ```bash
-   ssh coldpi
-   cd ~/coldchain/app && COLDCHAIN_SECRETS=~/coldchain/config/secrets.env ~/coldchain/venv/bin/python -m raspberry_pi.mqtt.subscriber
-   ```
+1. Pi: the ingestion service `coldchain-ingest` (systemd, starts at boot) validates every message, writes SQLite
+   `~/coldchain/data/coldchain.db` plus the raw JSONL, and puts invalid messages in `invalid_messages`.
+   Install / update it with `sudo bash raspberry_pi/services/install_services.sh` on the Pi; see
+   [`docs/detection_framework.md`](docs/detection_framework.md).
 2. PC: run the **simulated** refrigerator and publish its reported telemetry. Ground truth goes to
    `datasets/baseline/<run_id>/ground_truth.csv`:
    ```powershell
@@ -176,6 +170,26 @@ vs reported are written to `datasets/attacks/ctrl-*/plots/actual_vs_reported.png
 ```
 Expected: `ALL OK`. Results are in `experiments/results/attacks/controller.md`.
 
+## Pi detection services (Task 3.1)
+
+Architecture, detector interface, alert format, isolation and replay: [`docs/detection_framework.md`](docs/detection_framework.md).
+Two systemd services run on the Pi and start at boot: `coldchain-ingest` (validate + store) and `coldchain-detect`
+(detectors + alerts). Deploy and install from Git Bash on the PC:
+```bash
+scripts/deploy_pi.sh --test                                   # code + Pi unit tests
+ssh -t coldpi 'cd ~/coldchain/app && sudo bash raspberry_pi/services/install_services.sh'
+ssh coldpi 'systemctl is-active mosquitto coldchain-ingest coldchain-detect'   # active active active
+```
+Watch alerts (on the Pi, as the `detector` account; the password is read from the secrets file, not typed):
+```bash
+ssh coldpi 'set -a; . ~/coldchain/config/secrets.env; set +a; mosquitto_sub -h 127.0.0.1 -u "$MQTT_DETECTOR_USERNAME" -P "$MQTT_DETECTOR_PASSWORD" -t lab/fridge01/security/alerts -v'
+```
+Then run the simulator on the PC (e.g. `--duration 3h --speedup 1000`): a `heartbeat` alert appears at the run start
+and every simulated hour. Offline replay through the same detectors, compared with the live alerts:
+```bash
+ssh coldpi 'cd ~/coldchain/app && ~/coldchain/venv/bin/python -m raspberry_pi.tools.replay_detect --input ~/coldchain/data/detect/detect_input_*.jsonl --run-id <run_id> --compare-db ~/coldchain/data/coldchain.db'
+```
+
 ## Reproduce attacks (Task 2.5: the labeled attack dataset)
 
 Overview of the three attacks, threat model, expected vs observed effect and limitations:
@@ -184,7 +198,7 @@ Overview of the three attacks, threat model, expected vs observed effect and lim
 (null attack) that has the same simulation config, seed and scenario faults, split into **development** (seed 1001,
 baseline-001) and held-out **evaluation** (seeds 2001/2002, baseline-004/005; never use them for tuning).
 
-Prerequisites: the Pi is reachable (`ssh coldpi`), Mosquitto is running and the ingestion subscriber is started
+Prerequisites: the Pi is reachable (`ssh coldpi`), Mosquitto and the `coldchain-ingest` service are running
 (see "Simulator → Pi ingestion" above); `shared/config/secrets.env` holds the `simulator` and `attacker`
 credentials. Then, from the repo root (about 70 wall-min for everything; every experiment runs twice and both
 runs are checked against the Pi DB):
