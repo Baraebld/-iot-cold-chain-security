@@ -55,7 +55,7 @@ The live mode was tested: 2584 messages captured during a short run, with no gap
 **The hard case: refreshed.** Nothing in the message metadata is stale or repeated, and the values are real
 thermostat cycles. Timestamp, sequence and run_id checks cannot see it. Only a check that does not trust
 the reported value can catch it:
-* the independent ESP32 reference sensor (Part 3);
+* the independent ESP8266 NodeMCU + DHT11 reference sensor (Part 3);
 * physics consistency against the other telemetry, e.g. the temperature keeps cycling while `defrost_reported = 1`,
   the compressor is off and power is 305 W.
 

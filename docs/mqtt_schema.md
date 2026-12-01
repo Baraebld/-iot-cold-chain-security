@@ -11,7 +11,7 @@ Authentication and ACLs are in `docs/broker_setup.md`. Schemas: `shared/schemas/
 | `lab/fridge01/sensors/primary` | PC simulator (`simulator`) | Primary **simulated** temperature (reported) | `primary_temperature.schema.json` |
 | `lab/fridge01/ctrl/telemetry` | PC simulator (`simulator`) | Reported compressor and defrost state | `controller_telemetry.schema.json` |
 | `lab/fridge01/energy` | PC simulator (`simulator`) | Power and cumulative energy | `energy.schema.json` |
-| `lab/fridge01/security/alerts` | Pi detection service (`detector`) | Detection alerts (**draft**, finalised in Task 3.1) | `alert.schema.json` |
+| `lab/fridge01/security/alerts` | Pi detection service (`detector`) | Detection alerts (common format, Tasks 3.1/3.6) | `alert.schema.json` |
 | `lab/fridge01/sensors/reference` | ESP8266 NodeMCU + DHT11, Part 3 (`esp8266`) | Independent **physical** temperature | `reference_temperature.schema.json` |
 
 All messages are JSON objects, UTF-8, QoS 1, not retained. Unknown fields are **rejected**
@@ -89,11 +89,14 @@ reboots; `sequence` restarts at 1 on each boot. Published every 10 s (QoS 0, Pub
 
 Details: `docs/reference_sensor.md`.
 
-### Alert: `lab/fridge01/security/alerts` (DRAFT)
+### Alert: `lab/fridge01/security/alerts`
 
 Required: `device_id`, `run_id` (nullable), `sequence`, `timestamp`, `alert_id`, `type`,
 `severity` (`info|low|medium|high|critical`), `detector`, `reason`, `evidence` (object). Optional:
-`sim_time_s`, `triggering_messages` (`[{topic, sequence, receive_time}]`). Task 3.1 finalises it.
+`sim_time_s`, `triggering_messages` (`[{topic, sequence, receive_time}]`), and since Task 3.6 `experiment_id` and
+`emitted_time`. Final format and field meanings: [`edge_operation.md`](edge_operation.md#common-alert-format);
+every alert type with its detector and threshold: [`defenses.md`](defenses.md#rule-summary).
+Only the `detector` account may publish here (broker ACL); the dashboard reads alerts from the Pi DB, never from MQTT.
 
 ## Validation on the Pi (ingestion)
 

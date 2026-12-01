@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Deploy the Pi-side code to the Raspberry Pi.
 #
-#   scripts/deploy_pi.sh            sync code only (shared/, raspberry_pi/, pyproject.toml)
+#   scripts/deploy_pi.sh            sync code only (shared/, raspberry_pi/, dashboard/, pyproject.toml)
 #   scripts/deploy_pi.sh --venv     also create/update ~/coldchain/venv from raspberry_pi/requirements.txt
 #   scripts/deploy_pi.sh --secrets  also push ONLY the detector credentials to ~/coldchain/config/secrets.env
+#                                   and the dashboard user + password HASH to ~/coldchain/config/dashboard.env
 #   scripts/deploy_pi.sh --test     also run the Pi unit tests in the Pi venv
 #
 # Layout on the Pi:
@@ -19,7 +20,7 @@ set -euo pipefail
 
 PI_HOST="${PI_HOST:-coldpi}"
 REMOTE_APP="coldchain/app"
-ITEMS=(shared raspberry_pi pyproject.toml)
+ITEMS=(shared raspberry_pi dashboard pyproject.toml)
 # small DEVELOPMENT-derived files the Pi detectors cite as the source of their thresholds (Tasks 3.3-3.5)
 for f in datasets/processed/baseline_stats.json datasets/processed/reference_agreement.json \
          datasets/processed/energy_baseline.json; do
@@ -62,6 +63,14 @@ if [ "$DO_SECRETS" = 1 ]; then
   # least privilege: the Pi only needs the detector account
   grep -E '^MQTT_DETECTOR_(USERNAME|PASSWORD)=' shared/config/secrets.env \
     | ssh -o BatchMode=yes "$PI_HOST" 'umask 077; cat > ~/coldchain/config/secrets.env && echo "    secrets: $(grep -c = ~/coldchain/config/secrets.env) lines (detector only), mode $(stat -c %a ~/coldchain/config/secrets.env)"'
+  # dashboard login (Task 3.8): the Pi gets only the PBKDF2 hash, the password stays in the PC's secrets.env
+  if grep -qE '^DASHBOARD_PASSWORD=.+' shared/config/secrets.env; then
+    PY=python3; [ -x .venv/Scripts/python.exe ] && PY=.venv/Scripts/python.exe; [ -x .venv/bin/python ] && PY=.venv/bin/python
+    "$PY" -m dashboard.auth hash-from-env shared/config/secrets.env \
+      | ssh -o BatchMode=yes "$PI_HOST" 'umask 077; cat > ~/coldchain/config/dashboard.env && echo "    dashboard.env: user + hash only, mode $(stat -c %a ~/coldchain/config/dashboard.env)"'
+  else
+    echo "    no DASHBOARD_PASSWORD in shared/config/secrets.env: dashboard login not deployed"
+  fi
 fi
 
 if [ "$DO_VENV" = 1 ]; then
@@ -75,6 +84,6 @@ if [ "$DO_VENV" = 1 ]; then
 fi
 
 if [ "$DO_TEST" = 1 ]; then
-  ssh -o BatchMode=yes "$PI_HOST" 'cd ~/coldchain/app && ~/coldchain/venv/bin/python -m pytest raspberry_pi/tests -p no:cacheprovider'
+  ssh -o BatchMode=yes "$PI_HOST" 'cd ~/coldchain/app && ~/coldchain/venv/bin/python -m pytest raspberry_pi/tests dashboard/tests -p no:cacheprovider'
 fi
 echo "==> done"

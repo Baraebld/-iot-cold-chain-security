@@ -1,0 +1,8 @@
+{
+ "user_s": 0.902535,
+ "sys_s": 0.17493999999999998,
+ "max_rss_mb": 46.5,
+ "wall_s": 1.0664605009999377,
+ "summary": "replayed 9720 messages in 0.891 s (10908 msg/s): 29 alert(s) {'heartbeat/heartbeat': 9, 'state_consistency/state_consistency': 6, 'energy_monitor/power_state_mismatch': 2, 'energy_monitor/high_consumption': 2, 'cycle_monitor/cycle_anomaly': 4, 'energy_monitor/continuous_consumption': 3, 'energy_monitor/energy_accumulation': 3}",
+ "messages": 9720
+}

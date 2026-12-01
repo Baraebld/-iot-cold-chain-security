@@ -4,6 +4,32 @@ All detection runs on the Pi, inside the `coldchain-detect` service (`raspberry_
 `raspberry_pi/config/detection.yaml`. The framework (engine, alert schema, isolation, replay) is described in
 `docs/detection_framework.md`. Thresholds were tuned on **development** data only.
 
+## Rule summary
+
+Every rule the deployed system applies, with the frozen values (tag `detection-frozen-3.7`, `detection.yaml`). The
+detailed reasoning and the development results follow per defense below. "Dev" = development data only:
+`baseline_stats.json`, `energy_baseline.json`, `reference_agreement.json`.
+
+| Defense | Detector → alert type | Fires when | Threshold | Why this value |
+|---|---|---|---|---|
+| D1 | `reference_check` → `reference_disagreement` | 60 s rolling medians of primary and DHT11 differ by more than the tolerance in ≥ 4 of the last 6 comparisons (paired runs only) | 2.5 °C | DHT11 accuracy 2 °C + max(½ resolution, observed p99 on coupled-001), rounded up to 0.5 °C. Offsets ≤ 2 K are therefore **not** detectable |
+| D1 | `reference_check` → `reference_unavailable` / `reference_available` | no reference message for > 45 s, or no `ok` reading; recovers after 2 `ok` in a row | 45 s; the comparison is skipped if the reference is > 30 s old | 4.5 publish periods (QoS 0 may lose one); an availability problem is never reported as an attack |
+| D1 | `timestamp_check` → `stale_timestamp` | receive time − message timestamp > 30 s, or the timestamp is > 10 s in the future | 30 s / 10 s | dev skew −3 … −2.5 s before chrony, 0.02 s after; QoS-1 redelivery after a short reconnect stays < 30 s; replays are hours old |
+| D1 | `sequence_check` → `sequence_anomaly` | sequence repeated, decreasing, or jumps by > 2 per stream | gap 2, memory 2000 numbers | QoS-1 topics had 0 gaps in all dev controls; the ESP8266 (QoS 0) may lose 1–2 |
+| D1 | `duplicate_check` → `duplicate_payload`, `replay_segment` | identical payload fingerprint seen before, or 6 consecutive primary values repeat an earlier segment exactly | 50 000 fingerprints; 6 values | with σ = 0.1 °C noise and 3 decimals a natural 6-value repeat is practically impossible; constant segments ignored |
+| D2 | `cycle_monitor` → `cycle_anomaly` | compressor ON < 374 s or > 3780 s; OFF < 639 s or > 4542 s; > 8 switches per sim-hour; defrost < 600 s or > 1800 s; defrost interval outside 14 344–43 267 s | 0.5 × dev p1 (lower) / 1.5 × dev p99 (upper) | the margin covers other ambients (15–30 °C); short-cycling, stuck relays and forced states are far outside |
+| D2 | `state_consistency` → `state_consistency` | least-squares slope over 10 sim-min with a constant reported state: ON but the temperature rises > +1 K/h; OFF but it falls < −1 K/h; a rise > +7 K/h while defrost is reported OFF; reported state ≠ power level (±25 W) on 2 consecutive steps | ±1 K/h; 7 K/h; ±25 W, k = 2 | dev rates: ON −7.2 ± 1.0 K/h, OFF +3.8 ± 0.9 (min +0.09), defrost +8.5 ± 0.9; slope noise ≈ 0.27 K/h |
+| D3 | `energy_monitor` → `high_consumption` | energy of the last sim-hour above the limit | 214.6 Wh | 1.25 × the dev maximum (a full defrost + recovery hour). Not mean + k·std: the 1 h energy is bimodal (with / without defrost); ×1.25 ≈ +6 K of ambient |
+| D3 | `energy_monitor` → `energy_accumulation` | energy of the last 6 sim-h / sim-day above the limit | 513.9 / 1877.4 Wh | 1.25 × dev maximum (24 h: warm 25 °C room, baseline-002) |
+| D3 | `energy_monitor` → `continuous_consumption` | power > 30 W without a break | 4962.5 s | 1.25 × the longest normal stretch (defrost + recovery) |
+| D3 | `energy_monitor` → `energy_telemetry_invalid` | cumulative energy goes down; ΔE ≠ P·Δt (±0.0005 Wh + 1 %); power < 0 or > 1000 W | as listed | dev residual ±0.0001 Wh (4-decimal rounding only); 1000 W = 2.5 × the highest normal level |
+| D3 | `energy_monitor` → `power_state_mismatch` | measured power level ≠ the level expected for the reported compressor / defrost state, 2 consecutive steps | ±25 W, k = 2 | levels 5 / 105 / 305 W are ≥ 100 W apart; one late sample never alerts |
+| – | `heartbeat` → `heartbeat` (info) | once per simulated hour per run_id | 3600 sim-s | liveness of the pipeline, not a security finding |
+| – | engine → `detector_health` | a detector raised; after 5 errors it is disabled (critical) | 5 | fault isolation (Task 3.6 test flag) |
+
+Re-alerting: an ongoing condition is reported again at most once per sim-hour (D2, D3) or per minute (D1). Each alert
+carries `evidence` (the measured values, window and threshold) and `triggering_messages`.
+
 ## Defense 1: sensor integrity (Task 3.3)
 
 Code: `raspberry_pi/detection/sensor_integrity.py`. Tests: `raspberry_pi/tests/test_sensor_integrity.py`.

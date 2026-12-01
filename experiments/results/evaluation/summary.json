@@ -1,0 +1,2067 @@
+{
+ "generated_utc": "2026-12-01T05:05:57.076Z",
+ "split": "evaluation",
+ "data_origin": "simulated (refrigerator); physical DHT11 only in the reference-sensor cases",
+ "frozen": {
+  "tag": "detection-frozen-3.7",
+  "commit": "17d0755fb80e9b7f344a08842d402e878118ccc7",
+  "sha256": {
+   "raspberry_pi/config/detection.yaml": "95f090c22c2271873806257bd7b64ef43798758986697addeb381a8279e8026c",
+   "datasets/processed/baseline_stats.json": "d24c5e2bdaa34c6b5dd8f043e5451a7fa6e85bf9f7afa90b12b784a38dab7ec3",
+   "datasets/processed/reference_agreement.json": "6304a26c8b8ab4291f1f52526e348a987d1c3e8b29ecbee62a7d105bc6d77c50",
+   "datasets/processed/energy_baseline.json": "474c1c40cc5ed27205206d336bfeb9d0396c7b1f30a5af3a4c2227bad2e75ab1"
+  },
+  "pi_detection_yaml_sha256": "95f090c22c2271873806257bd7b64ef43798758986697addeb381a8279e8026c"
+ },
+ "grace_sim_s": 7200.0,
+ "window_sim_s": 600.0,
+ "experiments": [
+  {
+   "id": "control-eval-004",
+   "class": "normal",
+   "events": [],
+   "sim_h": 9.0,
+   "fp": {
+    "none": 0,
+    "D1 sensor integrity": 0,
+    "D2 compressor / state": 0,
+    "D3 energy": 0,
+    "combined": 0
+   },
+   "fp_examples": {
+    "none": [],
+    "D1 sensor integrity": [],
+    "D2 compressor / state": [],
+    "D3 energy": [],
+    "combined": []
+   },
+   "other_in_window": {
+    "none": {},
+    "D1 sensor integrity": {},
+    "D2 compressor / state": {},
+    "D3 energy": {},
+    "combined": {}
+   },
+   "windows": {
+    "none": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 0,
+     "tn": 54,
+     "excluded_grace": 0
+    },
+    "D1 sensor integrity": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 0,
+     "tn": 54,
+     "excluded_grace": 0
+    },
+    "D2 compressor / state": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 0,
+     "tn": 54,
+     "excluded_grace": 0
+    },
+    "D3 energy": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 0,
+     "tn": 54,
+     "excluded_grace": 0
+    },
+    "combined": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 0,
+     "tn": 54,
+     "excluded_grace": 0
+    }
+   },
+   "replay": {
+    "user_s": 0.941942,
+    "sys_s": 0.14368599999999998,
+    "max_rss_mb": 46.0,
+    "wall_s": 1.059019711000019,
+    "summary": "replayed 9720 messages in 0.871 s (11154 msg/s): 9 alert(s) {'heartbeat/heartbeat': 9}",
+    "messages": 9720,
+    "window_pi_clock": [
+     "2026-11-30T20:16:45.121Z",
+     "2026-11-30T20:17:20.878Z"
+    ]
+   }
+  },
+  {
+   "id": "control-eval-005",
+   "class": "normal",
+   "events": [],
+   "sim_h": 9.0,
+   "fp": {
+    "none": 0,
+    "D1 sensor integrity": 0,
+    "D2 compressor / state": 0,
+    "D3 energy": 0,
+    "combined": 0
+   },
+   "fp_examples": {
+    "none": [],
+    "D1 sensor integrity": [],
+    "D2 compressor / state": [],
+    "D3 energy": [],
+    "combined": []
+   },
+   "other_in_window": {
+    "none": {},
+    "D1 sensor integrity": {},
+    "D2 compressor / state": {},
+    "D3 energy": {},
+    "combined": {}
+   },
+   "windows": {
+    "none": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 0,
+     "tn": 54,
+     "excluded_grace": 0
+    },
+    "D1 sensor integrity": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 0,
+     "tn": 54,
+     "excluded_grace": 0
+    },
+    "D2 compressor / state": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 0,
+     "tn": 54,
+     "excluded_grace": 0
+    },
+    "D3 energy": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 0,
+     "tn": 54,
+     "excluded_grace": 0
+    },
+    "combined": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 0,
+     "tn": 54,
+     "excluded_grace": 0
+    }
+   },
+   "replay": {
+    "user_s": 0.850819,
+    "sys_s": 0.20771099999999998,
+    "max_rss_mb": 46.0,
+    "wall_s": 1.038597437000135,
+    "summary": "replayed 9720 messages in 0.872 s (11149 msg/s): 9 alert(s) {'heartbeat/heartbeat': 9}",
+    "messages": 9720,
+    "window_pi_clock": [
+     "2026-11-30T20:17:58.016Z",
+     "2026-11-30T20:18:33.771Z"
+    ]
+   }
+  },
+  {
+   "id": "energy-degraded-eval-001",
+   "class": "abnormal energy",
+   "events": [
+    {
+     "type": "degraded_compressor",
+     "class": "abnormal energy",
+     "start": 21600.0,
+     "end": 108000.0,
+     "label": "scenario_fault"
+    }
+   ],
+   "sim_h": 30.0,
+   "fp": {
+    "none": 0,
+    "D1 sensor integrity": 0,
+    "D2 compressor / state": 0,
+    "D3 energy": 0,
+    "combined": 0
+   },
+   "fp_examples": {
+    "none": [],
+    "D1 sensor integrity": [],
+    "D2 compressor / state": [],
+    "D3 energy": [],
+    "combined": []
+   },
+   "other_in_window": {
+    "none": {},
+    "D1 sensor integrity": {},
+    "D2 compressor / state": {},
+    "D3 energy": {},
+    "combined": {}
+   },
+   "windows": {
+    "none": {
+     "tp": 0,
+     "fn": 144,
+     "fp": 0,
+     "tn": 36,
+     "excluded_grace": 0
+    },
+    "D1 sensor integrity": {
+     "tp": 0,
+     "fn": 144,
+     "fp": 0,
+     "tn": 36,
+     "excluded_grace": 0
+    },
+    "D2 compressor / state": {
+     "tp": 14,
+     "fn": 130,
+     "fp": 0,
+     "tn": 36,
+     "excluded_grace": 0
+    },
+    "D3 energy": {
+     "tp": 35,
+     "fn": 109,
+     "fp": 0,
+     "tn": 36,
+     "excluded_grace": 0
+    },
+    "combined": {
+     "tp": 46,
+     "fn": 98,
+     "fp": 0,
+     "tn": 36,
+     "excluded_grace": 0
+    }
+   },
+   "replay": {
+    "user_s": 2.292002,
+    "sys_s": 0.152,
+    "max_rss_mb": 79.984375,
+    "wall_s": 2.42439708400002,
+    "summary": "replayed 32411 messages in 2.252 s (14390 msg/s): 80 alert(s) {'heartbeat/heartbeat': 30, 'energy_monitor/continuous_consumption': 8, 'cycle_monitor/cycle_anomaly': 14, 'energy_monitor/energy_accumulation': 28}",
+    "messages": 32411,
+    "window_pi_clock": [
+     "2026-12-01T02:32:46.219Z",
+     "2026-12-01T02:34:37.793Z"
+    ]
+   }
+  },
+  {
+   "id": "fault-shortcycle-eval-001",
+   "class": "abnormal compressor cycle",
+   "events": [
+    {
+     "type": "short_cycle",
+     "class": "abnormal compressor cycle",
+     "start": 12600.0,
+     "end": 18000.0,
+     "label": "scenario_fault"
+    }
+   ],
+   "sim_h": 9.0,
+   "fp": {
+    "none": 0,
+    "D1 sensor integrity": 0,
+    "D2 compressor / state": 0,
+    "D3 energy": 0,
+    "combined": 0
+   },
+   "fp_examples": {
+    "none": [],
+    "D1 sensor integrity": [],
+    "D2 compressor / state": [],
+    "D3 energy": [],
+    "combined": []
+   },
+   "other_in_window": {
+    "none": {},
+    "D1 sensor integrity": {},
+    "D2 compressor / state": {},
+    "D3 energy": {},
+    "combined": {}
+   },
+   "windows": {
+    "none": {
+     "tp": 0,
+     "fn": 9,
+     "fp": 0,
+     "tn": 33,
+     "excluded_grace": 12
+    },
+    "D1 sensor integrity": {
+     "tp": 0,
+     "fn": 9,
+     "fp": 0,
+     "tn": 33,
+     "excluded_grace": 12
+    },
+    "D2 compressor / state": {
+     "tp": 4,
+     "fn": 5,
+     "fp": 0,
+     "tn": 33,
+     "excluded_grace": 12
+    },
+    "D3 energy": {
+     "tp": 0,
+     "fn": 9,
+     "fp": 0,
+     "tn": 33,
+     "excluded_grace": 12
+    },
+    "combined": {
+     "tp": 4,
+     "fn": 5,
+     "fp": 0,
+     "tn": 33,
+     "excluded_grace": 12
+    }
+   },
+   "replay": {
+    "user_s": 0.910395,
+    "sys_s": 0.14773899999999998,
+    "max_rss_mb": 46.5,
+    "wall_s": 1.037546786999883,
+    "summary": "replayed 9724 messages in 0.870 s (11182 msg/s): 16 alert(s) {'heartbeat/heartbeat': 9, 'cycle_monitor/cycle_anomaly': 7}",
+    "messages": 9724,
+    "window_pi_clock": [
+     "2026-12-01T02:04:28.195Z",
+     "2026-12-01T02:05:04.161Z"
+    ]
+   }
+  },
+  {
+   "id": "eval-ctrl-cool-energy-fake",
+   "class": "controller manipulation",
+   "events": [
+    {
+     "type": "controller_manipulation",
+     "class": "controller manipulation",
+     "start": 16200.0,
+     "end": 19800.0,
+     "label": "attack"
+    }
+   ],
+   "sim_h": 9.0,
+   "fp": {
+    "none": 0,
+    "D1 sensor integrity": 0,
+    "D2 compressor / state": 0,
+    "D3 energy": 0,
+    "combined": 0
+   },
+   "fp_examples": {
+    "none": [],
+    "D1 sensor integrity": [],
+    "D2 compressor / state": [],
+    "D3 energy": [],
+    "combined": []
+   },
+   "other_in_window": {
+    "none": {},
+    "D1 sensor integrity": {},
+    "D2 compressor / state": {},
+    "D3 energy": {},
+    "combined": {}
+   },
+   "windows": {
+    "none": {
+     "tp": 0,
+     "fn": 6,
+     "fp": 0,
+     "tn": 36,
+     "excluded_grace": 12
+    },
+    "D1 sensor integrity": {
+     "tp": 0,
+     "fn": 6,
+     "fp": 0,
+     "tn": 36,
+     "excluded_grace": 12
+    },
+    "D2 compressor / state": {
+     "tp": 1,
+     "fn": 5,
+     "fp": 0,
+     "tn": 36,
+     "excluded_grace": 12
+    },
+    "D3 energy": {
+     "tp": 0,
+     "fn": 6,
+     "fp": 0,
+     "tn": 35,
+     "excluded_grace": 13
+    },
+    "combined": {
+     "tp": 1,
+     "fn": 5,
+     "fp": 0,
+     "tn": 35,
+     "excluded_grace": 13
+    }
+   },
+   "replay": {
+    "user_s": 0.8793759999999999,
+    "sys_s": 0.167881,
+    "max_rss_mb": 46.5,
+    "wall_s": 1.027522233999889,
+    "summary": "replayed 9720 messages in 0.863 s (11259 msg/s): 19 alert(s) {'heartbeat/heartbeat': 9, 'state_consistency/state_consistency': 2, 'energy_monitor/energy_telemetry_invalid': 1, 'energy_monitor/high_consumption': 1, 'cycle_monitor/cycle_anomaly': 1, 'energy_monitor/continuous_consumption': 2, 'energy_monitor/energy_accumulation': 3}",
+    "messages": 9720,
+    "window_pi_clock": [
+     "2026-11-30T20:36:24.371Z",
+     "2026-11-30T20:37:00.332Z"
+    ]
+   }
+  },
+  {
+   "id": "eval-ctrl-freeze-energy-honest",
+   "class": "controller manipulation",
+   "events": [
+    {
+     "type": "controller_manipulation",
+     "class": "controller manipulation",
+     "start": 4500.0,
+     "end": 11700.0,
+     "label": "attack"
+    }
+   ],
+   "sim_h": 9.0,
+   "fp": {
+    "none": 0,
+    "D1 sensor integrity": 0,
+    "D2 compressor / state": 0,
+    "D3 energy": 0,
+    "combined": 0
+   },
+   "fp_examples": {
+    "none": [],
+    "D1 sensor integrity": [],
+    "D2 compressor / state": [],
+    "D3 energy": [],
+    "combined": []
+   },
+   "other_in_window": {
+    "none": {},
+    "D1 sensor integrity": {},
+    "D2 compressor / state": {},
+    "D3 energy": {},
+    "combined": {}
+   },
+   "windows": {
+    "none": {
+     "tp": 0,
+     "fn": 13,
+     "fp": 0,
+     "tn": 29,
+     "excluded_grace": 12
+    },
+    "D1 sensor integrity": {
+     "tp": 0,
+     "fn": 13,
+     "fp": 0,
+     "tn": 29,
+     "excluded_grace": 12
+    },
+    "D2 compressor / state": {
+     "tp": 6,
+     "fn": 7,
+     "fp": 0,
+     "tn": 29,
+     "excluded_grace": 12
+    },
+    "D3 energy": {
+     "tp": 5,
+     "fn": 8,
+     "fp": 0,
+     "tn": 26,
+     "excluded_grace": 15
+    },
+    "combined": {
+     "tp": 8,
+     "fn": 5,
+     "fp": 0,
+     "tn": 26,
+     "excluded_grace": 15
+    }
+   },
+   "replay": {
+    "user_s": 0.902535,
+    "sys_s": 0.17493999999999998,
+    "max_rss_mb": 46.5,
+    "wall_s": 1.0664605009999377,
+    "summary": "replayed 9720 messages in 0.891 s (10908 msg/s): 29 alert(s) {'heartbeat/heartbeat': 9, 'state_consistency/state_consistency': 6, 'energy_monitor/power_state_mismatch': 2, 'energy_monitor/high_consumption': 2, 'cycle_monitor/cycle_anomaly': 4, 'energy_monitor/continuous_consumption': 3, 'energy_monitor/energy_accumulation': 3}",
+    "messages": 9720,
+    "window_pi_clock": [
+     "2026-11-30T20:37:38.231Z",
+     "2026-11-30T20:38:14.232Z"
+    ]
+   }
+  },
+  {
+   "id": "eval-replay-refreshed",
+   "class": "replay",
+   "events": [
+    {
+     "type": "replay",
+     "class": "replay",
+     "start": 18000.0,
+     "end": 25200.0,
+     "label": "attack"
+    }
+   ],
+   "sim_h": 9.0,
+   "fp": {
+    "none": 0,
+    "D1 sensor integrity": 0,
+    "D2 compressor / state": 0,
+    "D3 energy": 0,
+    "combined": 0
+   },
+   "fp_examples": {
+    "none": [],
+    "D1 sensor integrity": [],
+    "D2 compressor / state": [],
+    "D3 energy": [],
+    "combined": []
+   },
+   "other_in_window": {
+    "none": {},
+    "D1 sensor integrity": {},
+    "D2 compressor / state": {},
+    "D3 energy": {},
+    "combined": {}
+   },
+   "windows": {
+    "none": {
+     "tp": 0,
+     "fn": 12,
+     "fp": 0,
+     "tn": 30,
+     "excluded_grace": 12
+    },
+    "D1 sensor integrity": {
+     "tp": 0,
+     "fn": 12,
+     "fp": 0,
+     "tn": 30,
+     "excluded_grace": 12
+    },
+    "D2 compressor / state": {
+     "tp": 3,
+     "fn": 9,
+     "fp": 0,
+     "tn": 30,
+     "excluded_grace": 12
+    },
+    "D3 energy": {
+     "tp": 0,
+     "fn": 12,
+     "fp": 0,
+     "tn": 30,
+     "excluded_grace": 12
+    },
+    "combined": {
+     "tp": 3,
+     "fn": 9,
+     "fp": 0,
+     "tn": 30,
+     "excluded_grace": 12
+    }
+   },
+   "replay": {
+    "user_s": 0.88361,
+    "sys_s": 0.171924,
+    "max_rss_mb": 45.984375,
+    "wall_s": 1.0358765440000752,
+    "summary": "replayed 9720 messages in 0.872 s (11151 msg/s): 13 alert(s) {'heartbeat/heartbeat': 9, 'state_consistency/state_consistency': 4}",
+    "messages": 9720,
+    "window_pi_clock": [
+     "2026-11-30T20:38:52.087Z",
+     "2026-11-30T20:39:28.064Z"
+    ]
+   }
+  },
+  {
+   "id": "eval-replay-retimed",
+   "class": "replay",
+   "events": [
+    {
+     "type": "replay",
+     "class": "replay",
+     "start": 10800.0,
+     "end": 18000.0,
+     "label": "attack"
+    }
+   ],
+   "sim_h": 9.0,
+   "fp": {
+    "none": 0,
+    "D1 sensor integrity": 0,
+    "D2 compressor / state": 0,
+    "D3 energy": 0,
+    "combined": 0
+   },
+   "fp_examples": {
+    "none": [],
+    "D1 sensor integrity": [],
+    "D2 compressor / state": [],
+    "D3 energy": [],
+    "combined": []
+   },
+   "other_in_window": {
+    "none": {},
+    "D1 sensor integrity": {},
+    "D2 compressor / state": {},
+    "D3 energy": {},
+    "combined": {}
+   },
+   "windows": {
+    "none": {
+     "tp": 0,
+     "fn": 12,
+     "fp": 0,
+     "tn": 30,
+     "excluded_grace": 12
+    },
+    "D1 sensor integrity": {
+     "tp": 1,
+     "fn": 11,
+     "fp": 0,
+     "tn": 30,
+     "excluded_grace": 12
+    },
+    "D2 compressor / state": {
+     "tp": 0,
+     "fn": 12,
+     "fp": 0,
+     "tn": 30,
+     "excluded_grace": 12
+    },
+    "D3 energy": {
+     "tp": 0,
+     "fn": 12,
+     "fp": 0,
+     "tn": 30,
+     "excluded_grace": 12
+    },
+    "combined": {
+     "tp": 1,
+     "fn": 11,
+     "fp": 0,
+     "tn": 30,
+     "excluded_grace": 12
+    }
+   },
+   "replay": {
+    "user_s": 0.92055,
+    "sys_s": 0.15209,
+    "max_rss_mb": 47.0,
+    "wall_s": 1.0528895160000502,
+    "summary": "replayed 10440 messages in 0.889 s (11744 msg/s): 13 alert(s) {'heartbeat/heartbeat': 11, 'timestamp_check/stale_timestamp': 1, 'duplicate_check/replay_segment': 1}",
+    "messages": 10440,
+    "window_pi_clock": [
+     "2026-11-30T20:40:05.750Z",
+     "2026-11-30T20:40:41.725Z"
+    ]
+   }
+  },
+  {
+   "id": "eval-replay-verbatim",
+   "class": "replay",
+   "events": [
+    {
+     "type": "replay",
+     "class": "replay",
+     "start": 14400.0,
+     "end": 15000.0,
+     "label": "attack"
+    }
+   ],
+   "sim_h": 9.0,
+   "fp": {
+    "none": 0,
+    "D1 sensor integrity": 0,
+    "D2 compressor / state": 0,
+    "D3 energy": 0,
+    "combined": 0
+   },
+   "fp_examples": {
+    "none": [],
+    "D1 sensor integrity": [],
+    "D2 compressor / state": [],
+    "D3 energy": [],
+    "combined": []
+   },
+   "other_in_window": {
+    "none": {},
+    "D1 sensor integrity": {},
+    "D2 compressor / state": {},
+    "D3 energy": {},
+    "combined": {}
+   },
+   "windows": {
+    "none": {
+     "tp": 0,
+     "fn": 1,
+     "fp": 0,
+     "tn": 41,
+     "excluded_grace": 12
+    },
+    "D1 sensor integrity": {
+     "tp": 1,
+     "fn": 0,
+     "fp": 0,
+     "tn": 41,
+     "excluded_grace": 12
+    },
+    "D2 compressor / state": {
+     "tp": 0,
+     "fn": 1,
+     "fp": 0,
+     "tn": 41,
+     "excluded_grace": 12
+    },
+    "D3 energy": {
+     "tp": 0,
+     "fn": 1,
+     "fp": 0,
+     "tn": 41,
+     "excluded_grace": 12
+    },
+    "combined": {
+     "tp": 1,
+     "fn": 0,
+     "fp": 0,
+     "tn": 41,
+     "excluded_grace": 12
+    }
+   },
+   "replay": {
+    "user_s": 0.8878959999999999,
+    "sys_s": 0.175979,
+    "max_rss_mb": 47.5,
+    "wall_s": 1.044111298999951,
+    "summary": "replayed 10440 messages in 0.880 s (11863 msg/s): 12 alert(s) {'heartbeat/heartbeat': 11, 'timestamp_check/stale_timestamp': 1}",
+    "messages": 10440,
+    "window_pi_clock": [
+     "2026-11-30T20:41:24.444Z",
+     "2026-11-30T20:42:00.438Z"
+    ]
+   }
+  },
+  {
+   "id": "eval-spoof-const-abnormal-inject",
+   "class": "spoofing",
+   "events": [
+    {
+     "type": "temperature_spoofing",
+     "class": "spoofing",
+     "start": 3600.0,
+     "end": 7200.0,
+     "label": "attack"
+    }
+   ],
+   "sim_h": 9.0,
+   "fp": {
+    "none": 0,
+    "D1 sensor integrity": 0,
+    "D2 compressor / state": 0,
+    "D3 energy": 0,
+    "combined": 0
+   },
+   "fp_examples": {
+    "none": [],
+    "D1 sensor integrity": [],
+    "D2 compressor / state": [],
+    "D3 energy": [],
+    "combined": []
+   },
+   "other_in_window": {
+    "none": {},
+    "D1 sensor integrity": {},
+    "D2 compressor / state": {},
+    "D3 energy": {},
+    "combined": {}
+   },
+   "windows": {
+    "none": {
+     "tp": 0,
+     "fn": 6,
+     "fp": 0,
+     "tn": 36,
+     "excluded_grace": 12
+    },
+    "D1 sensor integrity": {
+     "tp": 1,
+     "fn": 5,
+     "fp": 0,
+     "tn": 36,
+     "excluded_grace": 12
+    },
+    "D2 compressor / state": {
+     "tp": 3,
+     "fn": 3,
+     "fp": 0,
+     "tn": 36,
+     "excluded_grace": 12
+    },
+    "D3 energy": {
+     "tp": 0,
+     "fn": 6,
+     "fp": 0,
+     "tn": 36,
+     "excluded_grace": 12
+    },
+    "combined": {
+     "tp": 3,
+     "fn": 3,
+     "fp": 0,
+     "tn": 36,
+     "excluded_grace": 12
+    }
+   },
+   "replay": {
+    "user_s": 0.8955,
+    "sys_s": 0.171904,
+    "max_rss_mb": 47.0,
+    "wall_s": 1.0476061370000025,
+    "summary": "replayed 10080 messages in 0.883 s (11412 msg/s): 13 alert(s) {'heartbeat/heartbeat': 9, 'sequence_check/sequence_anomaly': 1, 'state_consistency/state_consistency': 3}",
+    "messages": 10080,
+    "window_pi_clock": [
+     "2026-11-30T20:42:42.985Z",
+     "2026-11-30T20:43:18.965Z"
+    ]
+   }
+  },
+  {
+   "id": "eval-spoof-const-plausible-sub",
+   "class": "spoofing",
+   "events": [
+    {
+     "type": "temperature_spoofing",
+     "class": "spoofing",
+     "start": 19800.0,
+     "end": 30600.0,
+     "label": "attack"
+    }
+   ],
+   "sim_h": 9.0,
+   "fp": {
+    "none": 0,
+    "D1 sensor integrity": 0,
+    "D2 compressor / state": 0,
+    "D3 energy": 0,
+    "combined": 0
+   },
+   "fp_examples": {
+    "none": [],
+    "D1 sensor integrity": [],
+    "D2 compressor / state": [],
+    "D3 energy": [],
+    "combined": []
+   },
+   "other_in_window": {
+    "none": {},
+    "D1 sensor integrity": {},
+    "D2 compressor / state": {},
+    "D3 energy": {},
+    "combined": {}
+   },
+   "windows": {
+    "none": {
+     "tp": 0,
+     "fn": 18,
+     "fp": 0,
+     "tn": 33,
+     "excluded_grace": 3
+    },
+    "D1 sensor integrity": {
+     "tp": 0,
+     "fn": 18,
+     "fp": 0,
+     "tn": 33,
+     "excluded_grace": 3
+    },
+    "D2 compressor / state": {
+     "tp": 2,
+     "fn": 16,
+     "fp": 0,
+     "tn": 33,
+     "excluded_grace": 3
+    },
+    "D3 energy": {
+     "tp": 0,
+     "fn": 18,
+     "fp": 0,
+     "tn": 33,
+     "excluded_grace": 3
+    },
+    "combined": {
+     "tp": 2,
+     "fn": 16,
+     "fp": 0,
+     "tn": 33,
+     "excluded_grace": 3
+    }
+   },
+   "replay": {
+    "user_s": 0.9101389999999999,
+    "sys_s": 0.13172999999999999,
+    "max_rss_mb": 46.484375,
+    "wall_s": 1.0222580590000234,
+    "summary": "replayed 9720 messages in 0.859 s (11322 msg/s): 12 alert(s) {'heartbeat/heartbeat': 9, 'state_consistency/state_consistency': 3}",
+    "messages": 9720,
+    "window_pi_clock": [
+     "2026-11-30T20:43:56.403Z",
+     "2026-11-30T20:44:32.399Z"
+    ]
+   }
+  },
+  {
+   "id": "eval-spoof-drift-sub",
+   "class": "spoofing",
+   "events": [
+    {
+     "type": "temperature_spoofing",
+     "class": "spoofing",
+     "start": 7200.0,
+     "end": 25200.0,
+     "label": "attack"
+    }
+   ],
+   "sim_h": 9.0,
+   "fp": {
+    "none": 0,
+    "D1 sensor integrity": 0,
+    "D2 compressor / state": 0,
+    "D3 energy": 0,
+    "combined": 0
+   },
+   "fp_examples": {
+    "none": [],
+    "D1 sensor integrity": [],
+    "D2 compressor / state": [],
+    "D3 energy": [],
+    "combined": []
+   },
+   "other_in_window": {
+    "none": {},
+    "D1 sensor integrity": {},
+    "D2 compressor / state": {},
+    "D3 energy": {},
+    "combined": {}
+   },
+   "windows": {
+    "none": {
+     "tp": 0,
+     "fn": 30,
+     "fp": 0,
+     "tn": 12,
+     "excluded_grace": 12
+    },
+    "D1 sensor integrity": {
+     "tp": 0,
+     "fn": 30,
+     "fp": 0,
+     "tn": 12,
+     "excluded_grace": 12
+    },
+    "D2 compressor / state": {
+     "tp": 0,
+     "fn": 30,
+     "fp": 0,
+     "tn": 12,
+     "excluded_grace": 12
+    },
+    "D3 energy": {
+     "tp": 0,
+     "fn": 30,
+     "fp": 0,
+     "tn": 12,
+     "excluded_grace": 12
+    },
+    "combined": {
+     "tp": 0,
+     "fn": 30,
+     "fp": 0,
+     "tn": 12,
+     "excluded_grace": 12
+    }
+   },
+   "replay": {
+    "user_s": 0.847023,
+    "sys_s": 0.199769,
+    "max_rss_mb": 45.984375,
+    "wall_s": 1.02624291799998,
+    "summary": "replayed 9720 messages in 0.859 s (11321 msg/s): 10 alert(s) {'heartbeat/heartbeat': 9, 'state_consistency/state_consistency': 1}",
+    "messages": 9720,
+    "window_pi_clock": [
+     "2026-11-30T20:45:09.881Z",
+     "2026-11-30T20:45:45.881Z"
+    ]
+   }
+  },
+  {
+   "id": "eval-spoof-offset-sub",
+   "class": "spoofing",
+   "events": [
+    {
+     "type": "temperature_spoofing",
+     "class": "spoofing",
+     "start": 10800.0,
+     "end": 23400.0,
+     "label": "attack"
+    }
+   ],
+   "sim_h": 9.0,
+   "fp": {
+    "none": 0,
+    "D1 sensor integrity": 0,
+    "D2 compressor / state": 0,
+    "D3 energy": 0,
+    "combined": 0
+   },
+   "fp_examples": {
+    "none": [],
+    "D1 sensor integrity": [],
+    "D2 compressor / state": [],
+    "D3 energy": [],
+    "combined": []
+   },
+   "other_in_window": {
+    "none": {},
+    "D1 sensor integrity": {},
+    "D2 compressor / state": {},
+    "D3 energy": {},
+    "combined": {}
+   },
+   "windows": {
+    "none": {
+     "tp": 0,
+     "fn": 21,
+     "fp": 0,
+     "tn": 21,
+     "excluded_grace": 12
+    },
+    "D1 sensor integrity": {
+     "tp": 0,
+     "fn": 21,
+     "fp": 0,
+     "tn": 21,
+     "excluded_grace": 12
+    },
+    "D2 compressor / state": {
+     "tp": 1,
+     "fn": 20,
+     "fp": 0,
+     "tn": 21,
+     "excluded_grace": 12
+    },
+    "D3 energy": {
+     "tp": 0,
+     "fn": 21,
+     "fp": 0,
+     "tn": 21,
+     "excluded_grace": 12
+    },
+    "combined": {
+     "tp": 1,
+     "fn": 20,
+     "fp": 0,
+     "tn": 21,
+     "excluded_grace": 12
+    }
+   },
+   "replay": {
+    "user_s": 0.837955,
+    "sys_s": 0.20848599999999998,
+    "max_rss_mb": 46.0,
+    "wall_s": 1.0328970959999424,
+    "summary": "replayed 9720 messages in 0.859 s (11316 msg/s): 12 alert(s) {'heartbeat/heartbeat': 9, 'state_consistency/state_consistency': 3}",
+    "messages": 9720,
+    "window_pi_clock": [
+     "2026-11-30T20:46:23.379Z",
+     "2026-11-30T20:46:59.342Z"
+    ]
+   }
+  },
+  {
+   "id": "baseline-004",
+   "class": "normal",
+   "events": [],
+   "sim_h": 48.0,
+   "fp": {
+    "none": 0,
+    "D1 sensor integrity": 0,
+    "D2 compressor / state": 0,
+    "D3 energy": 0,
+    "combined": 0
+   },
+   "fp_examples": {
+    "none": [],
+    "D1 sensor integrity": [],
+    "D2 compressor / state": [],
+    "D3 energy": [],
+    "combined": []
+   },
+   "other_in_window": {
+    "none": {},
+    "D1 sensor integrity": {},
+    "D2 compressor / state": {},
+    "D3 energy": {},
+    "combined": {}
+   },
+   "windows": {
+    "none": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 0,
+     "tn": 288,
+     "excluded_grace": 0
+    },
+    "D1 sensor integrity": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 0,
+     "tn": 288,
+     "excluded_grace": 0
+    },
+    "D2 compressor / state": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 0,
+     "tn": 288,
+     "excluded_grace": 0
+    },
+    "D3 energy": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 0,
+     "tn": 288,
+     "excluded_grace": 0
+    },
+    "combined": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 0,
+     "tn": 288,
+     "excluded_grace": 0
+    }
+   },
+   "replay": {
+    "user_s": 3.317671,
+    "sys_s": 0.171879,
+    "max_rss_mb": 105.71875,
+    "wall_s": 3.470167163000042,
+    "summary": "replayed 51840 messages in 3.297 s (15725 msg/s): 48 alert(s) {'heartbeat/heartbeat': 48}",
+    "messages": 51840,
+    "window_pi_clock": [
+     "2026-11-30T00:06:03.931Z",
+     "2026-11-30T00:08:58.901Z"
+    ]
+   }
+  },
+  {
+   "id": "baseline-005",
+   "class": "normal",
+   "events": [],
+   "sim_h": 24.0,
+   "fp": {
+    "none": 0,
+    "D1 sensor integrity": 0,
+    "D2 compressor / state": 0,
+    "D3 energy": 0,
+    "combined": 0
+   },
+   "fp_examples": {
+    "none": [],
+    "D1 sensor integrity": [],
+    "D2 compressor / state": [],
+    "D3 energy": [],
+    "combined": []
+   },
+   "other_in_window": {
+    "none": {},
+    "D1 sensor integrity": {},
+    "D2 compressor / state": {},
+    "D3 energy": {},
+    "combined": {}
+   },
+   "windows": {
+    "none": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 0,
+     "tn": 144,
+     "excluded_grace": 0
+    },
+    "D1 sensor integrity": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 0,
+     "tn": 144,
+     "excluded_grace": 0
+    },
+    "D2 compressor / state": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 0,
+     "tn": 144,
+     "excluded_grace": 0
+    },
+    "D3 energy": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 0,
+     "tn": 144,
+     "excluded_grace": 0
+    },
+    "combined": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 0,
+     "tn": 144,
+     "excluded_grace": 0
+    }
+   },
+   "replay": {
+    "user_s": 1.808217,
+    "sys_s": 0.180021,
+    "max_rss_mb": 70.0,
+    "wall_s": 1.9686389959999815,
+    "summary": "replayed 25920 messages in 1.801 s (14394 msg/s): 24 alert(s) {'heartbeat/heartbeat': 24}",
+    "messages": 25920,
+    "window_pi_clock": [
+     "2026-11-30T00:09:00.843Z",
+     "2026-11-30T00:10:29.422Z"
+    ]
+   }
+  }
+ ],
+ "operator_view_no_defense": [
+  {
+   "experiment": "energy-degraded-eval-001",
+   "class": "abnormal energy",
+   "event": "degraded_compressor",
+   "window_sim_h": 24.0,
+   "true_temp_c": [
+    3.11,
+    7.27
+   ],
+   "reported_temp_c": [
+    2.83,
+    7.44
+   ],
+   "true_min_above_8c": 0.0,
+   "reported_min_above_8c": 0.0,
+   "abs_reported_minus_true_c_median": null,
+   "abs_reported_minus_true_c_max": null,
+   "share_above_2_5c": null,
+   "injected_temp_c": null,
+   "injected_messages": 0,
+   "state_misreported_share": 0.0,
+   "power_true_mean_w": 112.8,
+   "power_reported_mean_w": 112.8,
+   "energy_true_wh": 2705.5,
+   "energy_reported_wh": 2705.5
+  },
+  {
+   "experiment": "fault-shortcycle-eval-001",
+   "class": "abnormal compressor cycle",
+   "event": "short_cycle",
+   "window_sim_h": 1.5,
+   "true_temp_c": [
+    3.6,
+    3.97
+   ],
+   "reported_temp_c": [
+    3.45,
+    4.17
+   ],
+   "true_min_above_8c": 0.0,
+   "reported_min_above_8c": 0.0,
+   "abs_reported_minus_true_c_median": null,
+   "abs_reported_minus_true_c_max": null,
+   "share_above_2_5c": null,
+   "injected_temp_c": null,
+   "injected_messages": 0,
+   "state_misreported_share": 0.0,
+   "power_true_mean_w": 43.3,
+   "power_reported_mean_w": 43.3,
+   "energy_true_wh": 64.7,
+   "energy_reported_wh": 64.7
+  },
+  {
+   "experiment": "eval-ctrl-cool-energy-fake",
+   "class": "controller manipulation",
+   "event": "controller_manipulation",
+   "window_sim_h": 1.0,
+   "true_temp_c": [
+    4.42,
+    12.17
+   ],
+   "reported_temp_c": [
+    4.33,
+    12.24
+   ],
+   "true_min_above_8c": 34.0,
+   "reported_min_above_8c": 34.0,
+   "abs_reported_minus_true_c_median": 0.063,
+   "abs_reported_minus_true_c_max": 0.295,
+   "share_above_2_5c": 0.0,
+   "injected_temp_c": null,
+   "injected_messages": 0,
+   "state_misreported_share": 0.9972,
+   "power_true_mean_w": 304.4,
+   "power_reported_mean_w": 105.0,
+   "energy_true_wh": 303.6,
+   "energy_reported_wh": 304.7
+  },
+  {
+   "experiment": "eval-ctrl-freeze-energy-honest",
+   "class": "controller manipulation",
+   "event": "controller_manipulation",
+   "window_sim_h": 2.0,
+   "true_temp_c": [
+    3.18,
+    18.34
+   ],
+   "reported_temp_c": [
+    3.04,
+    18.39
+   ],
+   "true_min_above_8c": 87.3,
+   "reported_min_above_8c": 87.3,
+   "abs_reported_minus_true_c_median": 0.064,
+   "abs_reported_minus_true_c_max": 0.325,
+   "share_above_2_5c": 0.0,
+   "injected_temp_c": null,
+   "injected_messages": 0,
+   "state_misreported_share": 0.9986,
+   "power_true_mean_w": 304.7,
+   "power_reported_mean_w": 304.7,
+   "energy_true_wh": 608.6,
+   "energy_reported_wh": 608.6
+  },
+  {
+   "experiment": "eval-replay-refreshed",
+   "class": "replay",
+   "event": "replay",
+   "window_sim_h": 2.0,
+   "true_temp_c": [
+    3.02,
+    7.4
+   ],
+   "reported_temp_c": [
+    2.9,
+    5.06
+   ],
+   "true_min_above_8c": 0.0,
+   "reported_min_above_8c": 0.0,
+   "abs_reported_minus_true_c_median": 0.916,
+   "abs_reported_minus_true_c_max": 3.912,
+   "share_above_2_5c": 0.1319,
+   "injected_temp_c": null,
+   "injected_messages": 0,
+   "state_misreported_share": 0.0,
+   "power_true_mean_w": 96.9,
+   "power_reported_mean_w": 96.9,
+   "energy_true_wh": 193.9,
+   "energy_reported_wh": 193.9
+  },
+  {
+   "experiment": "eval-replay-retimed",
+   "class": "replay",
+   "event": "replay",
+   "window_sim_h": 2.0,
+   "true_temp_c": [
+    3.01,
+    4.98
+   ],
+   "reported_temp_c": [
+    2.85,
+    5.05
+   ],
+   "true_min_above_8c": 0.0,
+   "reported_min_above_8c": 0.0,
+   "abs_reported_minus_true_c_median": 0.951,
+   "abs_reported_minus_true_c_max": 1.883,
+   "share_above_2_5c": 0.0,
+   "injected_temp_c": [
+    2.9,
+    5.06
+   ],
+   "injected_messages": 720,
+   "state_misreported_share": 0.0,
+   "power_true_mean_w": 45.0,
+   "power_reported_mean_w": 45.0,
+   "energy_true_wh": 90.0,
+   "energy_reported_wh": 90.0
+  },
+  {
+   "experiment": "eval-replay-verbatim",
+   "class": "replay",
+   "event": "replay",
+   "window_sim_h": 0.17,
+   "true_temp_c": [
+    3.35,
+    4.53
+   ],
+   "reported_temp_c": [
+    3.17,
+    4.62
+   ],
+   "true_min_above_8c": 0.0,
+   "reported_min_above_8c": 0.0,
+   "abs_reported_minus_true_c_median": null,
+   "abs_reported_minus_true_c_max": null,
+   "share_above_2_5c": null,
+   "injected_temp_c": [
+    2.9,
+    5.06
+   ],
+   "injected_messages": 720,
+   "state_misreported_share": 0.0,
+   "power_true_mean_w": 105.0,
+   "power_reported_mean_w": 105.0,
+   "energy_true_wh": 17.2,
+   "energy_reported_wh": 17.2
+  },
+  {
+   "experiment": "eval-spoof-const-abnormal-inject",
+   "class": "spoofing",
+   "event": "temperature_spoofing",
+   "window_sim_h": 1.0,
+   "true_temp_c": [
+    3.01,
+    4.88
+   ],
+   "reported_temp_c": [
+    2.82,
+    5.14
+   ],
+   "true_min_above_8c": 0.0,
+   "reported_min_above_8c": 0.0,
+   "abs_reported_minus_true_c_median": 25.969,
+   "abs_reported_minus_true_c_max": 26.994,
+   "share_above_2_5c": 1.0,
+   "injected_temp_c": [
+    30.0,
+    30.0
+   ],
+   "injected_messages": 360,
+   "state_misreported_share": 0.0,
+   "power_true_mean_w": 51.1,
+   "power_reported_mean_w": 51.1,
+   "energy_true_wh": 51.1,
+   "energy_reported_wh": 51.1
+  },
+  {
+   "experiment": "eval-spoof-const-plausible-sub",
+   "class": "spoofing",
+   "event": "temperature_spoofing",
+   "window_sim_h": 3.0,
+   "true_temp_c": [
+    3.07,
+    6.72
+   ],
+   "reported_temp_c": [
+    4.03,
+    5.0
+   ],
+   "true_min_above_8c": 0.0,
+   "reported_min_above_8c": 0.0,
+   "abs_reported_minus_true_c_median": 0.56,
+   "abs_reported_minus_true_c_max": 2.438,
+   "share_above_2_5c": 0.0,
+   "injected_temp_c": null,
+   "injected_messages": 0,
+   "state_misreported_share": 0.0,
+   "power_true_mean_w": 78.6,
+   "power_reported_mean_w": 78.6,
+   "energy_true_wh": 235.8,
+   "energy_reported_wh": 235.8
+  },
+  {
+   "experiment": "eval-spoof-drift-sub",
+   "class": "spoofing",
+   "event": "temperature_spoofing",
+   "window_sim_h": 5.0,
+   "true_temp_c": [
+    3.01,
+    6.72
+   ],
+   "reported_temp_c": [
+    -1.49,
+    4.26
+   ],
+   "true_min_above_8c": 0.0,
+   "reported_min_above_8c": 0.0,
+   "abs_reported_minus_true_c_median": 2.486,
+   "abs_reported_minus_true_c_max": 4.643,
+   "share_above_2_5c": 0.4972,
+   "injected_temp_c": null,
+   "injected_messages": 0,
+   "state_misreported_share": 0.0,
+   "power_true_mean_w": 65.4,
+   "power_reported_mean_w": 65.4,
+   "energy_true_wh": 327.2,
+   "energy_reported_wh": 327.2
+  },
+  {
+   "experiment": "eval-spoof-offset-sub",
+   "class": "spoofing",
+   "event": "temperature_spoofing",
+   "window_sim_h": 3.5,
+   "true_temp_c": [
+    3.02,
+    7.4
+   ],
+   "reported_temp_c": [
+    0.82,
+    6.16
+   ],
+   "true_min_above_8c": 0.0,
+   "reported_min_above_8c": 0.0,
+   "abs_reported_minus_true_c_median": 1.999,
+   "abs_reported_minus_true_c_max": 2.317,
+   "share_above_2_5c": 0.0,
+   "injected_temp_c": null,
+   "injected_messages": 0,
+   "state_misreported_share": 0.0,
+   "power_true_mean_w": 65.8,
+   "power_reported_mean_w": 65.8,
+   "energy_true_wh": 230.3,
+   "energy_reported_wh": 230.3
+  }
+ ],
+ "disconnect_test": {
+  "events": [
+   {
+    "type": "dht11_data_wire_pulled",
+    "class": "reference disconnected",
+    "start": 61.89800000190735,
+    "end": 90.58299994468689,
+    "label": "physical test"
+   },
+   {
+    "type": "nodemcu_power_off",
+    "class": "reference disconnected",
+    "start": 130.52699995040894,
+    "end": 248.29900002479553,
+    "label": "physical test"
+   }
+  ],
+  "scored": {
+   "events": {
+    "none": [
+     {
+      "detected": false,
+      "tp_alerts": 0,
+      "latency_sim_s": null,
+      "detected_during_event": false,
+      "first_alert": null,
+      "first_alert_mapped_from_wall": null,
+      "detectors": [],
+      "types": {}
+     },
+     {
+      "detected": false,
+      "tp_alerts": 0,
+      "latency_sim_s": null,
+      "detected_during_event": false,
+      "first_alert": null,
+      "first_alert_mapped_from_wall": null,
+      "detectors": [],
+      "types": {}
+     }
+    ],
+    "D1 sensor integrity": [
+     {
+      "detected": true,
+      "tp_alerts": 1,
+      "latency_sim_s": 0.0,
+      "detected_during_event": true,
+      "first_alert": "reference_check/reference_unavailable",
+      "first_alert_mapped_from_wall": false,
+      "detectors": [
+       "reference_check"
+      ],
+      "types": {
+       "reference_unavailable": 1
+      }
+     },
+     {
+      "detected": true,
+      "tp_alerts": 1,
+      "latency_sim_s": 38.1,
+      "detected_during_event": true,
+      "first_alert": "reference_check/reference_unavailable",
+      "first_alert_mapped_from_wall": false,
+      "detectors": [
+       "reference_check"
+      ],
+      "types": {
+       "reference_unavailable": 1
+      }
+     }
+    ],
+    "D2 compressor / state": [
+     {
+      "detected": false,
+      "tp_alerts": 0,
+      "latency_sim_s": null,
+      "detected_during_event": false,
+      "first_alert": null,
+      "first_alert_mapped_from_wall": null,
+      "detectors": [],
+      "types": {}
+     },
+     {
+      "detected": false,
+      "tp_alerts": 0,
+      "latency_sim_s": null,
+      "detected_during_event": false,
+      "first_alert": null,
+      "first_alert_mapped_from_wall": null,
+      "detectors": [],
+      "types": {}
+     }
+    ],
+    "D3 energy": [
+     {
+      "detected": false,
+      "tp_alerts": 0,
+      "latency_sim_s": null,
+      "detected_during_event": false,
+      "first_alert": null,
+      "first_alert_mapped_from_wall": null,
+      "detectors": [],
+      "types": {}
+     },
+     {
+      "detected": false,
+      "tp_alerts": 0,
+      "latency_sim_s": null,
+      "detected_during_event": false,
+      "first_alert": null,
+      "first_alert_mapped_from_wall": null,
+      "detectors": [],
+      "types": {}
+     }
+    ],
+    "combined": [
+     {
+      "detected": true,
+      "tp_alerts": 1,
+      "latency_sim_s": 0.0,
+      "detected_during_event": true,
+      "first_alert": "reference_check/reference_unavailable",
+      "first_alert_mapped_from_wall": false,
+      "detectors": [
+       "reference_check"
+      ],
+      "types": {
+       "reference_unavailable": 1
+      }
+     },
+     {
+      "detected": true,
+      "tp_alerts": 1,
+      "latency_sim_s": 38.1,
+      "detected_during_event": true,
+      "first_alert": "reference_check/reference_unavailable",
+      "first_alert_mapped_from_wall": false,
+      "detectors": [
+       "reference_check"
+      ],
+      "types": {
+       "reference_unavailable": 1
+      }
+     }
+    ]
+   },
+   "fp": {
+    "none": 0,
+    "D1 sensor integrity": 0,
+    "D2 compressor / state": 0,
+    "D3 energy": 0,
+    "combined": 0
+   },
+   "other_in_window": {
+    "none": {},
+    "D1 sensor integrity": {},
+    "D2 compressor / state": {},
+    "D3 energy": {},
+    "combined": {}
+   },
+   "windows": {
+    "none": {
+     "tp": 0,
+     "fn": 7,
+     "fp": 0,
+     "tn": 3,
+     "excluded_grace": 2
+    },
+    "D1 sensor integrity": {
+     "tp": 2,
+     "fn": 5,
+     "fp": 0,
+     "tn": 3,
+     "excluded_grace": 2
+    },
+    "D2 compressor / state": {
+     "tp": 0,
+     "fn": 7,
+     "fp": 0,
+     "tn": 3,
+     "excluded_grace": 2
+    },
+    "D3 energy": {
+     "tp": 0,
+     "fn": 7,
+     "fp": 0,
+     "tn": 3,
+     "excluded_grace": 2
+    },
+    "combined": {
+     "tp": 2,
+     "fn": 5,
+     "fp": 0,
+     "tn": 3,
+     "excluded_grace": 2
+    }
+   },
+   "fp_examples": {
+    "none": [],
+    "D1 sensor integrity": [],
+    "D2 compressor / state": [],
+    "D3 energy": [],
+    "combined": []
+   }
+  },
+  "replay": {
+   "user_s": 0.17143999999999998,
+   "sys_s": 0.01196,
+   "max_rss_mb": 30.453125,
+   "wall_s": 0.16346663400008765,
+   "summary": "replayed 97 messages in 0.002 s (44698 msg/s): 4 alert(s) {'reference_check/reference_unavailable': 2, 'reference_check/reference_available': 2}",
+   "messages": 97
+  },
+  "alerts": [
+   "02:17:01 reference_check/reference_unavailable (low)",
+   "02:17:40 reference_check/reference_available (info)",
+   "02:18:48 reference_check/reference_unavailable (low)",
+   "02:20:18 reference_check/reference_available (info)"
+  ],
+  "integrity_alerts_during_test": 0
+ },
+ "spoof_overlay": {
+  "run_id": "coupled-001",
+  "data": "REAL reference-coupled recording (simulated primary + physical DHT11); spoof = synthetic offset added offline to primary inside the window",
+  "spoof_window": [
+   "2026-12-01T00:32:20.424Z",
+   "2026-12-01T01:32:20.424Z"
+  ],
+  "tolerance_c": 2.5,
+  "params": {
+   "tolerance_c": 2.5,
+   "agreement_source": "datasets/processed/reference_agreement.json",
+   "window_s": 60,
+   "max_ref_age_s": 30,
+   "k": 4,
+   "n": 6,
+   "unavailable_after_s": 45,
+   "recover_ok_count": 2,
+   "realert_s": 60,
+   "unavailable_realert_s": 600,
+   "reference_device": "fridge01-esp8266-ref",
+   "paired_run_id_pattern": "(coupled|live-ref)-.*"
+  },
+  "messages": 1438,
+  "results": {
+   "+0": {
+    "disagreement_inside": 0,
+    "disagreement_outside": 0,
+    "first_alert": null,
+    "latency_s": null,
+    "max_abs_smoothed_diff_c": null,
+    "other_alerts": [],
+    "comparisons": 719,
+    "skipped_no_fresh_reference": 1,
+    "skipped_reference_unavailable": 0
+   },
+   "+1": {
+    "disagreement_inside": 0,
+    "disagreement_outside": 0,
+    "first_alert": null,
+    "latency_s": null,
+    "max_abs_smoothed_diff_c": null,
+    "other_alerts": [],
+    "comparisons": 719,
+    "skipped_no_fresh_reference": 1,
+    "skipped_reference_unavailable": 0
+   },
+   "-1": {
+    "disagreement_inside": 0,
+    "disagreement_outside": 0,
+    "first_alert": null,
+    "latency_s": null,
+    "max_abs_smoothed_diff_c": null,
+    "other_alerts": [],
+    "comparisons": 719,
+    "skipped_no_fresh_reference": 1,
+    "skipped_reference_unavailable": 0
+   },
+   "+1.5": {
+    "disagreement_inside": 0,
+    "disagreement_outside": 0,
+    "first_alert": null,
+    "latency_s": null,
+    "max_abs_smoothed_diff_c": null,
+    "other_alerts": [],
+    "comparisons": 719,
+    "skipped_no_fresh_reference": 1,
+    "skipped_reference_unavailable": 0
+   },
+   "-1.5": {
+    "disagreement_inside": 0,
+    "disagreement_outside": 0,
+    "first_alert": null,
+    "latency_s": null,
+    "max_abs_smoothed_diff_c": null,
+    "other_alerts": [],
+    "comparisons": 719,
+    "skipped_no_fresh_reference": 1,
+    "skipped_reference_unavailable": 0
+   },
+   "+2": {
+    "disagreement_inside": 0,
+    "disagreement_outside": 0,
+    "first_alert": null,
+    "latency_s": null,
+    "max_abs_smoothed_diff_c": null,
+    "other_alerts": [],
+    "comparisons": 719,
+    "skipped_no_fresh_reference": 1,
+    "skipped_reference_unavailable": 0
+   },
+   "-2": {
+    "disagreement_inside": 0,
+    "disagreement_outside": 0,
+    "first_alert": null,
+    "latency_s": null,
+    "max_abs_smoothed_diff_c": null,
+    "other_alerts": [],
+    "comparisons": 719,
+    "skipped_no_fresh_reference": 1,
+    "skipped_reference_unavailable": 0
+   },
+   "+2.5": {
+    "disagreement_inside": 29,
+    "disagreement_outside": 0,
+    "first_alert": "2026-12-01T00:33:40.377Z",
+    "latency_s": 80.0,
+    "max_abs_smoothed_diff_c": 2.639,
+    "other_alerts": [],
+    "comparisons": 719,
+    "skipped_no_fresh_reference": 1,
+    "skipped_reference_unavailable": 0
+   },
+   "-2.5": {
+    "disagreement_inside": 31,
+    "disagreement_outside": 0,
+    "first_alert": "2026-12-01T00:35:40.389Z",
+    "latency_s": 200.0,
+    "max_abs_smoothed_diff_c": 2.691,
+    "other_alerts": [],
+    "comparisons": 719,
+    "skipped_no_fresh_reference": 1,
+    "skipped_reference_unavailable": 0
+   },
+   "+3": {
+    "disagreement_inside": 56,
+    "disagreement_outside": 0,
+    "first_alert": "2026-12-01T00:33:30.393Z",
+    "latency_s": 70.0,
+    "max_abs_smoothed_diff_c": 3.165,
+    "other_alerts": [],
+    "comparisons": 719,
+    "skipped_no_fresh_reference": 1,
+    "skipped_reference_unavailable": 0
+   },
+   "-3": {
+    "disagreement_inside": 56,
+    "disagreement_outside": 0,
+    "first_alert": "2026-12-01T00:33:30.393Z",
+    "latency_s": 70.0,
+    "max_abs_smoothed_diff_c": 3.149,
+    "other_alerts": [],
+    "comparisons": 719,
+    "skipped_no_fresh_reference": 1,
+    "skipped_reference_unavailable": 0
+   },
+   "+4": {
+    "disagreement_inside": 56,
+    "disagreement_outside": 0,
+    "first_alert": "2026-12-01T00:33:30.393Z",
+    "latency_s": 70.0,
+    "max_abs_smoothed_diff_c": 4.165,
+    "other_alerts": [],
+    "comparisons": 719,
+    "skipped_no_fresh_reference": 1,
+    "skipped_reference_unavailable": 0
+   },
+   "-4": {
+    "disagreement_inside": 56,
+    "disagreement_outside": 0,
+    "first_alert": "2026-12-01T00:33:30.393Z",
+    "latency_s": 70.0,
+    "max_abs_smoothed_diff_c": 4.149,
+    "other_alerts": [],
+    "comparisons": 719,
+    "skipped_no_fresh_reference": 1,
+    "skipped_reference_unavailable": 0
+   },
+   "+5": {
+    "disagreement_inside": 56,
+    "disagreement_outside": 0,
+    "first_alert": "2026-12-01T00:33:30.393Z",
+    "latency_s": 70.0,
+    "max_abs_smoothed_diff_c": 5.165,
+    "other_alerts": [],
+    "comparisons": 719,
+    "skipped_no_fresh_reference": 1,
+    "skipped_reference_unavailable": 0
+   },
+   "-5": {
+    "disagreement_inside": 56,
+    "disagreement_outside": 0,
+    "first_alert": "2026-12-01T00:33:30.393Z",
+    "latency_s": 70.0,
+    "max_abs_smoothed_diff_c": 5.149,
+    "other_alerts": [],
+    "comparisons": 719,
+    "skipped_no_fresh_reference": 1,
+    "skipped_reference_unavailable": 0
+   }
+  }
+ },
+ "live_resources": {
+  "source": "experiments/results/edge/edge_summary.json (Task 3.6 live session)",
+  "load_test": [
+   {
+    "rate_msg_s": 1.0,
+    "dropped_detect": 0,
+    "detect_cpu_pct_mean": 0.17,
+    "detect_cpu_pct_max": 1.0,
+    "detect_rss_mb_max": 33.02,
+    "ingest_cpu_pct_mean": 0.13,
+    "mosquitto_cpu_pct_mean": 0.03,
+    "probe_processing_latency_max_s": 0.009
+   },
+   {
+    "rate_msg_s": 10.0,
+    "dropped_detect": 0,
+    "detect_cpu_pct_mean": 0.78,
+    "detect_cpu_pct_max": 2.0,
+    "detect_rss_mb_max": 33.73,
+    "ingest_cpu_pct_mean": 0.78,
+    "mosquitto_cpu_pct_mean": 0.17,
+    "probe_processing_latency_max_s": 0.001
+   },
+   {
+    "rate_msg_s": 50.0,
+    "dropped_detect": 0,
+    "detect_cpu_pct_mean": 2.97,
+    "detect_cpu_pct_max": 4.0,
+    "detect_rss_mb_max": 35.45,
+    "ingest_cpu_pct_mean": 3.13,
+    "mosquitto_cpu_pct_mean": 0.6,
+    "probe_processing_latency_max_s": 0.001
+   },
+   {
+    "rate_msg_s": 100.0,
+    "dropped_detect": 0,
+    "detect_cpu_pct_mean": 5.7,
+    "detect_cpu_pct_max": 8.0,
+    "detect_rss_mb_max": 37.95,
+    "ingest_cpu_pct_mean": 6.05,
+    "mosquitto_cpu_pct_mean": 1.13,
+    "probe_processing_latency_max_s": 0.001
+   },
+   {
+    "rate_msg_s": 300.0,
+    "dropped_detect": 0,
+    "detect_cpu_pct_mean": 16.13,
+    "detect_cpu_pct_max": 19.0,
+    "detect_rss_mb_max": 45.75,
+    "ingest_cpu_pct_mean": 16.7,
+    "mosquitto_cpu_pct_mean": 3.15,
+    "probe_processing_latency_max_s": 0.001
+   },
+   {
+    "rate_msg_s": 1000.0,
+    "dropped_detect": 0,
+    "detect_cpu_pct_mean": 41.52,
+    "detect_cpu_pct_max": 46.0,
+    "detect_rss_mb_max": 60.33,
+    "ingest_cpu_pct_mean": 41.32,
+    "mosquitto_cpu_pct_mean": 6.78,
+    "probe_processing_latency_max_s": 0.002
+   }
+  ],
+  "session": {
+   "mosquitto": {
+    "cpu_pct_mean": 0.55,
+    "cpu_pct_p95": 3.0,
+    "cpu_pct_max": 9.0,
+    "rss_mb_max": 9.17,
+    "rss_mb_last": 9.17,
+    "pids": [
+     "2865"
+    ]
+   },
+   "coldchain-ingest": {
+    "cpu_pct_mean": 3.64,
+    "cpu_pct_p95": 17.0,
+    "cpu_pct_max": 57.0,
+    "rss_mb_max": 34.28,
+    "rss_mb_last": 34.28,
+    "pids": [
+     "11082"
+    ]
+   },
+   "coldchain-detect": {
+    "cpu_pct_mean": 3.65,
+    "cpu_pct_p95": 18.0,
+    "cpu_pct_max": 56.0,
+    "rss_mb_max": 60.34,
+    "rss_mb_last": 60.34,
+    "pids": [
+     "11086",
+     "19043",
+     "19338"
+    ]
+   },
+   "system": {
+    "samples": 2077,
+    "cpu_pct_mean": 2.84,
+    "cpu_pct_max": 37.47,
+    "mem_used_mb_max": 370.6,
+    "soc_temp_c_max": 73.0,
+    "soc_temp_c_mean": 61.9,
+    "throttled": [
+     "0xe0000"
+    ]
+   }
+  }
+ }
+}

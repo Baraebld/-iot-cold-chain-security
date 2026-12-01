@@ -1,0 +1,43 @@
+# IoT Cold-Chain Security - Pi lab dashboard (Task 3.8)
+# Source: raspberry_pi/services/coldchain-dashboard.service -> /etc/systemd/system/ (install_dashboard.sh replaces
+# @USER@ / @HOME@). Read-only web view of ~/coldchain/data/coldchain.db on http://192.168.50.10:8080/ (lab link only,
+# login required). Like coldchain-detect it is isolated: no dependency on mosquitto / ingest / detect, low priority,
+# capped CPU and memory, killed first under memory pressure. Stopping or crashing it changes nothing in the pipeline.
+[Unit]
+Description=Cold-chain lab dashboard (read-only, lab link only)
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=@USER@
+Group=@USER@
+WorkingDirectory=@HOME@/coldchain/app
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+# binds ONLY to the lab address; the server itself also refuses any address outside 192.168.50.0/24
+ExecStart=@HOME@/coldchain/venv/bin/python -m dashboard.server --host 192.168.50.10 --port 8080 --db @HOME@/coldchain/data/coldchain.db --auth-env @HOME@/coldchain/config/dashboard.env
+# eth0's static address may come up after network-online at boot: retry until the bind succeeds
+Restart=always
+RestartSec=5
+TimeoutStopSec=10
+Nice=15
+CPUQuota=50%
+MemoryMax=256M
+OOMScoreAdjust=700
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+# SQLite opens the DB read-only (mode=ro) but a WAL reader still maps the -shm file of the data directory
+ReadWritePaths=@HOME@/coldchain/data
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_INET AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

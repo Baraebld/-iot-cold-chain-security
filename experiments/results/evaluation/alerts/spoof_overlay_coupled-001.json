@@ -1,0 +1,191 @@
+{
+  "run_id": "coupled-001",
+  "data": "REAL reference-coupled recording (simulated primary + physical DHT11); spoof = synthetic offset added offline to primary inside the window",
+  "spoof_window": [
+    "2026-12-01T00:32:20.424Z",
+    "2026-12-01T01:32:20.424Z"
+  ],
+  "tolerance_c": 2.5,
+  "params": {
+    "tolerance_c": 2.5,
+    "agreement_source": "datasets/processed/reference_agreement.json",
+    "window_s": 60,
+    "max_ref_age_s": 30,
+    "k": 4,
+    "n": 6,
+    "unavailable_after_s": 45,
+    "recover_ok_count": 2,
+    "realert_s": 60,
+    "unavailable_realert_s": 600,
+    "reference_device": "fridge01-esp8266-ref",
+    "paired_run_id_pattern": "(coupled|live-ref)-.*"
+  },
+  "messages": 1438,
+  "results": {
+    "+0": {
+      "disagreement_inside": 0,
+      "disagreement_outside": 0,
+      "first_alert": null,
+      "latency_s": null,
+      "max_abs_smoothed_diff_c": null,
+      "other_alerts": [],
+      "comparisons": 719,
+      "skipped_no_fresh_reference": 1,
+      "skipped_reference_unavailable": 0
+    },
+    "+1": {
+      "disagreement_inside": 0,
+      "disagreement_outside": 0,
+      "first_alert": null,
+      "latency_s": null,
+      "max_abs_smoothed_diff_c": null,
+      "other_alerts": [],
+      "comparisons": 719,
+      "skipped_no_fresh_reference": 1,
+      "skipped_reference_unavailable": 0
+    },
+    "-1": {
+      "disagreement_inside": 0,
+      "disagreement_outside": 0,
+      "first_alert": null,
+      "latency_s": null,
+      "max_abs_smoothed_diff_c": null,
+      "other_alerts": [],
+      "comparisons": 719,
+      "skipped_no_fresh_reference": 1,
+      "skipped_reference_unavailable": 0
+    },
+    "+1.5": {
+      "disagreement_inside": 0,
+      "disagreement_outside": 0,
+      "first_alert": null,
+      "latency_s": null,
+      "max_abs_smoothed_diff_c": null,
+      "other_alerts": [],
+      "comparisons": 719,
+      "skipped_no_fresh_reference": 1,
+      "skipped_reference_unavailable": 0
+    },
+    "-1.5": {
+      "disagreement_inside": 0,
+      "disagreement_outside": 0,
+      "first_alert": null,
+      "latency_s": null,
+      "max_abs_smoothed_diff_c": null,
+      "other_alerts": [],
+      "comparisons": 719,
+      "skipped_no_fresh_reference": 1,
+      "skipped_reference_unavailable": 0
+    },
+    "+2": {
+      "disagreement_inside": 0,
+      "disagreement_outside": 0,
+      "first_alert": null,
+      "latency_s": null,
+      "max_abs_smoothed_diff_c": null,
+      "other_alerts": [],
+      "comparisons": 719,
+      "skipped_no_fresh_reference": 1,
+      "skipped_reference_unavailable": 0
+    },
+    "-2": {
+      "disagreement_inside": 0,
+      "disagreement_outside": 0,
+      "first_alert": null,
+      "latency_s": null,
+      "max_abs_smoothed_diff_c": null,
+      "other_alerts": [],
+      "comparisons": 719,
+      "skipped_no_fresh_reference": 1,
+      "skipped_reference_unavailable": 0
+    },
+    "+2.5": {
+      "disagreement_inside": 29,
+      "disagreement_outside": 0,
+      "first_alert": "2026-12-01T00:33:40.377Z",
+      "latency_s": 80.0,
+      "max_abs_smoothed_diff_c": 2.639,
+      "other_alerts": [],
+      "comparisons": 719,
+      "skipped_no_fresh_reference": 1,
+      "skipped_reference_unavailable": 0
+    },
+    "-2.5": {
+      "disagreement_inside": 31,
+      "disagreement_outside": 0,
+      "first_alert": "2026-12-01T00:35:40.389Z",
+      "latency_s": 200.0,
+      "max_abs_smoothed_diff_c": 2.691,
+      "other_alerts": [],
+      "comparisons": 719,
+      "skipped_no_fresh_reference": 1,
+      "skipped_reference_unavailable": 0
+    },
+    "+3": {
+      "disagreement_inside": 56,
+      "disagreement_outside": 0,
+      "first_alert": "2026-12-01T00:33:30.393Z",
+      "latency_s": 70.0,
+      "max_abs_smoothed_diff_c": 3.165,
+      "other_alerts": [],
+      "comparisons": 719,
+      "skipped_no_fresh_reference": 1,
+      "skipped_reference_unavailable": 0
+    },
+    "-3": {
+      "disagreement_inside": 56,
+      "disagreement_outside": 0,
+      "first_alert": "2026-12-01T00:33:30.393Z",
+      "latency_s": 70.0,
+      "max_abs_smoothed_diff_c": 3.149,
+      "other_alerts": [],
+      "comparisons": 719,
+      "skipped_no_fresh_reference": 1,
+      "skipped_reference_unavailable": 0
+    },
+    "+4": {
+      "disagreement_inside": 56,
+      "disagreement_outside": 0,
+      "first_alert": "2026-12-01T00:33:30.393Z",
+      "latency_s": 70.0,
+      "max_abs_smoothed_diff_c": 4.165,
+      "other_alerts": [],
+      "comparisons": 719,
+      "skipped_no_fresh_reference": 1,
+      "skipped_reference_unavailable": 0
+    },
+    "-4": {
+      "disagreement_inside": 56,
+      "disagreement_outside": 0,
+      "first_alert": "2026-12-01T00:33:30.393Z",
+      "latency_s": 70.0,
+      "max_abs_smoothed_diff_c": 4.149,
+      "other_alerts": [],
+      "comparisons": 719,
+      "skipped_no_fresh_reference": 1,
+      "skipped_reference_unavailable": 0
+    },
+    "+5": {
+      "disagreement_inside": 56,
+      "disagreement_outside": 0,
+      "first_alert": "2026-12-01T00:33:30.393Z",
+      "latency_s": 70.0,
+      "max_abs_smoothed_diff_c": 5.165,
+      "other_alerts": [],
+      "comparisons": 719,
+      "skipped_no_fresh_reference": 1,
+      "skipped_reference_unavailable": 0
+    },
+    "-5": {
+      "disagreement_inside": 56,
+      "disagreement_outside": 0,
+      "first_alert": "2026-12-01T00:33:30.393Z",
+      "latency_s": 70.0,
+      "max_abs_smoothed_diff_c": 5.149,
+      "other_alerts": [],
+      "comparisons": 719,
+      "skipped_no_fresh_reference": 1,
+      "skipped_reference_unavailable": 0
+    }
+  }
+}

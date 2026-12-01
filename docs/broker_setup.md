@@ -107,6 +107,8 @@ The Wi-Fi listener can bind even before the hotspot is up (`net.ipv4.ip_nonlocal
 ## Test results (2026-11-29, before and after a reboot)
 
 `raspberry_pi/broker/test_broker_acl.sh` on the Pi, against 192.168.50.10: **17 passed, 0 failed**.
+These tests ran before the hardware change: P5/N6/N7 used the planned `esp32` account. Since Task 3.2 that
+account is deleted and the same tests use `esp8266` (see above).
 
 | ID | Test | Result |
 |---|---|---|

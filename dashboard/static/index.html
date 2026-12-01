@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cold-chain edge dashboard</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Cold-chain edge dashboard</h1>
+    <p class="muted">fridge01 · Raspberry Pi 5 edge gateway · times are Pi receive time (UTC)</p>
+  </div>
+  <form method="post" action="/logout"><button type="submit" class="ghost">Log out</button></form>
+</header>
+
+<p class="notice">Refrigerator values (primary temperature, compressor / defrost, power, energy) are
+  <b>SIMULATED</b> by the PC. The reference temperature and humidity are <b>PHYSICAL</b> measurements from the
+  ESP8266 NodeMCU + DHT11 (accuracy ±2 °C, ±5 %RH).</p>
+
+<section class="badges" id="badges" aria-label="status"></section>
+
+<section class="controls" aria-label="filters">
+  <label>Run / experiment
+    <select id="run"><option value="">Live (all runs)</option></select>
+  </label>
+  <label id="minutes-wrap">Window
+    <select id="minutes">
+      <option value="10">10 min</option><option value="30" selected>30 min</option>
+      <option value="60">1 h</option><option value="180">3 h</option><option value="720">12 h</option>
+    </select>
+  </label>
+  <label class="check"><input type="checkbox" id="auto" checked> auto-refresh (5 s)</label>
+  <span class="muted" id="window-info"></span>
+</section>
+
+<section class="grid">
+  <article class="card wide">
+    <h2>Temperature</h2>
+    <div class="legend" id="legend-temp"></div>
+    <div class="chart" id="chart-temp"></div>
+    <p class="foot muted">Separate series, never merged. Ticks under the axis = security alerts in this window.</p>
+  </article>
+  <article class="card">
+    <h2>Humidity — ESP8266 + DHT11 (physical, ±5 %RH)</h2>
+    <div class="chart small" id="chart-hum"></div>
+  </article>
+  <article class="card">
+    <h2>Controller state (reported, simulated)</h2>
+    <div class="chart small" id="chart-ctrl"></div>
+  </article>
+  <article class="card">
+    <h2>Power [W] (reported, simulated)</h2>
+    <div class="chart small" id="chart-power"></div>
+  </article>
+  <article class="card">
+    <h2>Cumulative energy [Wh] (reported, simulated)</h2>
+    <div class="chart small" id="chart-energy"></div>
+  </article>
+</section>
+
+<section class="grid">
+  <article class="card wide">
+    <h2>Live alerts</h2>
+    <p class="muted foot">Newest security alerts (heartbeats and status messages hidden). New ones are highlighted.</p>
+    <ol class="feed" id="feed"></ol>
+  </article>
+  <article class="card wide">
+    <h2>Alert history</h2>
+    <div class="controls inner">
+      <label>Run / experiment <input id="f-run" list="dl-run" placeholder="any"></label>
+      <datalist id="dl-run"></datalist>
+      <label>Detector <select id="f-detector"><option value="">any</option></select></label>
+      <label>Type <select id="f-type"><option value="">any</option></select></label>
+      <label>Severity <select id="f-severity"><option value="">any</option></select></label>
+      <label class="check"><input type="checkbox" id="f-all"> include status messages</label>
+    </div>
+    <div class="table-wrap">
+      <table id="history">
+        <thead><tr><th>Pi time (UTC)</th><th>Run</th><th>Experiment</th><th>Sim time</th><th>Detector</th>
+          <th>Type</th><th>Severity</th><th>Reason</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="pager"><button id="prev" class="ghost">◀ newer</button><span id="page-info" class="muted"></span>
+      <button id="next" class="ghost">older ▶</button></div>
+  </article>
+</section>
+
+<div class="tooltip" id="tooltip" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -55,7 +55,7 @@ Consequences:
 * In Task 0.2 the Mosquitto listener binds to **192.168.50.10 and 127.0.0.1 only**.
   The firewall must allow MQTT only from 192.168.50.0/24, **not** 192.168.137.0/24.
 * If the PC's internet is down, or ICS is off, the Pi has no internet. The lab link still works.
-* Part 3 frees wlan0 for the ESP32 hotspot without losing the Pi's internet. That's a side benefit.
+* Part 3 frees wlan0 for the ESP8266 hotspot without losing the Pi's internet. That's a side benefit.
 
 ## Why native Windows Python (not WSL2)
 

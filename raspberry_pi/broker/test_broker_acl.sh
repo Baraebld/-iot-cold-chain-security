@@ -36,16 +36,20 @@ expect_delivery() {
 #   - publish denied: PUB_USER lacks write (MQTT v5 PUBACK shows "Not authorized")
 #   - read denied:    SUB_USER lacks read. Mosquitto 2.0 ACCEPTS the SUBSCRIBE but never
 #                     delivers messages the user may not read, so the test is on delivery.
+#   Only the test's OWN message (unique nonce) counts: legitimate devices keep publishing on the same topics (since
+#   Task 3.2 the ESP8266 sends on sensors/reference every 10 s), and their messages are not a failure of a
+#   publish-denied test. A read leak is still caught, because the test's own message would then arrive as well.
 expect_no_delivery() {
-  local name=$1 pu=$2 su=$3 topic=$4 filter=${5:-$4} out pubout
+  local name=$1 pu=$2 su=$3 topic=$4 filter=${5:-$4} out pubout nonce
+  nonce="acl-test-$(date +%s%N)-$RANDOM"
   out=$(mktemp)
-  mosquitto_sub -h "$HOST" -p $PORT -u "$su" -P "$(pw "$su")" -i "t-sub-$su" -t "$filter" -C 1 -W 3 >"$out" 2>&1 &
+  mosquitto_sub -h "$HOST" -p $PORT -u "$su" -P "$(pw "$su")" -i "t-sub-$su" -t "$filter" -W 3 >"$out" 2>&1 &
   local spid=$!; sleep 0.7
-  pubout=$(mosquitto_pub -V 5 -h "$HOST" -p $PORT -u "$pu" -P "$(pw "$pu")" -i "t-pub-$pu" -q 1 -t "$topic" -m "{\"test\":\"$name\"}" 2>&1)
+  pubout=$(mosquitto_pub -V 5 -h "$HOST" -p $PORT -u "$pu" -P "$(pw "$pu")" -i "t-pub-$pu" -q 1 -t "$topic" -m "{\"test\":\"$name\",\"nonce\":\"$nonce\"}" 2>&1)
   wait $spid
-  if [ ! -s "$out" ] || grep -q "Timed out" "$out"; then
-    ok "$name  [publisher saw: ${pubout:-<nothing>}]"
-  else bad "$name" "subscriber received: $(cat "$out")"; fi
+  if ! grep -qF "$nonce" "$out"; then
+    ok "$name  [publisher saw: ${pubout:-<nothing>}; other messages seen: $(grep -vc "Timed out" "$out")]"
+  else bad "$name" "subscriber received the test message: $(grep -F "$nonce" "$out")"; fi
   rm -f "$out"
 }
 

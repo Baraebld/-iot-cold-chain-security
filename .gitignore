@@ -2,7 +2,6 @@
 shared/config/secrets.env
 *.env
 !*.env.example
-esp32/**/secrets.h
 .claude/settings.local.json
 
 # --- Python ---
@@ -27,9 +26,6 @@ experiments/results/repro/
 datasets/**/published_messages.jsonl
 *.db
 *.sqlite
-
-# --- ESP32 / PlatformIO ---
-esp32/**/.pio/
 
 # --- OS / editors ---
 .DS_Store

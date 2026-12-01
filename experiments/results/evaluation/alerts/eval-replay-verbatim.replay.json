@@ -1,0 +1,8 @@
+{
+ "user_s": 0.8878959999999999,
+ "sys_s": 0.175979,
+ "max_rss_mb": 47.5,
+ "wall_s": 1.044111298999951,
+ "summary": "replayed 10440 messages in 0.880 s (11863 msg/s): 12 alert(s) {'heartbeat/heartbeat': 11, 'timestamp_check/stale_timestamp': 1}",
+ "messages": 10440
+}

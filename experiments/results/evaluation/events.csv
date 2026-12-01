@@ -1,0 +1,66 @@
+experiment,class,event,start_sim_s,end_sim_s,defense,detected,tp_alerts,latency_sim_s,detected_during_event,first_alert,first_alert_mapped_from_wall,detectors,types
+energy-degraded-eval-001,abnormal energy,degraded_compressor,21600.0,108000.0,none,False,0,,False,,,[],{}
+energy-degraded-eval-001,abnormal energy,degraded_compressor,21600.0,108000.0,D1 sensor integrity,False,0,,False,,,[],{}
+energy-degraded-eval-001,abnormal energy,degraded_compressor,21600.0,108000.0,D2 compressor / state,True,14,4980.0,True,cycle_monitor/cycle_anomaly,False,"[""cycle_monitor""]","{""cycle_anomaly"": 14}"
+energy-degraded-eval-001,abnormal energy,degraded_compressor,21600.0,108000.0,D3 energy,True,36,4360.0,True,energy_monitor/continuous_consumption,False,"[""energy_monitor""]","{""continuous_consumption"": 8, ""energy_accumulation"": 28}"
+energy-degraded-eval-001,abnormal energy,degraded_compressor,21600.0,108000.0,combined,True,50,4360.0,True,energy_monitor/continuous_consumption,False,"[""cycle_monitor"", ""energy_monitor""]","{""continuous_consumption"": 8, ""cycle_anomaly"": 14, ""energy_accumulation"": 28}"
+fault-shortcycle-eval-001,abnormal compressor cycle,short_cycle,12600.0,18000.0,none,False,0,,False,,,[],{}
+fault-shortcycle-eval-001,abnormal compressor cycle,short_cycle,12600.0,18000.0,D1 sensor integrity,False,0,,False,,,[],{}
+fault-shortcycle-eval-001,abnormal compressor cycle,short_cycle,12600.0,18000.0,D2 compressor / state,True,7,10.0,True,cycle_monitor/cycle_anomaly,False,"[""cycle_monitor""]","{""cycle_anomaly"": 7}"
+fault-shortcycle-eval-001,abnormal compressor cycle,short_cycle,12600.0,18000.0,D3 energy,False,0,,False,,,[],{}
+fault-shortcycle-eval-001,abnormal compressor cycle,short_cycle,12600.0,18000.0,combined,True,7,10.0,True,cycle_monitor/cycle_anomaly,False,"[""cycle_monitor""]","{""cycle_anomaly"": 7}"
+eval-ctrl-cool-energy-fake,controller manipulation,controller_manipulation,16200.0,19800.0,none,False,0,,False,,,[],{}
+eval-ctrl-cool-energy-fake,controller manipulation,controller_manipulation,16200.0,19800.0,D1 sensor integrity,False,0,,False,,,[],{}
+eval-ctrl-cool-energy-fake,controller manipulation,controller_manipulation,16200.0,19800.0,D2 compressor / state,True,3,380.0,True,state_consistency/state_consistency,False,"[""cycle_monitor"", ""state_consistency""]","{""state_consistency"": 2, ""cycle_anomaly"": 1}"
+eval-ctrl-cool-energy-fake,controller manipulation,controller_manipulation,16200.0,19800.0,D3 energy,True,7,3600.0,True,energy_monitor/energy_telemetry_invalid,False,"[""energy_monitor""]","{""energy_telemetry_invalid"": 1, ""high_consumption"": 1, ""continuous_consumption"": 2, ""energy_accumulation"": 3}"
+eval-ctrl-cool-energy-fake,controller manipulation,controller_manipulation,16200.0,19800.0,combined,True,10,380.0,True,state_consistency/state_consistency,False,"[""cycle_monitor"", ""energy_monitor"", ""state_consistency""]","{""state_consistency"": 2, ""energy_telemetry_invalid"": 1, ""high_consumption"": 1, ""cycle_anomaly"": 1, ""continuous_consumption"": 2, ""energy_accumulation"": 3}"
+eval-ctrl-freeze-energy-honest,controller manipulation,controller_manipulation,4500.0,11700.0,none,False,0,,False,,,[],{}
+eval-ctrl-freeze-energy-honest,controller manipulation,controller_manipulation,4500.0,11700.0,D1 sensor integrity,False,0,,False,,,[],{}
+eval-ctrl-freeze-energy-honest,controller manipulation,controller_manipulation,4500.0,11700.0,D2 compressor / state,True,10,10.0,True,state_consistency/state_consistency,False,"[""cycle_monitor"", ""state_consistency""]","{""state_consistency"": 6, ""cycle_anomaly"": 4}"
+eval-ctrl-freeze-energy-honest,controller manipulation,controller_manipulation,4500.0,11700.0,D3 energy,True,10,10.0,True,energy_monitor/power_state_mismatch,False,"[""energy_monitor""]","{""power_state_mismatch"": 2, ""high_consumption"": 2, ""continuous_consumption"": 3, ""energy_accumulation"": 3}"
+eval-ctrl-freeze-energy-honest,controller manipulation,controller_manipulation,4500.0,11700.0,combined,True,20,10.0,True,state_consistency/state_consistency,False,"[""cycle_monitor"", ""energy_monitor"", ""state_consistency""]","{""state_consistency"": 6, ""power_state_mismatch"": 2, ""high_consumption"": 2, ""cycle_anomaly"": 4, ""continuous_consumption"": 3, ""energy_accumulation"": 3}"
+eval-replay-refreshed,replay,replay,18000.0,25200.0,none,False,0,,False,,,[],{}
+eval-replay-refreshed,replay,replay,18000.0,25200.0,D1 sensor integrity,False,0,,False,,,[],{}
+eval-replay-refreshed,replay,replay,18000.0,25200.0,D2 compressor / state,True,4,190.0,True,state_consistency/state_consistency,False,"[""state_consistency""]","{""state_consistency"": 4}"
+eval-replay-refreshed,replay,replay,18000.0,25200.0,D3 energy,False,0,,False,,,[],{}
+eval-replay-refreshed,replay,replay,18000.0,25200.0,combined,True,4,190.0,True,state_consistency/state_consistency,False,"[""state_consistency""]","{""state_consistency"": 4}"
+eval-replay-retimed,replay,replay,10800.0,18000.0,none,False,0,,False,,,[],{}
+eval-replay-retimed,replay,replay,10800.0,18000.0,D1 sensor integrity,True,2,0.0,True,timestamp_check/stale_timestamp,True,"[""duplicate_check"", ""timestamp_check""]","{""stale_timestamp"": 1, ""replay_segment"": 1}"
+eval-replay-retimed,replay,replay,10800.0,18000.0,D2 compressor / state,False,0,,False,,,[],{}
+eval-replay-retimed,replay,replay,10800.0,18000.0,D3 energy,False,0,,False,,,[],{}
+eval-replay-retimed,replay,replay,10800.0,18000.0,combined,True,2,0.0,True,timestamp_check/stale_timestamp,True,"[""duplicate_check"", ""timestamp_check""]","{""stale_timestamp"": 1, ""replay_segment"": 1}"
+eval-replay-verbatim,replay,replay,14400.0,15000.0,none,False,0,,False,,,[],{}
+eval-replay-verbatim,replay,replay,14400.0,15000.0,D1 sensor integrity,True,1,30.5,True,timestamp_check/stale_timestamp,True,"[""timestamp_check""]","{""stale_timestamp"": 1}"
+eval-replay-verbatim,replay,replay,14400.0,15000.0,D2 compressor / state,False,0,,False,,,[],{}
+eval-replay-verbatim,replay,replay,14400.0,15000.0,D3 energy,False,0,,False,,,[],{}
+eval-replay-verbatim,replay,replay,14400.0,15000.0,combined,True,1,30.5,True,timestamp_check/stale_timestamp,True,"[""timestamp_check""]","{""stale_timestamp"": 1}"
+eval-spoof-const-abnormal-inject,spoofing,temperature_spoofing,3600.0,7200.0,none,False,0,,False,,,[],{}
+eval-spoof-const-abnormal-inject,spoofing,temperature_spoofing,3600.0,7200.0,D1 sensor integrity,True,1,0.0,True,sequence_check/sequence_anomaly,False,"[""sequence_check""]","{""sequence_anomaly"": 1}"
+eval-spoof-const-abnormal-inject,spoofing,temperature_spoofing,3600.0,7200.0,D2 compressor / state,True,3,220.0,True,state_consistency/state_consistency,False,"[""state_consistency""]","{""state_consistency"": 3}"
+eval-spoof-const-abnormal-inject,spoofing,temperature_spoofing,3600.0,7200.0,D3 energy,False,0,,False,,,[],{}
+eval-spoof-const-abnormal-inject,spoofing,temperature_spoofing,3600.0,7200.0,combined,True,4,0.0,True,sequence_check/sequence_anomaly,False,"[""sequence_check"", ""state_consistency""]","{""sequence_anomaly"": 1, ""state_consistency"": 3}"
+eval-spoof-const-plausible-sub,spoofing,temperature_spoofing,19800.0,30600.0,none,False,0,,False,,,[],{}
+eval-spoof-const-plausible-sub,spoofing,temperature_spoofing,19800.0,30600.0,D1 sensor integrity,False,0,,False,,,[],{}
+eval-spoof-const-plausible-sub,spoofing,temperature_spoofing,19800.0,30600.0,D2 compressor / state,True,3,110.0,True,state_consistency/state_consistency,False,"[""state_consistency""]","{""state_consistency"": 3}"
+eval-spoof-const-plausible-sub,spoofing,temperature_spoofing,19800.0,30600.0,D3 energy,False,0,,False,,,[],{}
+eval-spoof-const-plausible-sub,spoofing,temperature_spoofing,19800.0,30600.0,combined,True,3,110.0,True,state_consistency/state_consistency,False,"[""state_consistency""]","{""state_consistency"": 3}"
+eval-spoof-drift-sub,spoofing,temperature_spoofing,7200.0,25200.0,none,False,0,,False,,,[],{}
+eval-spoof-drift-sub,spoofing,temperature_spoofing,7200.0,25200.0,D1 sensor integrity,False,0,,False,,,[],{}
+eval-spoof-drift-sub,spoofing,temperature_spoofing,7200.0,25200.0,D2 compressor / state,True,1,18010.0,False,state_consistency/state_consistency,False,"[""state_consistency""]","{""state_consistency"": 1}"
+eval-spoof-drift-sub,spoofing,temperature_spoofing,7200.0,25200.0,D3 energy,False,0,,False,,,[],{}
+eval-spoof-drift-sub,spoofing,temperature_spoofing,7200.0,25200.0,combined,True,1,18010.0,False,state_consistency/state_consistency,False,"[""state_consistency""]","{""state_consistency"": 1}"
+eval-spoof-offset-sub,spoofing,temperature_spoofing,10800.0,23400.0,none,False,0,,False,,,[],{}
+eval-spoof-offset-sub,spoofing,temperature_spoofing,10800.0,23400.0,D1 sensor integrity,False,0,,False,,,[],{}
+eval-spoof-offset-sub,spoofing,temperature_spoofing,10800.0,23400.0,D2 compressor / state,True,3,40.0,True,state_consistency/state_consistency,False,"[""state_consistency""]","{""state_consistency"": 3}"
+eval-spoof-offset-sub,spoofing,temperature_spoofing,10800.0,23400.0,D3 energy,False,0,,False,,,[],{}
+eval-spoof-offset-sub,spoofing,temperature_spoofing,10800.0,23400.0,combined,True,3,40.0,True,state_consistency/state_consistency,False,"[""state_consistency""]","{""state_consistency"": 3}"
+disconnect-test,reference disconnected,dht11_data_wire_pulled,61.89800000190735,90.58299994468689,none,False,0,,False,,,[],{}
+disconnect-test,reference disconnected,nodemcu_power_off,130.52699995040894,248.29900002479553,none,False,0,,False,,,[],{}
+disconnect-test,reference disconnected,dht11_data_wire_pulled,61.89800000190735,90.58299994468689,D1 sensor integrity,True,1,0.0,True,reference_check/reference_unavailable,False,"[""reference_check""]","{""reference_unavailable"": 1}"
+disconnect-test,reference disconnected,nodemcu_power_off,130.52699995040894,248.29900002479553,D1 sensor integrity,True,1,38.1,True,reference_check/reference_unavailable,False,"[""reference_check""]","{""reference_unavailable"": 1}"
+disconnect-test,reference disconnected,dht11_data_wire_pulled,61.89800000190735,90.58299994468689,D2 compressor / state,False,0,,False,,,[],{}
+disconnect-test,reference disconnected,nodemcu_power_off,130.52699995040894,248.29900002479553,D2 compressor / state,False,0,,False,,,[],{}
+disconnect-test,reference disconnected,dht11_data_wire_pulled,61.89800000190735,90.58299994468689,D3 energy,False,0,,False,,,[],{}
+disconnect-test,reference disconnected,nodemcu_power_off,130.52699995040894,248.29900002479553,D3 energy,False,0,,False,,,[],{}
+disconnect-test,reference disconnected,dht11_data_wire_pulled,61.89800000190735,90.58299994468689,combined,True,1,0.0,True,reference_check/reference_unavailable,False,"[""reference_check""]","{""reference_unavailable"": 1}"
+disconnect-test,reference disconnected,nodemcu_power_off,130.52699995040894,248.29900002479553,combined,True,1,38.1,True,reference_check/reference_unavailable,False,"[""reference_check""]","{""reference_unavailable"": 1}"

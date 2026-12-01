@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login · Cold-chain edge dashboard</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="login">
+<main class="login-box">
+  <h1>Cold-chain edge dashboard</h1>
+  <p class="muted">Raspberry Pi 5 edge gateway · lab network only</p>
+  <form method="post" action="/login" autocomplete="off">
+    <label>User <input name="username" required autofocus></label>
+    <label>Password <input name="password" type="password" required></label>
+    <button type="submit">Log in</button>
+  </form>
+  <p id="err" class="err" hidden></p>
+</main>
+<script src="/static/login.js"></script>
+</body>
+</html>

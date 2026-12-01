@@ -27,7 +27,7 @@ ACL-restricted ([`docs/broker_setup.md`](docs/broker_setup.md), [`docs/threat_mo
 | 0. First milestone: lab link, secure broker, PC → Pi MQTT test | **done (Tasks 0.1–0.3)** |
 | 1. Refrigerator simulation | **done (Tasks 1.1–1.3)**: model, MQTT schemas + Pi ingestion, baseline dataset ([`docs/baseline.md`](docs/baseline.md)) |
 | 2. Attacks | Task 2.1 done: attack framework + null-attack control ([`docs/attack_framework.md`](docs/attack_framework.md)). Task 2.2: temperature spoofing ([`docs/attack_spoofing.md`](docs/attack_spoofing.md)). Task 2.3: replay ([`docs/attack_replay.md`](docs/attack_replay.md)). Task 2.4: controller-state manipulation ([`docs/attack_controller.md`](docs/attack_controller.md)). Task 2.5: labeled attack dataset, verified ([`docs/attacks.md`](docs/attacks.md)): **Part 2 done** |
-| 3. Edge defense + ESP8266/DHT11 | Task 3.1 done: Pi detection framework, systemd services `coldchain-ingest` + `coldchain-detect`, heartbeat detector, offline replay ([`docs/detection_framework.md`](docs/detection_framework.md)). Task 3.2: Pi lab Wi-Fi, ESP8266 + DHT11 firmware, reference-coupled simulator ([`docs/reference_sensor.md`](docs/reference_sensor.md)). Task 3.3: Defense 1 sensor integrity. Task 3.4: Defense 2 compressor / controller-state monitoring. Task 3.5: Defense 3 energy anomaly detection ([`docs/defenses.md`](docs/defenses.md)). Task 3.6: integrated live edge defense, fault isolation, resource / latency / load measurements ([`docs/edge_operation.md`](docs/edge_operation.md), [`experiments/results/edge/summary.md`](experiments/results/edge/summary.md)) |
+| 3. Edge defense + ESP8266/DHT11 | Task 3.1 done: Pi detection framework, systemd services `coldchain-ingest` + `coldchain-detect`, heartbeat detector, offline replay ([`docs/detection_framework.md`](docs/detection_framework.md)). Task 3.2: Pi lab Wi-Fi, ESP8266 + DHT11 firmware, reference-coupled simulator ([`docs/reference_sensor.md`](docs/reference_sensor.md)). Task 3.3: Defense 1 sensor integrity. Task 3.4: Defense 2 compressor / controller-state monitoring. Task 3.5: Defense 3 energy anomaly detection ([`docs/defenses.md`](docs/defenses.md)). Task 3.6: integrated live edge defense, fault isolation, resource / latency / load measurements ([`docs/edge_operation.md`](docs/edge_operation.md), [`experiments/results/edge/summary.md`](experiments/results/edge/summary.md)). Task 3.7: held-out evaluation, config frozen at tag `detection-frozen-3.7` ([`docs/evaluation.md`](docs/evaluation.md)). Task 3.8: lab dashboard ([`dashboard/README.md`](dashboard/README.md)), architecture ([`docs/architecture.md`](docs/architecture.md)), report outline ([`docs/report_outline.md`](docs/report_outline.md)): **Part 3 done** |
 
 ## Repository layout
 
@@ -38,7 +38,7 @@ esp8266/            ESP8266 NodeMCU + DHT11 firmware (Part 3, PlatformIO)
 shared/             config_loader.py, timeutil.py, config/ (default.yaml, secrets.env[.example]), schemas/
 datasets/           baseline/ (index.csv + one folder per run_id), attacks/, processed/ (baseline_stats.json)
 experiments/        configurations/, logs/ (gitignored), results/
-dashboard/          Pi dashboard (Part 3)
+dashboard/          Pi lab dashboard (Task 3.8)
 docs/               setup, threat model, schemas, results
 scripts/            deploy_pi.sh
 ```
@@ -225,3 +225,39 @@ The replay captures are committed in `datasets/attacks/captures/`; recreate them
 
 The Task 0.3 test publisher is **not** the refrigerator model. Its values are 4.0 °C plus seeded
 Gaussian noise (σ = 0.1 °C), only to prove the messaging path.
+
+## Reproduce from scratch
+
+Main commands only; each step links to the document with the details. PowerShell for `.\.venv\...`, Git Bash for
+`ssh` / `bash`.
+
+1. **PC:** `py -3.12 -m venv .venv`, then `.\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt`
+   (exact versions; with Windows Smart App Control on, a newer pandas patch from `requirements.txt` was blocked) and
+   `.\.venv\Scripts\python.exe -m pytest`. Copy `shared/config/secrets.env.example` to `shared/config/secrets.env`
+   and fill in random passwords (MQTT users, Wi-Fi PSK, dashboard login).
+2. **Network and Pi setup:** [`docs/network_setup.md`](docs/network_setup.md) (lab link, SSH alias `coldpi`),
+   [`docs/broker_setup.md`](docs/broker_setup.md) (Mosquitto, users, ACL, ufw, ACL tests), then:
+   ```bash
+   bash scripts/deploy_pi.sh --secrets --venv --test
+   ssh -t coldpi 'cd ~/coldchain/app && sudo bash raspberry_pi/services/install_services.sh'
+   ```
+3. **ESP8266 + DHT11:** Pi hotspot (`raspberry_pi/network/setup_lab_wifi.sh`, [`docs/network_setup.md`](docs/network_setup.md)
+   "Part 3"), firmware ([`esp8266/reference_temperature_sensor/README.md`](esp8266/reference_temperature_sensor/README.md)).
+4. **Baseline:** `.\.venv\Scripts\python.exe -m pc.tools.run_baseline`, then `pc.analysis.plot_run`,
+   `pc.analysis.quality_check`, `pc.analysis.baseline_stats` ([`docs/baseline.md`](docs/baseline.md)). The quality
+   check counts every invalid message from 2 min before to 2 min after a run, so don't run other publishers or the
+   ACL tests in that window.
+5. **Attacks:** `.\.venv\Scripts\python.exe -m pc.attacks.run_suite --name <suite> --glob "<pattern>"` for
+   `control-*`, `spoof-*`, `replay-*`, `ctrl-*`, `eval-*`, then `pc.analysis.verify_attacks --plots`
+   ([`docs/attacks.md`](docs/attacks.md)).
+6. **Defense:** the thresholds come from development data (`pc.analysis.reference_agreement`, `energy_baseline`,
+   `defense{1,2,3}_dev_replay`; [`docs/defenses.md`](docs/defenses.md)), and the live session is in
+   [`docs/edge_operation.md`](docs/edge_operation.md). Re-running `baseline_stats` / `energy_baseline` /
+   `reference_agreement` rewrites `generated_utc` in the frozen JSONs; restore them with
+   `git checkout -- datasets/processed` before step 7.
+7. **Evaluation:** `.\.venv\Scripts\python.exe -m pc.analysis.evaluate --split eval` (`--offline` without a Pi;
+   [`docs/evaluation.md`](docs/evaluation.md)).
+8. **Dashboard:** `ssh -t coldpi 'cd ~/coldchain/app && sudo bash raspberry_pi/services/install_dashboard.sh'`, then
+   open http://192.168.50.10:8080 ([`dashboard/README.md`](dashboard/README.md)).
+
+Architecture: [`docs/architecture.md`](docs/architecture.md). Limitations: [`docs/limitations.md`](docs/limitations.md).

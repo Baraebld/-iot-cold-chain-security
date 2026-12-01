@@ -1,0 +1,8 @@
+{
+ "user_s": 0.17143999999999998,
+ "sys_s": 0.01196,
+ "max_rss_mb": 30.453125,
+ "wall_s": 0.16346663400008765,
+ "summary": "replayed 97 messages in 0.002 s (44698 msg/s): 4 alert(s) {'reference_check/reference_unavailable': 2, 'reference_check/reference_available': 2}",
+ "messages": 97
+}

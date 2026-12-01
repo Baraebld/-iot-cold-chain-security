@@ -6,5 +6,5 @@ requires-python = ">=3.11"
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
-testpaths = ["pc/tests", "raspberry_pi/tests"]
+testpaths = ["pc/tests", "raspberry_pi/tests", "dashboard/tests"]
 addopts = "-q"

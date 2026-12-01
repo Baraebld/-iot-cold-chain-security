@@ -1,0 +1,8 @@
+{
+ "user_s": 0.910395,
+ "sys_s": 0.14773899999999998,
+ "max_rss_mb": 46.5,
+ "wall_s": 1.037546786999883,
+ "summary": "replayed 9724 messages in 0.870 s (11182 msg/s): 16 alert(s) {'heartbeat/heartbeat': 9, 'cycle_monitor/cycle_anomaly': 7}",
+ "messages": 9724
+}
