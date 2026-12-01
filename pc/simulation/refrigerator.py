@@ -18,7 +18,7 @@ MQTT are produced by a separate reporting layer (Task 1.2) and must never overwr
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from typing import Any
 
 import numpy as np
@@ -27,6 +27,21 @@ from pc.simulation.compressor import Controller
 from pc.simulation.energy import EnergyMeter, power_w
 from pc.simulation.params import SimulationParams
 from pc.simulation.temperature import TemperatureSensor, step_temperature_c
+
+
+@dataclass(frozen=True)
+class DegradedCompressor:
+    """Fault override (Task 3.5): in [start_s, start_s + duration_s) the running compressor draws
+    power_factor x its rated power and delivers only cooling_factor x its rated cooling (worn compressor,
+    refrigerant leak, iced evaporator). The thermostat still controls it, so it runs longer."""
+
+    start_s: float
+    duration_s: float
+    power_factor: float
+    cooling_factor: float
+
+    def covers(self, t: float) -> bool:
+        return self.start_s <= t < self.start_s + self.duration_s
 
 
 @dataclass(frozen=True, slots=True)
@@ -64,6 +79,9 @@ class Refrigerator:
         self.controller = Controller(params.thermostat, params.defrost)
         self.meter = EnergyMeter()
         self.measured_temperature_c = self.sensor.measure(self.true_temperature_c)
+        self._degraded: list[DegradedCompressor] = []
+        self._thermal = params.thermal
+        self._degraded_active = False
 
     @property
     def sim_time_s(self) -> float:
@@ -77,16 +95,34 @@ class Refrigerator:
         """FAULT OVERRIDE (Task 3.4; disabled by default). See pc.simulation.compressor."""
         self.controller.force_short_cycle(start_s, duration_s, on_s, off_s)
 
+    def force_degraded_compressor(self, start_s: float, duration_s: float, power_factor: float,
+                                  cooling_factor: float) -> None:
+        """FAULT OVERRIDE (Task 3.5; disabled by default). See DegradedCompressor."""
+        if duration_s <= 0 or power_factor <= 0 or not 0 <= cooling_factor <= 1:
+            raise ValueError("duration_s > 0, power_factor > 0, 0 <= cooling_factor <= 1")
+        self._degraded.append(DegradedCompressor(float(start_s), float(duration_s), float(power_factor),
+                                                 float(cooling_factor)))
+
     @property
     def fault_active(self) -> str | None:
         """Fault override that ran in the last step (ground-truth label), e.g. "short_cycle"."""
+        if self._degraded_active:
+            return "degraded_compressor"
         return self.controller.fault_active
 
     def step(self) -> TrueState:
         t = self.sim_time_s
         out = self.controller.update(t, self.measured_temperature_c)
+        deg = next((w for w in self._degraded if w.covers(t)), None)
+        self._degraded_active = deg is not None
+        energy_p, self._thermal = self.params.energy, self.params.thermal
+        if deg is not None:
+            # rounded: 100 * 1.15 must be 115 W, not 114.99999999999999 (reports are rounded, ground truth is not)
+            energy_p = replace(energy_p, compressor_power_w=round(energy_p.compressor_power_w * deg.power_factor, 6))
+            self._thermal = replace(self._thermal,
+                                    cooling_rate_c_per_s=self._thermal.cooling_rate_c_per_s * deg.cooling_factor)
         self.true_temperature_c = self._next_true_temperature_c(out.compressor_on, out.defrost_on)
-        p = power_w(self.params.energy, out.compressor_on, out.defrost_on)
+        p = power_w(energy_p, out.compressor_on, out.defrost_on)
         e_step = self.meter.add(p, self.dt_s)
         self.step_index += 1
         self.measured_temperature_c = self.sensor.measure(self.true_temperature_c)
@@ -106,7 +142,7 @@ class Refrigerator:
     def _next_true_temperature_c(self, compressor_on: bool, defrost_on: bool) -> float:
         """True temperature at the end of this step (thermal model). Overridden by the reference-coupled mode
         (pc/simulation/reference_coupling.py), which drives it from the physical DHT11 instead."""
-        return step_temperature_c(self.true_temperature_c, self.params.thermal, compressor_on, defrost_on, self.dt_s)
+        return step_temperature_c(self.true_temperature_c, self._thermal, compressor_on, defrost_on, self.dt_s)
 
     def run(self, n_steps: int) -> list[TrueState]:
         return [self.step() for _ in range(n_steps)]

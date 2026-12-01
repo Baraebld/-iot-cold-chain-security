@@ -222,13 +222,14 @@ scenario fault). "After" = within 2 sim-h after a window (the fridge recovering)
 `experiments/results/defense2/dev_replay.md`. All data SIMULATED.
 
 **False positives: 0** in 264 sim-h of event-free data (control-001 + the Part 1 development baselines
-baseline-001..003, rooms at 20/22/25 °C, including start-up). **0** outside any labelled window in all 22 development
-recordings (405 sim-h).
+baseline-001..003, rooms at 20/22/25 °C, including start-up). **0** outside any labelled window in all 23 development
+recordings (435 sim-h, including the Task 3.5 energy experiment).
 
 | Experiment | Alerts inside the window (first alert, sim-s after window start) | After (recovery) |
 |---|---|---|
 | **fault-shortcycle-fast-001** (ON/OFF 60 s) | on_too_short (70 s), off_too_short (130 s), excessive_switching (310 s) | excessive_switching |
 | **fault-shortcycle-slow-001** (ON 240 / OFF 300 s, protection respected) | on_too_short (250 s), off_too_short (550 s), excessive_switching (1870 s) | – |
+| energy-degraded-001 (Task 3.5: compressor ×0.6 cooling, 26 h) | on_too_long ×3 (the weak compressor needs > 63 min ON) | – |
 | control-fault-001 (stuck heater 90 min) | defrost_too_long (1810 s) | on_too_long (recovery pull-down) |
 | **ctrl-cool-energy-honest** | heater_power_unreported (**20 s**), defrost_like_rise_unreported (380 s), on_but_rising (610 s), on_too_long (3780 s) | on_too_long |
 | **ctrl-cool-energy-fake** | defrost_like_rise_unreported (**380 s**), on_but_rising (600 s), on_too_long (3780 s) | on_too_long |
@@ -268,3 +269,108 @@ Live: `coldchain-detect` runs Defense 2 since 2026-12-01 02:06 UTC.
   coupling, not from an attack.
 * State is kept in memory per run (≤ 200 runs) and not persisted across service restarts. After a restart, the
   first segment of each run is censored again.
+
+## Defense 3: energy consumption anomaly detection (Task 3.5)
+
+Code: `raspberry_pi/detection/energy_monitor.py` (detector `energy_monitor`). Tests:
+`raspberry_pi/tests/test_energy_monitor.py` (energy calculations and every alert type) and
+`pc/tests/test_degraded_fault.py` (simulator fault). Normal energy comes from `datasets/processed/energy_baseline.json`,
+written by `python -m pc.analysis.energy_baseline` from the **development** baselines only (Pi-received telemetry,
+264 sim-h). The Pi deploy copies it, and a test recomputes every limit from it.
+
+The detector works per `run_id` in simulated time and uses only REPORTED telemetry received by the Pi.
+
+| Alert type (severity) | Kind | Rule |
+|---|---|---|
+| `energy_telemetry_invalid` (high/medium) | `cumulative_decrease` | `energy_wh_cumulative` went down within a run |
+| | `integration_mismatch` | ΔE ≠ `power_w` × Δt / 3600 between consecutive messages (tolerance 0.0005 Wh + 1 %). A sample describes the step (t − dt, t]. Over a gap of missing messages only the bound 0 ≤ ΔE ≤ 1000 W × Δt is checked. A unit hint is added when ΔE / (P·Δt) is 1000 (mWh) or 3600 (J) within 1 % |
+| | `power_out_of_range` | `power_w` < 0 or > 1000 W |
+| `power_state_mismatch` (high) | `measured_<level>` | measured power level (standby 5 / compressor 105 / heater 305 W, ±25 W) ≠ the level implied by the reported compressor/defrost state of the same step, 2 steps in a row |
+| `high_consumption` (high) | `window_1h` | energy of the last sim-hour > 214.58 Wh |
+| `continuous_consumption` (high) | `sustained_power` | power > 30 W (compressor or heater running) without a break for > 4962.5 s (83 min) |
+| `energy_accumulation` (medium) | `window_6h` / `window_24h` | energy of the last 6 sim-h > 513.89 Wh, or of the last sim-day > 1877.43 Wh |
+
+**Correlated evidence.** Every alert carries the feature, its limit and a `context`: the reported compressor/defrost
+state, the last 6 controller transitions (sim time and new state), and the primary temperature now, one hour ago,
+and its min/max over the last hour. A kind re-alerts at most once per sim-hour per run. Old or replayed energy samples
+(sim time not increasing) are ignored. Rolling windows are evaluated only when the sample exactly W earlier exists
+(complete windows).
+
+`power_state_mismatch` repeats the power check of Defense 2 (`state_consistency`) from the energy side, as the task
+asks. Both stay enabled because they are isolated detectors and either can be switched off on its own.
+
+### Thresholds and why
+
+| Feature | Development baselines (264 sim-h, 20–25 °C) | Limit |
+|---|---|---|
+| energy, last 1 h | mean 54, p99.9 170.0, **max 171.67 Wh** (a full defrost + recovery) | 1.25 × max = **214.58 Wh** |
+| energy, last 6 h | mean 322, p99.9 408.6, **max 411.11 Wh** | **513.89 Wh** |
+| energy, last 24 h | mean 1269, p99.9 1496.4, **max 1501.94 Wh** (25 °C room) | **1877.43 Wh** |
+| longest stretch with power > 30 W | p99 3615, **max 3970 s** (defrost directly followed by the recovery ON) | **4962.5 s** |
+| ΔE − P·Δt / 3600 | ±0.0001 Wh (4-decimal rounding only) | 0.0005 Wh + 1 % |
+| power levels | exactly 5 / 105 / 305 W | ±25 W |
+
+Why **max × 1.25** and not mean ± k·std or a percentile: the 1 h energy is bimodal (with or without a defrost; mean
+54, max 172 Wh), so mean ± k·std describes neither mode. An upper percentile is exceeded in normal operation by
+construction (p99.9 → about 16 sim-min above the limit every 264 h). Energy grows about 4 % per K of room temperature
+(1235 Wh/day at 20 °C, 1478 Wh/day at 25 °C), so the ×1.25 margin covers rooms up to about 30 °C.
+
+### Abnormal energy consumption experiments
+
+New simulator fault override `Refrigerator.force_degraded_compressor(start_s, duration_s, power_factor,
+cooling_factor)` (scenario fault type `degraded_compressor`): while running, the compressor draws power_factor × its
+rated power and delivers cooling_factor × its rated cooling (worn compressor, refrigerant loss, iced evaporator). The
+thermostat still controls it, so it runs longer. It is a PHYSICAL fault with no attack. Ground truth: a
+`scenario_fault` row in `labels.csv` (steps it actually ran) and the true `power_w` / `compressor_actual` in
+`ground_truth.csv`.
+
+| Experiment | Split | Fault |
+|---|---|---|
+| `energy-degraded-001` | development | ×1.15 power (120 W, **inside** the 25 W power tolerance), ×0.6 cooling, 4 h → 30 h. The temperature stays at 3–6.6 °C: only the energy shows the fault |
+| `energy-degraded-eval-001` | **evaluation (held out)** | ×1.2 power, ×0.5 cooling, 6 h → 30 h, baseline-004 config / seed 2001. Generated for Task 3.7, never replayed here |
+
+The stuck-heater fault of `control-fault-001` (90-min defrost, Part 2) is the second designed energy anomaly.
+
+Offline check while choosing the fault (simulator, no MQTT, baseline-001 config): a milder ×1.1 power / ×0.7
+cooling fault reaches 512 Wh / 6 h and 1848 Wh / day, just below the limits. Only `continuous_consumption`
+(5410 s) would catch it. This is the approximate detection limit of the energy statistics.
+
+### Development results
+
+`python -m pc.analysis.defense3_dev_replay` (same procedure as Defense 2: Pi replay per experiment, classification
+in sim time). An alert on a rolling window counts as caused by an event while its window still overlaps the event.
+Full table: `experiments/results/defense3/dev_replay.md`. All data SIMULATED.
+
+**False positives: 0** in 264 sim-h of event-free data (control-001 + baseline-001..003, including start-up).
+**0** outside any labelled window in all 23 development recordings (435 sim-h).
+
+| Experiment | Alerts inside the window (first alert, sim-s after window start) | After the window |
+|---|---|---|
+| **energy-degraded-001** | continuous_consumption (10 440 s), energy_accumulation 6 h (15 500 s), 24 h (72 010 s: the first complete sim-day of the run) | (fault lasts to the run end) |
+| **control-fault-001** (stuck heater) | high_consumption 1 h (2350 s), continuous_consumption (4970 s) | high_consumption, continuous_consumption, energy_accumulation 6 h (recovery) |
+| ctrl-cool-energy-honest / ctrl-freeze-energy-honest | **power_state_mismatch** heater level (**20 s**), high_consumption (2340 s), continuous_consumption (4970 s) | same kinds during recovery |
+| ctrl-cool-energy-fake | continuous_consumption (4970 s: the falsified 105 W never stops), **integration_mismatch** + high_consumption at the attack end (5400 s) | continuous_consumption |
+| ctrl-freeze-energy-fake | **integration_mismatch** + high_consumption at the attack end (5400 s) only | continuous_consumption |
+| replay-* / spoof-hide-fault-sub (stuck heater underneath) | high_consumption, continuous_consumption | energy_accumulation 6 h (hide-fault) |
+| temperature spoofs, short-cycle faults | – (energy unchanged) | – |
+
+Falsified energy telemetry is consistent inside the attack window, so it is invisible there (freeze variant, 5 W
+reported). When the attack stops, the cumulative energy jumps back to the device's true count (+300 / +450 Wh in one
+10 s step), and `integration_mismatch` exposes the tampering afterwards, with ΔE and the expected value as evidence.
+
+Live: `coldchain-detect` runs Defense 3 since 2026-12-01 02:39 UTC.
+
+### Limitations
+
+* **Simulated data only.** The limits describe the simulated fridge in 20–25 °C rooms. A real fridge needs its own
+  baseline, and energy depends strongly on room temperature, door openings and load.
+* **Detection is slow for gradual faults.** The degraded compressor is found after ~3–4 sim-h, and the daily check
+  needs a full day of data in the run. Faults milder than about ×1.1 power / ×0.7 cooling stay below every limit.
+* **Consistent falsification is not detected while it lasts.** An attacker who reports power and cumulative energy
+  consistently (low power, matching increments) is only seen when the falsification stops, or by the other defenses
+  (temperature trend, Defense 2). If the attacker keeps the falsified counter forever, Defense 3 alone never sees it.
+* `power_state_mismatch` needs honest controller telemetry *or* honest energy telemetry. An attacker who controls
+  both can keep them consistent (same limitation as Defense 2).
+* kWh-scaled telemetry (factor 1/1000) is detected as `integration_mismatch`, but not labelled as a unit error
+  (the 4-decimal rounding destroys the ratio).
+* State is in memory per run (≤ 200 runs, ~25 h of samples each), and the windows restart after a service restart.

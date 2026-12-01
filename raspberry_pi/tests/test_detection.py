@@ -316,7 +316,7 @@ def test_json_logs_have_timestamp_service_and_run_id(tmp_path: Path, capsys: pyt
 def test_detection_config(tmp_path: Path) -> None:
     d = load_detection_config()
     expected = ["heartbeat", "reference_check", "timestamp_check", "sequence_check", "duplicate_check",
-                "cycle_monitor", "state_consistency"]
+                "cycle_monitor", "state_consistency", "energy_monitor"]
     assert [n for n, _ in d.detectors] == expected  # crash_test is disabled
     assert [x.name for x in d.build()] == expected
     bad = tmp_path / "d.yaml"

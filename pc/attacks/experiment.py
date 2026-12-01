@@ -39,7 +39,7 @@ EXPERIMENTS_DIR = REPO_ROOT / "experiments" / "configurations" / "attacks"
 ID_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}")
 
 
-FAULT_TYPES = ("forced_defrost", "short_cycle")
+FAULT_TYPES = ("forced_defrost", "short_cycle", "degraded_compressor")
 
 
 @dataclass(frozen=True)
@@ -50,7 +50,9 @@ class ScenarioFault:
     ground_truth.csv as the true compressor_actual switching.
       forced_defrost: heater ON / compressor OFF for the window (e.g. stuck defrost heater)
       short_cycle:    compressor ON on_s / OFF off_s alternately, thermostat and min ON/OFF protection bypassed
-                      (chattering relay / failed protection timer) - needs on_s and off_s"""
+                      (chattering relay / failed protection timer) - needs on_s and off_s
+      degraded_compressor: running compressor draws power_factor x rated power and delivers cooling_factor x
+                      rated cooling (worn compressor / refrigerant leak) - needs power_factor and cooling_factor"""
 
     type: str
     start_offset_s: float
@@ -58,6 +60,8 @@ class ScenarioFault:
     description: str
     on_s: float | None = None
     off_s: float | None = None
+    power_factor: float | None = None
+    cooling_factor: float | None = None
 
 
 @dataclass(frozen=True)
@@ -131,7 +135,15 @@ def _parse_faults(raw: dict[str, Any], run_s: float) -> tuple[ScenarioFault, ...
             off_s = _num(f, "off_s", f"scenario.faults[{i}]", 0, exclusive=True)
         elif "on_s" in f or "off_s" in f:
             raise ConfigError(f"scenario.faults[{i}]: on_s/off_s only apply to short_cycle")
-        out.append(ScenarioFault(f["type"], start, dur, desc, on_s, off_s))
+        pf = cf = None
+        if f["type"] == "degraded_compressor":
+            pf = _num(f, "power_factor", f"scenario.faults[{i}]", 0, exclusive=True)
+            cf = _num(f, "cooling_factor", f"scenario.faults[{i}]", 0)
+            if cf > 1:
+                raise ConfigError(f"scenario.faults[{i}].cooling_factor must be <= 1")
+        elif "power_factor" in f or "cooling_factor" in f:
+            raise ConfigError(f"scenario.faults[{i}]: power_factor/cooling_factor only apply to degraded_compressor")
+        out.append(ScenarioFault(f["type"], start, dur, desc, on_s, off_s, pf, cf))
     return tuple(out)
 
 

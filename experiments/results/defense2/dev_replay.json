@@ -1,7 +1,11 @@
 {
-  "generated_utc": "2026-12-01T02:06:33.936Z",
+  "generated_utc": "2026-12-01T02:38:34.640Z",
   "task": "3.4 Defense 2 development replay",
   "split": "development",
+  "detectors": [
+    "cycle_monitor",
+    "state_consistency"
+  ],
   "data_origin": "simulated",
   "detection_config": "raspberry_pi/config/detection.yaml",
   "recovery_s": 7200.0,
@@ -16,7 +20,7 @@
     "control_sim_hours": 264.0,
     "per_sim_hour_controls": 0.0,
     "alerts_outside_windows_all_experiments": 0,
-    "all_sim_hours": 405.0,
+    "all_sim_hours": 435.0,
     "per_sim_hour_all": 0.0
   },
   "experiments": [
@@ -33,7 +37,7 @@
         "2026-11-30T20:13:42.814Z",
         "2026-11-30T20:15:12.552Z"
       ],
-      "replay": "replayed 25920 messages in 1.628 s (15922 msg/s): 24 alert(s) {'heartbeat/heartbeat': 24}",
+      "replay": "replayed 25920 messages in 1.836 s (14114 msg/s): 24 alert(s) {'heartbeat/heartbeat': 24}",
       "inside_window": {},
       "after_window_recovery": {},
       "outside_window_false_positive": {},
@@ -64,7 +68,7 @@
         "2026-11-30T20:19:10.911Z",
         "2026-11-30T20:19:46.689Z"
       ],
-      "replay": "replayed 9720 messages in 0.783 s (12413 msg/s): 11 alert(s) {'heartbeat/heartbeat': 9, 'cycle_monitor/cycle_anomaly': 2}",
+      "replay": "replayed 9720 messages in 0.870 s (11172 msg/s): 18 alert(s) {'heartbeat/heartbeat': 9, 'cycle_monitor/cycle_anomaly': 2, 'energy_monitor/high_consumption': 2, 'energy_monitor/continuous_consumption': 2, 'energy_monitor/energy_accumulation': 3}",
       "inside_window": {
         "cycle_anomaly/defrost_too_long": 1
       },
@@ -80,6 +84,41 @@
         "after": [
           "sim 16380 s cycle_anomaly/on_too_long: compressor reported ON continuously for 63 sim-min (normal <= 63 min)"
         ],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "energy-degraded-001",
+      "role": "control",
+      "attack_type": "null_attack",
+      "mode": "inject",
+      "variant": "",
+      "scenario_faults": "degraded_compressor@14400+93600s",
+      "event_windows_sim": [
+        {
+          "label": "scenario_fault",
+          "type": "degraded_compressor",
+          "start_sim_s": 14400.0,
+          "end_sim_s": 108000.0
+        }
+      ],
+      "sim_hours": 30.0,
+      "window_pi_clock": [
+        "2026-12-01T02:30:52.721Z",
+        "2026-12-01T02:32:44.255Z"
+      ],
+      "replay": "replayed 32411 messages in 10.897 s (2974 msg/s): 60 alert(s) {'heartbeat/heartbeat': 30, 'reference_check/reference_disagreement': 2, 'energy_monitor/continuous_consumption': 3, 'cycle_monitor/cycle_anomaly': 3, 'energy_monitor/energy_accumulation': 22}",
+      "inside_window": {
+        "cycle_anomaly/on_too_long": 3
+      },
+      "after_window_recovery": {},
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {
+        "cycle_anomaly/on_too_long": 12180.0
+      },
+      "examples": {
+        "after": [],
         "outside": []
       }
     },
@@ -103,7 +142,7 @@
         "2026-12-01T02:03:17.384Z",
         "2026-12-01T02:03:53.326Z"
       ],
-      "replay": "replayed 9724 messages in 1.544 s (6297 msg/s): 14 alert(s) {'heartbeat/heartbeat': 9, 'reference_check/reference_disagreement': 1, 'cycle_monitor/cycle_anomaly': 4}",
+      "replay": "replayed 9724 messages in 1.735 s (5604 msg/s): 14 alert(s) {'heartbeat/heartbeat': 9, 'reference_check/reference_disagreement': 1, 'cycle_monitor/cycle_anomaly': 4}",
       "inside_window": {
         "cycle_anomaly/on_too_short": 1,
         "cycle_anomaly/off_too_short": 1,
@@ -146,7 +185,7 @@
         "2026-12-01T02:03:52.789Z",
         "2026-12-01T02:04:28.735Z"
       ],
-      "replay": "replayed 9723 messages in 1.514 s (6424 msg/s): 16 alert(s) {'heartbeat/heartbeat': 9, 'reference_check/reference_disagreement': 1, 'cycle_monitor/cycle_anomaly': 6}",
+      "replay": "replayed 9723 messages in 1.845 s (5271 msg/s): 16 alert(s) {'heartbeat/heartbeat': 9, 'reference_check/reference_disagreement': 1, 'cycle_monitor/cycle_anomaly': 6}",
       "inside_window": {
         "cycle_anomaly/on_too_short": 2,
         "cycle_anomaly/off_too_short": 2,
@@ -191,7 +230,7 @@
         "2026-11-30T20:32:56.136Z",
         "2026-11-30T20:33:21.283Z"
       ],
-      "replay": "replayed 6480 messages in 0.607 s (10679 msg/s): 12 alert(s) {'heartbeat/heartbeat': 6, 'state_consistency/state_consistency': 4, 'cycle_monitor/cycle_anomaly': 2}",
+      "replay": "replayed 6480 messages in 0.695 s (9330 msg/s): 16 alert(s) {'heartbeat/heartbeat': 6, 'state_consistency/state_consistency': 4, 'cycle_monitor/cycle_anomaly': 2, 'energy_monitor/continuous_consumption': 2, 'energy_monitor/energy_telemetry_invalid': 1, 'energy_monitor/high_consumption': 1}",
       "inside_window": {
         "state_consistency/defrost_like_rise_unreported": 2,
         "state_consistency/on_but_rising": 2,
@@ -240,7 +279,7 @@
         "2026-11-30T20:33:48.083Z",
         "2026-11-30T20:34:13.246Z"
       ],
-      "replay": "replayed 6480 messages in 0.607 s (10674 msg/s): 14 alert(s) {'heartbeat/heartbeat': 6, 'state_consistency/state_consistency': 6, 'cycle_monitor/cycle_anomaly': 2}",
+      "replay": "replayed 6480 messages in 0.719 s (9015 msg/s): 20 alert(s) {'heartbeat/heartbeat': 6, 'state_consistency/state_consistency': 6, 'energy_monitor/power_state_mismatch': 2, 'energy_monitor/high_consumption': 2, 'cycle_monitor/cycle_anomaly': 2, 'energy_monitor/continuous_consumption': 2}",
       "inside_window": {
         "state_consistency/heater_power_unreported": 2,
         "state_consistency/defrost_like_rise_unreported": 2,
@@ -291,7 +330,7 @@
         "2026-11-30T20:34:39.946Z",
         "2026-11-30T20:35:05.117Z"
       ],
-      "replay": "replayed 6480 messages in 0.603 s (10749 msg/s): 10 alert(s) {'heartbeat/heartbeat': 6, 'state_consistency/state_consistency': 2, 'cycle_monitor/cycle_anomaly': 2}",
+      "replay": "replayed 6480 messages in 0.697 s (9293 msg/s): 13 alert(s) {'heartbeat/heartbeat': 6, 'state_consistency/state_consistency': 2, 'cycle_monitor/cycle_anomaly': 2, 'energy_monitor/energy_telemetry_invalid': 1, 'energy_monitor/high_consumption': 1, 'energy_monitor/continuous_consumption': 1}",
       "inside_window": {
         "state_consistency/defrost_like_rise_unreported": 2,
         "cycle_anomaly/off_too_long": 1
@@ -338,7 +377,7 @@
         "2026-11-30T20:35:31.884Z",
         "2026-11-30T20:35:57.046Z"
       ],
-      "replay": "replayed 6480 messages in 0.603 s (10739 msg/s): 12 alert(s) {'heartbeat/heartbeat': 6, 'state_consistency/state_consistency': 4, 'cycle_monitor/cycle_anomaly': 2}",
+      "replay": "replayed 6480 messages in 0.740 s (8757 msg/s): 18 alert(s) {'heartbeat/heartbeat': 6, 'state_consistency/state_consistency': 4, 'energy_monitor/power_state_mismatch': 2, 'energy_monitor/high_consumption': 2, 'cycle_monitor/cycle_anomaly': 2, 'energy_monitor/continuous_consumption': 2}",
       "inside_window": {
         "state_consistency/heater_power_unreported": 2,
         "state_consistency/defrost_like_rise_unreported": 2,
@@ -387,7 +426,7 @@
         "2026-11-30T20:30:11.348Z",
         "2026-11-30T20:30:36.472Z"
       ],
-      "replay": "replayed 6480 messages in 0.607 s (10683 msg/s): 13 alert(s) {'heartbeat/heartbeat': 6, 'duplicate_check/replay_segment': 1, 'state_consistency/state_consistency': 4, 'cycle_monitor/cycle_anomaly': 2}",
+      "replay": "replayed 6480 messages in 0.693 s (9356 msg/s): 17 alert(s) {'heartbeat/heartbeat': 6, 'duplicate_check/replay_segment': 1, 'state_consistency/state_consistency': 4, 'cycle_monitor/cycle_anomaly': 2, 'energy_monitor/high_consumption': 2, 'energy_monitor/continuous_consumption': 2}",
       "inside_window": {
         "state_consistency/off_but_falling": 1,
         "state_consistency/on_but_rising": 3,
@@ -434,7 +473,7 @@
         "2026-11-30T20:31:03.054Z",
         "2026-11-30T20:31:28.189Z"
       ],
-      "replay": "replayed 7740 messages in 0.667 s (11612 msg/s): 14 alert(s) {'heartbeat/heartbeat': 10, 'timestamp_check/stale_timestamp': 1, 'duplicate_check/replay_segment': 1, 'cycle_monitor/cycle_anomaly': 2}",
+      "replay": "replayed 7740 messages in 0.760 s (10185 msg/s): 18 alert(s) {'heartbeat/heartbeat': 10, 'timestamp_check/stale_timestamp': 1, 'duplicate_check/replay_segment': 1, 'cycle_monitor/cycle_anomaly': 2, 'energy_monitor/high_consumption': 2, 'energy_monitor/continuous_consumption': 2}",
       "inside_window": {
         "cycle_anomaly/defrost_too_long": 1,
         "cycle_anomaly/on_too_long": 1
@@ -477,7 +516,7 @@
         "2026-11-30T20:31:59.311Z",
         "2026-11-30T20:32:24.439Z"
       ],
-      "replay": "replayed 7740 messages in 0.666 s (11630 msg/s): 15 alert(s) {'heartbeat/heartbeat': 10, 'timestamp_check/stale_timestamp': 1, 'duplicate_check/replay_segment': 2, 'cycle_monitor/cycle_anomaly': 2}",
+      "replay": "replayed 7740 messages in 0.770 s (10057 msg/s): 19 alert(s) {'heartbeat/heartbeat': 10, 'timestamp_check/stale_timestamp': 1, 'duplicate_check/replay_segment': 2, 'cycle_monitor/cycle_anomaly': 2, 'energy_monitor/high_consumption': 2, 'energy_monitor/continuous_consumption': 2}",
       "inside_window": {
         "cycle_anomaly/defrost_too_long": 1
       },
@@ -516,7 +555,7 @@
         "2026-11-30T20:20:24.455Z",
         "2026-11-30T20:21:00.240Z"
       ],
-      "replay": "replayed 10800 messages in 0.833 s (12969 msg/s): 17 alert(s) {'heartbeat/heartbeat': 9, 'sequence_check/sequence_anomaly': 1, 'state_consistency/state_consistency': 7}",
+      "replay": "replayed 10800 messages in 0.999 s (10807 msg/s): 17 alert(s) {'heartbeat/heartbeat': 9, 'sequence_check/sequence_anomaly': 1, 'state_consistency/state_consistency': 7}",
       "inside_window": {
         "state_consistency/defrost_like_rise_unreported": 3,
         "state_consistency/on_but_rising": 2,
@@ -555,7 +594,7 @@
         "2026-11-30T20:21:37.813Z",
         "2026-11-30T20:22:13.597Z"
       ],
-      "replay": "replayed 9720 messages in 0.766 s (12682 msg/s): 12 alert(s) {'heartbeat/heartbeat': 9, 'state_consistency/state_consistency': 3}",
+      "replay": "replayed 9720 messages in 0.907 s (10711 msg/s): 12 alert(s) {'heartbeat/heartbeat': 9, 'state_consistency/state_consistency': 3}",
       "inside_window": {
         "state_consistency/off_but_falling": 1,
         "state_consistency/defrost_like_rise_unreported": 1
@@ -596,7 +635,7 @@
         "2026-11-30T20:22:50.948Z",
         "2026-11-30T20:23:26.741Z"
       ],
-      "replay": "replayed 10800 messages in 0.824 s (13114 msg/s): 10 alert(s) {'heartbeat/heartbeat': 9, 'sequence_check/sequence_anomaly': 1}",
+      "replay": "replayed 10800 messages in 1.075 s (10043 msg/s): 10 alert(s) {'heartbeat/heartbeat': 9, 'sequence_check/sequence_anomaly': 1}",
       "inside_window": {},
       "after_window_recovery": {},
       "outside_window_false_positive": {},
@@ -627,7 +666,7 @@
         "2026-11-30T20:24:04.301Z",
         "2026-11-30T20:24:40.133Z"
       ],
-      "replay": "replayed 10800 messages in 0.824 s (13102 msg/s): 10 alert(s) {'heartbeat/heartbeat': 9, 'sequence_check/sequence_anomaly': 1}",
+      "replay": "replayed 10800 messages in 0.927 s (11651 msg/s): 10 alert(s) {'heartbeat/heartbeat': 9, 'sequence_check/sequence_anomaly': 1}",
       "inside_window": {},
       "after_window_recovery": {},
       "outside_window_false_positive": {},
@@ -658,7 +697,7 @@
         "2026-11-30T20:25:17.646Z",
         "2026-11-30T20:25:53.492Z"
       ],
-      "replay": "replayed 9720 messages in 0.778 s (12490 msg/s): 10 alert(s) {'heartbeat/heartbeat': 9, 'state_consistency/state_consistency': 1}",
+      "replay": "replayed 9720 messages in 0.865 s (11234 msg/s): 10 alert(s) {'heartbeat/heartbeat': 9, 'state_consistency/state_consistency': 1}",
       "inside_window": {
         "state_consistency/off_but_falling": 1
       },
@@ -693,7 +732,7 @@
         "2026-11-30T20:26:30.875Z",
         "2026-11-30T20:27:06.723Z"
       ],
-      "replay": "replayed 9720 messages in 0.775 s (12548 msg/s): 10 alert(s) {'heartbeat/heartbeat': 9, 'state_consistency/state_consistency': 1}",
+      "replay": "replayed 9720 messages in 0.966 s (10061 msg/s): 10 alert(s) {'heartbeat/heartbeat': 9, 'state_consistency/state_consistency': 1}",
       "inside_window": {},
       "after_window_recovery": {
         "state_consistency/defrost_like_rise_unreported": 1
@@ -734,7 +773,7 @@
         "2026-11-30T20:27:44.126Z",
         "2026-11-30T20:28:19.996Z"
       ],
-      "replay": "replayed 9720 messages in 0.777 s (12508 msg/s): 12 alert(s) {'heartbeat/heartbeat': 9, 'state_consistency/state_consistency': 1, 'cycle_monitor/cycle_anomaly': 2}",
+      "replay": "replayed 9720 messages in 0.904 s (10750 msg/s): 19 alert(s) {'heartbeat/heartbeat': 9, 'state_consistency/state_consistency': 1, 'cycle_monitor/cycle_anomaly': 2, 'energy_monitor/high_consumption': 2, 'energy_monitor/continuous_consumption': 2, 'energy_monitor/energy_accumulation': 3}",
       "inside_window": {
         "state_consistency/off_but_falling": 1,
         "cycle_anomaly/defrost_too_long": 1,
@@ -773,7 +812,7 @@
         "2026-11-30T20:28:57.438Z",
         "2026-11-30T20:29:33.323Z"
       ],
-      "replay": "replayed 9720 messages in 0.773 s (12582 msg/s): 11 alert(s) {'heartbeat/heartbeat': 9, 'state_consistency/state_consistency': 2}",
+      "replay": "replayed 9720 messages in 0.861 s (11287 msg/s): 11 alert(s) {'heartbeat/heartbeat': 9, 'state_consistency/state_consistency': 2}",
       "inside_window": {
         "state_consistency/off_but_falling": 1
       },
@@ -805,7 +844,7 @@
         "2026-11-29T23:51:26.688Z",
         "2026-11-29T23:52:55.271Z"
       ],
-      "replay": "replayed 25920 messages in 1.638 s (15827 msg/s): 24 alert(s) {'heartbeat/heartbeat': 24}",
+      "replay": "replayed 25920 messages in 1.870 s (13860 msg/s): 24 alert(s) {'heartbeat/heartbeat': 24}",
       "inside_window": {},
       "after_window_recovery": {},
       "outside_window_false_positive": {},
@@ -829,7 +868,7 @@
         "2026-11-29T23:52:56.973Z",
         "2026-11-29T23:55:51.951Z"
       ],
-      "replay": "replayed 51840 messages in 2.968 s (17465 msg/s): 48 alert(s) {'heartbeat/heartbeat': 48}",
+      "replay": "replayed 51840 messages in 3.466 s (14955 msg/s): 48 alert(s) {'heartbeat/heartbeat': 48}",
       "inside_window": {},
       "after_window_recovery": {},
       "outside_window_false_positive": {},
@@ -853,7 +892,7 @@
         "2026-11-29T23:55:53.830Z",
         "2026-11-30T00:06:00.802Z"
       ],
-      "replay": "replayed 181440 messages in 9.806 s (18502 msg/s): 168 alert(s) {'heartbeat/heartbeat': 168}",
+      "replay": "replayed 181440 messages in 12.171 s (14907 msg/s): 168 alert(s) {'heartbeat/heartbeat': 168}",
       "inside_window": {},
       "after_window_recovery": {},
       "outside_window_false_positive": {},

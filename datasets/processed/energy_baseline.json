@@ -1,0 +1,168 @@
+{
+  "description": "Normal ENERGY behaviour of the SIMULATED refrigerator, DEVELOPMENT baselines only (evaluation runs held out). Pi-received energy telemetry.",
+  "data_origin": "simulated",
+  "generated_utc": "2026-12-01T02:26:51.150Z",
+  "generator": "pc/analysis/energy_baseline.py",
+  "source_runs": [
+    "baseline-001",
+    "baseline-002",
+    "baseline-003"
+  ],
+  "per_run": {
+    "baseline-001": {
+      "ambient_temperature_c": 22.0,
+      "sim_hours": 24.0,
+      "messages": 8640,
+      "gaps": 0,
+      "max_1h_wh": 170.5556,
+      "max_6h_wh": 378.0556,
+      "max_24h_wh": null,
+      "longest_active_s": 3560.0,
+      "cumulative_decreases": 0
+    },
+    "baseline-002": {
+      "ambient_temperature_c": 25.0,
+      "sim_hours": 48.0,
+      "messages": 17280,
+      "gaps": 0,
+      "max_1h_wh": 171.6667,
+      "max_6h_wh": 411.1111,
+      "max_24h_wh": 1501.9444,
+      "longest_active_s": 3970.0,
+      "cumulative_decreases": 0
+    },
+    "baseline-003": {
+      "ambient_temperature_c": 20.0,
+      "sim_hours": 168.0,
+      "messages": 60480,
+      "gaps": 0,
+      "max_1h_wh": 167.2223,
+      "max_6h_wh": 354.4445,
+      "max_24h_wh": 1251.3889,
+      "longest_active_s": 3440.0,
+      "cumulative_decreases": 0
+    }
+  },
+  "units": {
+    "energy": "Wh",
+    "power": "W",
+    "time": "s (sim)"
+  },
+  "rolling_energy_wh": {
+    "1h": {
+      "n": 85320,
+      "mean": 54.034,
+      "std": 34.5501,
+      "min": 24.4444,
+      "max": 171.6667,
+      "p1": 26.9445,
+      "p5": 28.6111,
+      "p50": 42.7778,
+      "p95": 145.8334,
+      "p99": 161.9445,
+      "p99.9": 170.0
+    },
+    "6h": {
+      "n": 79920,
+      "mean": 322.3837,
+      "std": 51.5194,
+      "min": 210.2777,
+      "max": 411.1111,
+      "p1": 217.5,
+      "p5": 222.7778,
+      "p50": 333.8889,
+      "p95": 397.7778,
+      "p99": 404.6694,
+      "p99.9": 408.6111
+    },
+    "24h": {
+      "n": 60480,
+      "mean": 1268.6336,
+      "std": 84.2108,
+      "min": 1217.2222,
+      "max": 1501.9444,
+      "p1": 1222.2223,
+      "p5": 1226.1111,
+      "p50": 1235.2778,
+      "p95": 1476.6666,
+      "p99": 1483.8889,
+      "p99.9": 1496.3889
+    }
+  },
+  "rolling_energy_wh_steady_state": {
+    "1h": {
+      "n": 84912,
+      "mean": 54.0238,
+      "std": 34.6219,
+      "min": 24.4444,
+      "max": 171.6667,
+      "p1": 26.9445,
+      "p5": 28.6111,
+      "p50": 42.7778,
+      "p95": 146.1111,
+      "p99": 161.9445,
+      "p99.9": 170.0
+    },
+    "6h": {
+      "n": 79512,
+      "mean": 322.2456,
+      "std": 51.5379,
+      "min": 210.2777,
+      "max": 411.1111,
+      "p1": 217.5,
+      "p5": 222.7778,
+      "p50": 333.8889,
+      "p95": 397.7778,
+      "p99": 404.7222,
+      "p99.9": 408.6111
+    },
+    "24h": {
+      "n": 60214,
+      "mean": 1267.6805,
+      "std": 83.1416,
+      "min": 1217.2222,
+      "max": 1490.5556,
+      "p1": 1222.2223,
+      "p5": 1226.1111,
+      "p50": 1235.2778,
+      "p95": 1476.3888,
+      "p99": 1483.0556,
+      "p99.9": 1488.8889
+    }
+  },
+  "rolling_note": "E(t) - E(t - W), sliding by one step, complete windows only. 'steady_state' windows start after the first compressor transition (no start-up pull-down).",
+  "active_power_threshold_w": 30.0,
+  "longest_active_s": {
+    "n": 310,
+    "mean": 1134.5484,
+    "std": 707.784,
+    "min": 180.0,
+    "max": 3970.0,
+    "p1": 721.8,
+    "p5": 794.5,
+    "p50": 900.0,
+    "p95": 3215.5,
+    "p99": 3614.6,
+    "p99.9": 3898.93
+  },
+  "active_note": "lengths of continuous stretches with power_w > 30 W (compressor and/or heater running); a defrost followed directly by the recovery ON segment is one stretch",
+  "integration_residual_wh": {
+    "n": 86397,
+    "mean": -0.0,
+    "std": 0.0,
+    "min": -0.0001,
+    "max": 0.0001,
+    "p1": -0.0001,
+    "p5": -0.0001,
+    "p50": 0.0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "p99.9": 0.0001
+  },
+  "integration_note": "dE - power_w * dt / 3600 between consecutive messages (dt = 10 s); non-zero only by the 4-decimal rounding of energy_wh_cumulative",
+  "power_levels_w": {
+    "5": 51229,
+    "105": 31571,
+    "305": 3600
+  }
+}

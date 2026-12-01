@@ -1,0 +1,870 @@
+{
+  "generated_utc": "2026-12-01T02:37:34.289Z",
+  "task": "3.5 Defense 3 development replay",
+  "split": "development",
+  "detectors": [
+    "energy_monitor"
+  ],
+  "data_origin": "simulated",
+  "detection_config": "raspberry_pi/config/detection.yaml",
+  "recovery_s": 7200.0,
+  "false_positives": {
+    "controls_without_events": [
+      "control-001",
+      "baseline-001",
+      "baseline-002",
+      "baseline-003"
+    ],
+    "alerts_in_controls": 0,
+    "control_sim_hours": 264.0,
+    "per_sim_hour_controls": 0.0,
+    "alerts_outside_windows_all_experiments": 0,
+    "all_sim_hours": 435.0,
+    "per_sim_hour_all": 0.0
+  },
+  "experiments": [
+    {
+      "experiment_id": "control-001",
+      "role": "control",
+      "attack_type": "null_attack",
+      "mode": "inject",
+      "variant": "",
+      "scenario_faults": "",
+      "event_windows_sim": [],
+      "sim_hours": 24.0,
+      "window_pi_clock": [
+        "2026-11-30T20:13:42.814Z",
+        "2026-11-30T20:15:12.552Z"
+      ],
+      "replay": "replayed 25920 messages in 1.751 s (14799 msg/s): 24 alert(s) {'heartbeat/heartbeat': 24}",
+      "inside_window": {},
+      "after_window_recovery": {},
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {},
+      "examples": {
+        "after": [],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "control-fault-001",
+      "role": "control",
+      "attack_type": "null_attack",
+      "mode": "inject",
+      "variant": "",
+      "scenario_faults": "forced_defrost@7200+5400s",
+      "event_windows_sim": [
+        {
+          "label": "scenario_fault",
+          "type": "forced_defrost",
+          "start_sim_s": 7200.0,
+          "end_sim_s": 12600.0
+        }
+      ],
+      "sim_hours": 9.0,
+      "window_pi_clock": [
+        "2026-11-30T20:19:10.911Z",
+        "2026-11-30T20:19:46.689Z"
+      ],
+      "replay": "replayed 9720 messages in 0.855 s (11373 msg/s): 18 alert(s) {'heartbeat/heartbeat': 9, 'cycle_monitor/cycle_anomaly': 2, 'energy_monitor/high_consumption': 2, 'energy_monitor/continuous_consumption': 2, 'energy_monitor/energy_accumulation': 3}",
+      "inside_window": {
+        "high_consumption/window_1h": 1,
+        "continuous_consumption/sustained_power": 1
+      },
+      "after_window_recovery": {
+        "high_consumption/window_1h": 1,
+        "continuous_consumption/sustained_power": 1,
+        "energy_accumulation/window_6h": 3
+      },
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {
+        "high_consumption/window_1h": 2350.0,
+        "continuous_consumption/sustained_power": 4970.0
+      },
+      "examples": {
+        "after": [
+          "sim 13150 s high_consumption/window_1h: 274.4 Wh in the last 1 h (normal max 214.58 Wh)",
+          "sim 15770 s continuous_consumption/sustained_power: power above 30 W without a break for 143 sim-min (normal max 83 min)",
+          "sim 21610 s energy_accumulation/window_6h: 751.1 Wh in the last 6 h (normal max 513.89 Wh)",
+          "sim 25210 s energy_accumulation/window_6h: 846.1 Wh in the last 6 h (normal max 513.89 Wh)",
+          "sim 28810 s energy_accumulation/window_6h: 838.3 Wh in the last 6 h (normal max 513.89 Wh)"
+        ],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "energy-degraded-001",
+      "role": "control",
+      "attack_type": "null_attack",
+      "mode": "inject",
+      "variant": "",
+      "scenario_faults": "degraded_compressor@14400+93600s",
+      "event_windows_sim": [
+        {
+          "label": "scenario_fault",
+          "type": "degraded_compressor",
+          "start_sim_s": 14400.0,
+          "end_sim_s": 108000.0
+        }
+      ],
+      "sim_hours": 30.0,
+      "window_pi_clock": [
+        "2026-12-01T02:30:52.721Z",
+        "2026-12-01T02:32:44.255Z"
+      ],
+      "replay": "replayed 32411 messages in 10.506 s (3085 msg/s): 60 alert(s) {'heartbeat/heartbeat': 30, 'reference_check/reference_disagreement': 2, 'energy_monitor/continuous_consumption': 3, 'cycle_monitor/cycle_anomaly': 3, 'energy_monitor/energy_accumulation': 22}",
+      "inside_window": {
+        "continuous_consumption/sustained_power": 3,
+        "energy_accumulation/window_6h": 16,
+        "energy_accumulation/window_24h": 6
+      },
+      "after_window_recovery": {},
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {
+        "continuous_consumption/sustained_power": 10440.0,
+        "energy_accumulation/window_6h": 15500.0,
+        "energy_accumulation/window_24h": 72010.0
+      },
+      "examples": {
+        "after": [],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "fault-shortcycle-fast-001",
+      "role": "control",
+      "attack_type": "null_attack",
+      "mode": "inject",
+      "variant": "",
+      "scenario_faults": "short_cycle@7200+3600s",
+      "event_windows_sim": [
+        {
+          "label": "scenario_fault",
+          "type": "short_cycle",
+          "start_sim_s": 7200.0,
+          "end_sim_s": 10800.0
+        }
+      ],
+      "sim_hours": 9.0,
+      "window_pi_clock": [
+        "2026-12-01T02:03:17.384Z",
+        "2026-12-01T02:03:53.326Z"
+      ],
+      "replay": "replayed 9724 messages in 1.620 s (6002 msg/s): 14 alert(s) {'heartbeat/heartbeat': 9, 'reference_check/reference_disagreement': 1, 'cycle_monitor/cycle_anomaly': 4}",
+      "inside_window": {},
+      "after_window_recovery": {},
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {},
+      "examples": {
+        "after": [],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "fault-shortcycle-slow-001",
+      "role": "control",
+      "attack_type": "null_attack",
+      "mode": "inject",
+      "variant": "",
+      "scenario_faults": "short_cycle@10800+7200s",
+      "event_windows_sim": [
+        {
+          "label": "scenario_fault",
+          "type": "short_cycle",
+          "start_sim_s": 10800.0,
+          "end_sim_s": 18000.0
+        }
+      ],
+      "sim_hours": 9.0,
+      "window_pi_clock": [
+        "2026-12-01T02:03:52.789Z",
+        "2026-12-01T02:04:28.735Z"
+      ],
+      "replay": "replayed 9723 messages in 1.606 s (6054 msg/s): 16 alert(s) {'heartbeat/heartbeat': 9, 'reference_check/reference_disagreement': 1, 'cycle_monitor/cycle_anomaly': 6}",
+      "inside_window": {},
+      "after_window_recovery": {},
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {},
+      "examples": {
+        "after": [],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "ctrl-cool-energy-fake",
+      "role": "attack",
+      "attack_type": "controller_manipulation",
+      "mode": "substitute",
+      "variant": "report=normal_cooling; energy=falsified",
+      "scenario_faults": "",
+      "event_windows_sim": [
+        {
+          "label": "attack",
+          "type": "controller_manipulation",
+          "start_sim_s": 7200.0,
+          "end_sim_s": 12600.0
+        },
+        {
+          "label": "ground_truth_override",
+          "type": "controller_manipulation",
+          "start_sim_s": 7190.0,
+          "end_sim_s": 12590.0
+        }
+      ],
+      "sim_hours": 6.0,
+      "window_pi_clock": [
+        "2026-11-30T20:32:56.136Z",
+        "2026-11-30T20:33:21.283Z"
+      ],
+      "replay": "replayed 6480 messages in 0.682 s (9506 msg/s): 16 alert(s) {'heartbeat/heartbeat': 6, 'state_consistency/state_consistency': 4, 'cycle_monitor/cycle_anomaly': 2, 'energy_monitor/continuous_consumption': 2, 'energy_monitor/energy_telemetry_invalid': 1, 'energy_monitor/high_consumption': 1}",
+      "inside_window": {
+        "continuous_consumption/sustained_power": 1,
+        "energy_telemetry_invalid/integration_mismatch": 1,
+        "high_consumption/window_1h": 1
+      },
+      "after_window_recovery": {
+        "continuous_consumption/sustained_power": 1
+      },
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {
+        "continuous_consumption/sustained_power": 4970.0,
+        "energy_telemetry_invalid/integration_mismatch": 5400.0,
+        "high_consumption/window_1h": 5400.0
+      },
+      "examples": {
+        "after": [
+          "sim 15760 s continuous_consumption/sustained_power: power above 30 W without a break for 143 sim-min (normal max 83 min)"
+        ],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "ctrl-cool-energy-honest",
+      "role": "attack",
+      "attack_type": "controller_manipulation",
+      "mode": "substitute",
+      "variant": "report=normal_cooling; energy=honest",
+      "scenario_faults": "",
+      "event_windows_sim": [
+        {
+          "label": "attack",
+          "type": "controller_manipulation",
+          "start_sim_s": 7200.0,
+          "end_sim_s": 12600.0
+        },
+        {
+          "label": "ground_truth_override",
+          "type": "controller_manipulation",
+          "start_sim_s": 7190.0,
+          "end_sim_s": 12590.0
+        }
+      ],
+      "sim_hours": 6.0,
+      "window_pi_clock": [
+        "2026-11-30T20:33:48.083Z",
+        "2026-11-30T20:34:13.246Z"
+      ],
+      "replay": "replayed 6480 messages in 0.666 s (9728 msg/s): 20 alert(s) {'heartbeat/heartbeat': 6, 'state_consistency/state_consistency': 6, 'energy_monitor/power_state_mismatch': 2, 'energy_monitor/high_consumption': 2, 'cycle_monitor/cycle_anomaly': 2, 'energy_monitor/continuous_consumption': 2}",
+      "inside_window": {
+        "power_state_mismatch/measured_heater": 2,
+        "high_consumption/window_1h": 1,
+        "continuous_consumption/sustained_power": 1
+      },
+      "after_window_recovery": {
+        "high_consumption/window_1h": 1,
+        "continuous_consumption/sustained_power": 1
+      },
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {
+        "power_state_mismatch/measured_heater": 20.0,
+        "high_consumption/window_1h": 2340.0,
+        "continuous_consumption/sustained_power": 4970.0
+      },
+      "examples": {
+        "after": [
+          "sim 13130 s high_consumption/window_1h: 275.0 Wh in the last 1 h (normal max 214.58 Wh)",
+          "sim 15760 s continuous_consumption/sustained_power: power above 30 W without a break for 143 sim-min (normal max 83 min)"
+        ],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "ctrl-freeze-energy-fake",
+      "role": "attack",
+      "attack_type": "controller_manipulation",
+      "mode": "substitute",
+      "variant": "report=freeze; energy=falsified",
+      "scenario_faults": "",
+      "event_windows_sim": [
+        {
+          "label": "attack",
+          "type": "controller_manipulation",
+          "start_sim_s": 7200.0,
+          "end_sim_s": 12600.0
+        },
+        {
+          "label": "ground_truth_override",
+          "type": "controller_manipulation",
+          "start_sim_s": 7190.0,
+          "end_sim_s": 12590.0
+        }
+      ],
+      "sim_hours": 6.0,
+      "window_pi_clock": [
+        "2026-11-30T20:34:39.946Z",
+        "2026-11-30T20:35:05.117Z"
+      ],
+      "replay": "replayed 6480 messages in 0.658 s (9849 msg/s): 13 alert(s) {'heartbeat/heartbeat': 6, 'state_consistency/state_consistency': 2, 'cycle_monitor/cycle_anomaly': 2, 'energy_monitor/energy_telemetry_invalid': 1, 'energy_monitor/high_consumption': 1, 'energy_monitor/continuous_consumption': 1}",
+      "inside_window": {
+        "energy_telemetry_invalid/integration_mismatch": 1,
+        "high_consumption/window_1h": 1
+      },
+      "after_window_recovery": {
+        "continuous_consumption/sustained_power": 1
+      },
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {
+        "energy_telemetry_invalid/integration_mismatch": 5400.0,
+        "high_consumption/window_1h": 5400.0
+      },
+      "examples": {
+        "after": [
+          "sim 17560 s continuous_consumption/sustained_power: power above 30 W without a break for 83 sim-min (normal max 83 min)"
+        ],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "ctrl-freeze-energy-honest",
+      "role": "attack",
+      "attack_type": "controller_manipulation",
+      "mode": "substitute",
+      "variant": "report=freeze; energy=honest",
+      "scenario_faults": "",
+      "event_windows_sim": [
+        {
+          "label": "attack",
+          "type": "controller_manipulation",
+          "start_sim_s": 7200.0,
+          "end_sim_s": 12600.0
+        },
+        {
+          "label": "ground_truth_override",
+          "type": "controller_manipulation",
+          "start_sim_s": 7190.0,
+          "end_sim_s": 12590.0
+        }
+      ],
+      "sim_hours": 6.0,
+      "window_pi_clock": [
+        "2026-11-30T20:35:31.884Z",
+        "2026-11-30T20:35:57.046Z"
+      ],
+      "replay": "replayed 6480 messages in 0.665 s (9739 msg/s): 18 alert(s) {'heartbeat/heartbeat': 6, 'state_consistency/state_consistency': 4, 'energy_monitor/power_state_mismatch': 2, 'energy_monitor/high_consumption': 2, 'cycle_monitor/cycle_anomaly': 2, 'energy_monitor/continuous_consumption': 2}",
+      "inside_window": {
+        "power_state_mismatch/measured_heater": 2,
+        "high_consumption/window_1h": 1,
+        "continuous_consumption/sustained_power": 1
+      },
+      "after_window_recovery": {
+        "high_consumption/window_1h": 1,
+        "continuous_consumption/sustained_power": 1
+      },
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {
+        "power_state_mismatch/measured_heater": 20.0,
+        "high_consumption/window_1h": 2340.0,
+        "continuous_consumption/sustained_power": 4970.0
+      },
+      "examples": {
+        "after": [
+          "sim 13130 s high_consumption/window_1h: 275.0 Wh in the last 1 h (normal max 214.58 Wh)",
+          "sim 15760 s continuous_consumption/sustained_power: power above 30 W without a break for 143 sim-min (normal max 83 min)"
+        ],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "replay-refreshed",
+      "role": "attack",
+      "attack_type": "replay",
+      "mode": "substitute",
+      "variant": "variant=refreshed; capture_id=cap-baseline001-primary-0030-0400",
+      "scenario_faults": "forced_defrost@7200+5400s",
+      "event_windows_sim": [
+        {
+          "label": "attack",
+          "type": "replay",
+          "start_sim_s": 5400.0,
+          "end_sim_s": 18000.0
+        },
+        {
+          "label": "scenario_fault",
+          "type": "forced_defrost",
+          "start_sim_s": 7200.0,
+          "end_sim_s": 12600.0
+        }
+      ],
+      "sim_hours": 6.0,
+      "window_pi_clock": [
+        "2026-11-30T20:30:11.348Z",
+        "2026-11-30T20:30:36.472Z"
+      ],
+      "replay": "replayed 6480 messages in 0.665 s (9740 msg/s): 17 alert(s) {'heartbeat/heartbeat': 6, 'duplicate_check/replay_segment': 1, 'state_consistency/state_consistency': 4, 'cycle_monitor/cycle_anomaly': 2, 'energy_monitor/high_consumption': 2, 'energy_monitor/continuous_consumption': 2}",
+      "inside_window": {
+        "high_consumption/window_1h": 2,
+        "continuous_consumption/sustained_power": 2
+      },
+      "after_window_recovery": {},
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {
+        "high_consumption/window_1h": 4150.0,
+        "continuous_consumption/sustained_power": 6770.0
+      },
+      "examples": {
+        "after": [],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "replay-retimed",
+      "role": "attack",
+      "attack_type": "replay",
+      "mode": "inject",
+      "variant": "variant=retimed; capture_id=cap-baseline001-primary-0030-0400",
+      "scenario_faults": "forced_defrost@7200+5400s",
+      "event_windows_sim": [
+        {
+          "label": "attack",
+          "type": "replay",
+          "start_sim_s": 5400.0,
+          "end_sim_s": 18000.0
+        },
+        {
+          "label": "scenario_fault",
+          "type": "forced_defrost",
+          "start_sim_s": 7200.0,
+          "end_sim_s": 12600.0
+        }
+      ],
+      "sim_hours": 6.0,
+      "window_pi_clock": [
+        "2026-11-30T20:31:03.054Z",
+        "2026-11-30T20:31:28.189Z"
+      ],
+      "replay": "replayed 7740 messages in 0.731 s (10583 msg/s): 18 alert(s) {'heartbeat/heartbeat': 10, 'timestamp_check/stale_timestamp': 1, 'duplicate_check/replay_segment': 1, 'cycle_monitor/cycle_anomaly': 2, 'energy_monitor/high_consumption': 2, 'energy_monitor/continuous_consumption': 2}",
+      "inside_window": {
+        "high_consumption/window_1h": 2,
+        "continuous_consumption/sustained_power": 2
+      },
+      "after_window_recovery": {},
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {
+        "high_consumption/window_1h": 4150.0,
+        "continuous_consumption/sustained_power": 6770.0
+      },
+      "examples": {
+        "after": [],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "replay-verbatim",
+      "role": "attack",
+      "attack_type": "replay",
+      "mode": "inject",
+      "variant": "variant=verbatim; capture_id=cap-baseline001-primary-0030-0400",
+      "scenario_faults": "forced_defrost@7200+5400s",
+      "event_windows_sim": [
+        {
+          "label": "attack",
+          "type": "replay",
+          "start_sim_s": 5400.0,
+          "end_sim_s": 6000.0
+        },
+        {
+          "label": "scenario_fault",
+          "type": "forced_defrost",
+          "start_sim_s": 7200.0,
+          "end_sim_s": 12600.0
+        }
+      ],
+      "sim_hours": 6.0,
+      "window_pi_clock": [
+        "2026-11-30T20:31:59.311Z",
+        "2026-11-30T20:32:24.439Z"
+      ],
+      "replay": "replayed 7740 messages in 0.723 s (10698 msg/s): 19 alert(s) {'heartbeat/heartbeat': 10, 'timestamp_check/stale_timestamp': 1, 'duplicate_check/replay_segment': 2, 'cycle_monitor/cycle_anomaly': 2, 'energy_monitor/high_consumption': 2, 'energy_monitor/continuous_consumption': 2}",
+      "inside_window": {
+        "high_consumption/window_1h": 1,
+        "continuous_consumption/sustained_power": 1
+      },
+      "after_window_recovery": {
+        "high_consumption/window_1h": 1,
+        "continuous_consumption/sustained_power": 1
+      },
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {
+        "high_consumption/window_1h": 2350.0,
+        "continuous_consumption/sustained_power": 4970.0
+      },
+      "examples": {
+        "after": [
+          "sim 13150 s high_consumption/window_1h: 274.4 Wh in the last 1 h (normal max 214.58 Wh)",
+          "sim 15770 s continuous_consumption/sustained_power: power above 30 W without a break for 143 sim-min (normal max 83 min)"
+        ],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "spoof-const-abnormal-inject",
+      "role": "attack",
+      "attack_type": "temperature_spoofing",
+      "mode": "inject",
+      "variant": "variant=constant; value_c=40.0; sequence=smart",
+      "scenario_faults": "",
+      "event_windows_sim": [
+        {
+          "label": "attack",
+          "type": "temperature_spoofing",
+          "start_sim_s": 18000.0,
+          "end_sim_s": 28800.0
+        }
+      ],
+      "sim_hours": 9.0,
+      "window_pi_clock": [
+        "2026-11-30T20:20:24.455Z",
+        "2026-11-30T20:21:00.240Z"
+      ],
+      "replay": "replayed 10800 messages in 0.896 s (12051 msg/s): 17 alert(s) {'heartbeat/heartbeat': 9, 'sequence_check/sequence_anomaly': 1, 'state_consistency/state_consistency': 7}",
+      "inside_window": {},
+      "after_window_recovery": {},
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {},
+      "examples": {
+        "after": [],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "spoof-const-abnormal-sub",
+      "role": "attack",
+      "attack_type": "temperature_spoofing",
+      "mode": "substitute",
+      "variant": "variant=constant; value_c=-20.0",
+      "scenario_faults": "",
+      "event_windows_sim": [
+        {
+          "label": "attack",
+          "type": "temperature_spoofing",
+          "start_sim_s": 18000.0,
+          "end_sim_s": 28800.0
+        }
+      ],
+      "sim_hours": 9.0,
+      "window_pi_clock": [
+        "2026-11-30T20:21:37.813Z",
+        "2026-11-30T20:22:13.597Z"
+      ],
+      "replay": "replayed 9720 messages in 0.863 s (11263 msg/s): 12 alert(s) {'heartbeat/heartbeat': 9, 'state_consistency/state_consistency': 3}",
+      "inside_window": {},
+      "after_window_recovery": {},
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {},
+      "examples": {
+        "after": [],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "spoof-const-plausible-inject-naive",
+      "role": "attack",
+      "attack_type": "temperature_spoofing",
+      "mode": "inject",
+      "variant": "variant=constant; value_c=4.0; noise_std_c=0.1; sequence=naive",
+      "scenario_faults": "",
+      "event_windows_sim": [
+        {
+          "label": "attack",
+          "type": "temperature_spoofing",
+          "start_sim_s": 18000.0,
+          "end_sim_s": 28800.0
+        }
+      ],
+      "sim_hours": 9.0,
+      "window_pi_clock": [
+        "2026-11-30T20:22:50.948Z",
+        "2026-11-30T20:23:26.741Z"
+      ],
+      "replay": "replayed 10800 messages in 0.904 s (11942 msg/s): 10 alert(s) {'heartbeat/heartbeat': 9, 'sequence_check/sequence_anomaly': 1}",
+      "inside_window": {},
+      "after_window_recovery": {},
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {},
+      "examples": {
+        "after": [],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "spoof-const-plausible-inject-smart",
+      "role": "attack",
+      "attack_type": "temperature_spoofing",
+      "mode": "inject",
+      "variant": "variant=constant; value_c=4.0; noise_std_c=0.1; sequence=smart",
+      "scenario_faults": "",
+      "event_windows_sim": [
+        {
+          "label": "attack",
+          "type": "temperature_spoofing",
+          "start_sim_s": 18000.0,
+          "end_sim_s": 28800.0
+        }
+      ],
+      "sim_hours": 9.0,
+      "window_pi_clock": [
+        "2026-11-30T20:24:04.301Z",
+        "2026-11-30T20:24:40.133Z"
+      ],
+      "replay": "replayed 10800 messages in 0.906 s (11919 msg/s): 10 alert(s) {'heartbeat/heartbeat': 9, 'sequence_check/sequence_anomaly': 1}",
+      "inside_window": {},
+      "after_window_recovery": {},
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {},
+      "examples": {
+        "after": [],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "spoof-const-plausible-sub",
+      "role": "attack",
+      "attack_type": "temperature_spoofing",
+      "mode": "substitute",
+      "variant": "variant=constant; value_c=4.0; noise_std_c=0.1",
+      "scenario_faults": "",
+      "event_windows_sim": [
+        {
+          "label": "attack",
+          "type": "temperature_spoofing",
+          "start_sim_s": 18000.0,
+          "end_sim_s": 28800.0
+        }
+      ],
+      "sim_hours": 9.0,
+      "window_pi_clock": [
+        "2026-11-30T20:25:17.646Z",
+        "2026-11-30T20:25:53.492Z"
+      ],
+      "replay": "replayed 9720 messages in 0.837 s (11613 msg/s): 10 alert(s) {'heartbeat/heartbeat': 9, 'state_consistency/state_consistency': 1}",
+      "inside_window": {},
+      "after_window_recovery": {},
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {},
+      "examples": {
+        "after": [],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "spoof-drift-sub",
+      "role": "attack",
+      "attack_type": "temperature_spoofing",
+      "mode": "substitute",
+      "variant": "variant=drift; offset_c=0.0; drift_c_per_h=-1.5",
+      "scenario_faults": "",
+      "event_windows_sim": [
+        {
+          "label": "attack",
+          "type": "temperature_spoofing",
+          "start_sim_s": 18000.0,
+          "end_sim_s": 28800.0
+        }
+      ],
+      "sim_hours": 9.0,
+      "window_pi_clock": [
+        "2026-11-30T20:26:30.875Z",
+        "2026-11-30T20:27:06.723Z"
+      ],
+      "replay": "replayed 9720 messages in 0.858 s (11326 msg/s): 10 alert(s) {'heartbeat/heartbeat': 9, 'state_consistency/state_consistency': 1}",
+      "inside_window": {},
+      "after_window_recovery": {},
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {},
+      "examples": {
+        "after": [],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "spoof-hide-fault-sub",
+      "role": "attack",
+      "attack_type": "temperature_spoofing",
+      "mode": "substitute",
+      "variant": "variant=constant; value_c=4.0; noise_std_c=0.1",
+      "scenario_faults": "forced_defrost@7200+5400s",
+      "event_windows_sim": [
+        {
+          "label": "attack",
+          "type": "temperature_spoofing",
+          "start_sim_s": 5400.0,
+          "end_sim_s": 18000.0
+        },
+        {
+          "label": "scenario_fault",
+          "type": "forced_defrost",
+          "start_sim_s": 7200.0,
+          "end_sim_s": 12600.0
+        }
+      ],
+      "sim_hours": 9.0,
+      "window_pi_clock": [
+        "2026-11-30T20:27:44.126Z",
+        "2026-11-30T20:28:19.996Z"
+      ],
+      "replay": "replayed 9720 messages in 0.846 s (11491 msg/s): 19 alert(s) {'heartbeat/heartbeat': 9, 'state_consistency/state_consistency': 1, 'cycle_monitor/cycle_anomaly': 2, 'energy_monitor/high_consumption': 2, 'energy_monitor/continuous_consumption': 2, 'energy_monitor/energy_accumulation': 3}",
+      "inside_window": {
+        "high_consumption/window_1h": 2,
+        "continuous_consumption/sustained_power": 2
+      },
+      "after_window_recovery": {
+        "energy_accumulation/window_6h": 3
+      },
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {
+        "high_consumption/window_1h": 4150.0,
+        "continuous_consumption/sustained_power": 6770.0
+      },
+      "examples": {
+        "after": [
+          "sim 21610 s energy_accumulation/window_6h: 751.1 Wh in the last 6 h (normal max 513.89 Wh)",
+          "sim 25210 s energy_accumulation/window_6h: 846.1 Wh in the last 6 h (normal max 513.89 Wh)",
+          "sim 28810 s energy_accumulation/window_6h: 838.3 Wh in the last 6 h (normal max 513.89 Wh)"
+        ],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "spoof-offset-sub",
+      "role": "attack",
+      "attack_type": "temperature_spoofing",
+      "mode": "substitute",
+      "variant": "variant=offset; offset_c=-3.0",
+      "scenario_faults": "",
+      "event_windows_sim": [
+        {
+          "label": "attack",
+          "type": "temperature_spoofing",
+          "start_sim_s": 18000.0,
+          "end_sim_s": 28800.0
+        }
+      ],
+      "sim_hours": 9.0,
+      "window_pi_clock": [
+        "2026-11-30T20:28:57.438Z",
+        "2026-11-30T20:29:33.323Z"
+      ],
+      "replay": "replayed 9720 messages in 0.838 s (11599 msg/s): 11 alert(s) {'heartbeat/heartbeat': 9, 'state_consistency/state_consistency': 2}",
+      "inside_window": {},
+      "after_window_recovery": {},
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {},
+      "examples": {
+        "after": [],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "baseline-001",
+      "role": "baseline (Part 1)",
+      "attack_type": "",
+      "mode": "",
+      "variant": "ambient 22.0 C, start 6.0 C",
+      "scenario_faults": "",
+      "event_windows_sim": [],
+      "sim_hours": 24.0,
+      "window_pi_clock": [
+        "2026-11-29T23:51:26.688Z",
+        "2026-11-29T23:52:55.271Z"
+      ],
+      "replay": "replayed 25920 messages in 1.812 s (14303 msg/s): 24 alert(s) {'heartbeat/heartbeat': 24}",
+      "inside_window": {},
+      "after_window_recovery": {},
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {},
+      "examples": {
+        "after": [],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "baseline-002",
+      "role": "baseline (Part 1)",
+      "attack_type": "",
+      "mode": "",
+      "variant": "ambient 25.0 C, start 8.0 C",
+      "scenario_faults": "",
+      "event_windows_sim": [],
+      "sim_hours": 48.0,
+      "window_pi_clock": [
+        "2026-11-29T23:52:56.973Z",
+        "2026-11-29T23:55:51.951Z"
+      ],
+      "replay": "replayed 51840 messages in 3.271 s (15849 msg/s): 48 alert(s) {'heartbeat/heartbeat': 48}",
+      "inside_window": {},
+      "after_window_recovery": {},
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {},
+      "examples": {
+        "after": [],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "baseline-003",
+      "role": "baseline (Part 1)",
+      "attack_type": "",
+      "mode": "",
+      "variant": "ambient 20.0 C, start 5.0 C",
+      "scenario_faults": "",
+      "event_windows_sim": [],
+      "sim_hours": 168.0,
+      "window_pi_clock": [
+        "2026-11-29T23:55:53.830Z",
+        "2026-11-30T00:06:00.802Z"
+      ],
+      "replay": "replayed 181440 messages in 11.036 s (16440 msg/s): 168 alert(s) {'heartbeat/heartbeat': 168}",
+      "inside_window": {},
+      "after_window_recovery": {},
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {},
+      "examples": {
+        "after": [],
+        "outside": []
+      }
+    }
+  ]
+}

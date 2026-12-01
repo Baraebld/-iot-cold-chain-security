@@ -8,7 +8,8 @@ For every development experiment in datasets/attacks/index.csv (evaluation exper
      scenario_fault (physical faults such as the stuck heater or short-cycling):
        inside     sim_time_s inside a labelled window
        after      within recovery_s after a window ends (the fridge recovering from the event, e.g. the long
-                  compressor ON segment after a stuck heater: a real abnormal cycle caused by the event)
+                  compressor ON segment after a stuck heater: a real abnormal cycle caused by the event), or, for an
+                  alert on a rolling window (evidence window_s), while that window still overlaps the event
        outside    everything else = FALSE POSITIVE (in a control without events: every alert)
      Alerts on a foreign run_id (e.g. a verbatim replay of another run) are counted separately.
   3. the Part 1 DEVELOPMENT baselines (datasets/baseline/index.csv, split development: 240 sim-h at 20-25 C ambient,
@@ -49,12 +50,13 @@ def windows(run_dir: Path, null_attack: bool) -> list[dict[str, Any]]:
     return out
 
 
-def classify(alerts: list[dict[str, Any]], exp: str, wins: list[dict[str, Any]], recovery_s: float) -> dict[str, Any]:
+def classify(alerts: list[dict[str, Any]], exp: str, wins: list[dict[str, Any]], recovery_s: float,
+             detectors: tuple[str, ...] = DEFENSE2) -> dict[str, Any]:
     buckets: dict[str, Counter[str]] = {b: Counter() for b in ("inside", "after", "outside", "foreign_run")}
     delay: dict[str, float] = {}
     examples: dict[str, list[str]] = {"after": [], "outside": []}
     for a in alerts:
-        if a["detector"] not in DEFENSE2:
+        if a["detector"] not in detectors:
             continue
         key = f"{a['type']}/{a['evidence']['kind']}"
         t = a.get("sim_time_s")
@@ -65,7 +67,8 @@ def classify(alerts: list[dict[str, Any]], exp: str, wins: list[dict[str, Any]],
         if hit:
             b = "inside"
             delay.setdefault(key, t - min(w["start_sim_s"] for w in hit))
-        elif any(w["end_sim_s"] < t <= w["end_sim_s"] + recovery_s for w in wins):
+        elif any(w["end_sim_s"] < t <= w["end_sim_s"] + max(recovery_s, float(a["evidence"].get("window_s") or 0))
+                 for w in wins):   # a rolling-window feature still contains the event until its window has passed
             b = "after"
         else:
             b = "outside"
@@ -77,7 +80,10 @@ def classify(alerts: list[dict[str, Any]], exp: str, wins: list[dict[str, Any]],
             "first_alert_after_window_start_sim_s": delay, "examples": examples}
 
 
-def main(argv: list[str] | None = None) -> int:
+def main(argv: list[str] | None = None, detectors: tuple[str, ...] = DEFENSE2, out: Path = OUT,
+         name: str = "Defense 2", task: str = "3.4", module: str = "pc.analysis.defense2_dev_replay") -> int:
+    OUT = out  # noqa: N806
+    sub = out.name
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--host", default="coldpi")
     ap.add_argument("--recovery-s", type=float, default=7200.0,
@@ -103,9 +109,9 @@ def main(argv: list[str] | None = None) -> int:
         until = to_iso_z(parse_iso_z(meta["finished_utc"]) + off + timedelta(seconds=1))
         wins = windows(d, r["attack_type"] == "null_attack")
         local = OUT / "alerts" / f"{exp}.jsonl"
-        summary = replay_on_pi(args.host, exp, since, until, local, sub="defense2")
+        summary = replay_on_pi(args.host, exp, since, until, local, sub=sub)
         alerts = [json.loads(x) for x in local.read_text(encoding="utf-8").splitlines() if x.strip()]
-        c = classify(alerts, exp, wins, args.recovery_s)
+        c = classify(alerts, exp, wins, args.recovery_s, detectors)
         results.append({"experiment_id": exp, "role": r["role"], "attack_type": r["attack_type"], "mode": r["mode"],
                         "variant": r["variant"], "scenario_faults": r["scenario_faults"], "event_windows_sim": wins,
                         "sim_hours": sim_h[exp], "window_pi_clock": [since, until], "replay": summary, **c})
@@ -124,9 +130,9 @@ def main(argv: list[str] | None = None) -> int:
             until = to_iso_z(parse_iso_z(meta["finished_utc"]) + off + timedelta(seconds=1))
             sim_h[bid] = meta["simulation"]["duration_sim_s"] / 3600 if "simulation" in meta else                 float(meta["duration_sim_s"]) / 3600
             local = OUT / "alerts" / f"{bid}.jsonl"
-            summary = replay_on_pi(args.host, bid, since, until, local, sub="defense2")
+            summary = replay_on_pi(args.host, bid, since, until, local, sub=sub)
             alerts = [json.loads(x) for x in local.read_text(encoding="utf-8").splitlines() if x.strip()]
-            c = classify(alerts, bid, [], args.recovery_s)
+            c = classify(alerts, bid, [], args.recovery_s, detectors)
             results.append({"experiment_id": bid, "role": "baseline (Part 1)", "attack_type": "", "mode": "",
                             "variant": f"ambient {b['ambient_temperature_c']} C, start {b['initial_temperature_c']} C",
                             "scenario_faults": "", "event_windows_sim": [], "sim_hours": sim_h[bid],
@@ -136,7 +142,8 @@ def main(argv: list[str] | None = None) -> int:
     n_fp = lambda x: sum(x["outside_window_false_positive"].values())  # noqa: E731
     fp_ctrl, h_ctrl = sum(n_fp(x) for x in controls), sum(x["sim_hours"] for x in controls)
     fp_all, h_all = sum(n_fp(x) for x in results), sum(x["sim_hours"] for x in results)
-    report = {"generated_utc": utc_now_iso(), "task": "3.4 Defense 2 development replay", "split": "development",
+    report = {"generated_utc": utc_now_iso(), "task": f"{task} {name} development replay", "split": "development",
+              "detectors": list(detectors),
               "data_origin": "simulated", "detection_config": "raspberry_pi/config/detection.yaml",
               "recovery_s": args.recovery_s,
               "false_positives": {"controls_without_events": [x["experiment_id"] for x in controls],
@@ -147,8 +154,8 @@ def main(argv: list[str] | None = None) -> int:
               "experiments": results}
     (OUT / "dev_replay.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
     fmt = lambda dd: ", ".join(f"{k.split('/')[1]} ×{v}" for k, v in sorted(dd.items())) or "–"  # noqa: E731
-    lines = ["# Defense 2: offline replay of the development experiments", "",
-             f"Generated {report['generated_utc']} by `python -m pc.analysis.defense2_dev_replay` "
+    lines = [f"# {name}: offline replay of the development experiments", "",
+             f"Generated {report['generated_utc']} by `python -m {module}` "
              f"(config `raspberry_pi/config/detection.yaml`, recovery {args.recovery_s:g} sim-s). SIMULATED data.", "",
              f"False positives: **{fp_ctrl}** alerts in {h_ctrl:g} sim-h of event-free controls; **{fp_all}** outside "
              f"any labelled window in all {len(results)} development experiments ({h_all:g} sim-h).", "",

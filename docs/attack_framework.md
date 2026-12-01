@@ -106,6 +106,12 @@ scenario:                        # optional (Task 2.2): PHYSICAL events in the s
       on_s: 60
       off_s: 60
       description: compressor relay chattering
+    - type: degraded_compressor  # Task 3.5, Refrigerator.force_degraded_compressor(): while running the compressor
+      start_offset_s: 14400      #   draws power_factor x rated power and delivers cooling_factor x rated cooling
+      duration_s: 93600
+      power_factor: 1.15
+      cooling_factor: 0.6
+      description: worn compressor
 ```
 
 A scenario fault is **not** the attack. It changes the TrueState (the true temperature) and is the reason an
@@ -113,7 +119,7 @@ attack can matter, e.g. hiding a real excursion. It shows up in `ground_truth.cs
 and as a `scenario_fault` row in `labels.csv`, with the interval the fault ACTUALLY ran. Its start can be
 deferred by the compressor's minimum ON time. A `short_cycle` fault has no `defrost_source` mark (the ground-truth
 CSV keeps the Part 1 columns); its steps are the `scenario_fault` label row, and `compressor_actual` in
-`ground_truth.csv` shows the true switching. The abnormal-cycle experiments (`fault-shortcycle-*`, Task 3.4) are
+`ground_truth.csv` shows the true switching (`degraded_compressor`: the true `power_w`). The abnormal-cycle (`fault-shortcycle-*`, Task 3.4) and abnormal-energy (`energy-degraded-*`, Task 3.5) experiments are
 null-attack runs with such a fault and role `control`: nothing is attacked, so every report is honest.
 
 Run: `python -m pc.attacks.attack_runner control-001` (`--overwrite` to replace, `--no-mqtt` for an offline

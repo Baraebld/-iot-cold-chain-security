@@ -144,7 +144,8 @@ def plot(run_dir: Path, out: Path | None = None, split: str | None = None) -> Pa
         names.append("null-attack window (nothing sent)" if null else "attack window (labels.csv)")
     if any(lab["label"] == "scenario_fault" for lab in labels):
         handles.append(Patch(facecolor="white", edgecolor=FAULT_HATCH, hatch="////", linewidth=0.6))
-        what = {"forced_defrost": "defrost heater stuck ON", "short_cycle": "compressor short-cycling"}
+        what = {"forced_defrost": "defrost heater stuck ON", "short_cycle": "compressor short-cycling",
+                "degraded_compressor": "degraded compressor"}
         kinds = sorted({what.get(lab["attack_type"], lab["attack_type"]) for lab in labels
                         if lab["label"] == "scenario_fault"})
         names.append(f"scenario fault: {', '.join(kinds)} (physical, not an attack)")

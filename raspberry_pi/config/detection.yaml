@@ -127,6 +127,34 @@ detectors:
       power_k: 2                   # 2 consecutive mismatching steps (one late/out-of-order sample never alerts)
       realert_sim_s: 3600
 
+  # ---------------------------------------------------------------- Defense 3: energy anomaly detection (Task 3.5)
+  # Limits = the MAXIMUM of the development baselines (datasets/processed/energy_baseline.json, baseline-001..003,
+  # 264 sim-h at 20-25 C ambient, start-up included) x 1.25. Not mean + k*std: the 1 h energy is bimodal (with / without
+  # a defrost: mean 54, max 172 Wh), and an upper percentile of 264 sim-h would by construction be exceeded in normal
+  # operation (p99.9 = ~16 sim-min per 264 h above the limit). Energy rises ~4 %/K of ambient (1235 Wh/day at 20 C,
+  # 1478 at 25 C), so x1.25 leaves room for a ~30 C room. pytest recomputes the limits from the JSON.
+  - type: energy_monitor
+    enabled: true
+    params:
+      baseline_source: datasets/processed/energy_baseline.json
+      window_1h_max_wh: 214.58     # 1.25 x 171.6667 (1 h with a full defrost + recovery)
+      window_6h_max_wh: 513.89     # 1.25 x 411.1111
+      window_24h_max_wh: 1877.43   # 1.25 x 1501.9444 (warm 25 C room, baseline-002)
+      continuous_max_s: 4962.5     # 1.25 x 3970 s: longest normal stretch above 30 W (defrost + recovery ON)
+      active_power_w: 30           # above standby 5 W + tolerance: compressor or heater running
+      # power levels 5 / 105 / 305 W (baseline_stats.json power.levels); same tolerance as Defense 2
+      standby_power_w: 5
+      compressor_power_w: 100
+      heater_power_w: 300
+      power_tolerance_w: 25
+      power_k: 2
+      # integration check: residual on the development baselines is +-0.0001 Wh (4-decimal rounding only);
+      # 0.0005 Wh + 1 % covers rounding and a real meter's integration error
+      integration_abs_tol_wh: 0.0005
+      integration_rel_tol: 0.01
+      max_plausible_power_w: 1000  # 2.5 x the highest normal level (405 W with compressor + heater)
+      realert_sim_s: 3600
+
   - type: crash_test           # deliberately raises; only to demonstrate isolation. NEVER enable in experiments
     enabled: false
     params:

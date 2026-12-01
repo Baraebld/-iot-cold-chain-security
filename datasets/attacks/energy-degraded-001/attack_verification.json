@@ -1,0 +1,97 @@
+{
+  "verified_utc": "2026-12-01T02:32:45.947Z",
+  "data_origin": "simulated",
+  "effect": {
+    "window_steps": [
+      1080,
+      1439
+    ],
+    "window_sim_s": [
+      10800.0,
+      14400.0
+    ],
+    "mode": "inject",
+    "spoofed_messages_sent": 0,
+    "legit_primary_messages_in_window": 360,
+    "abs_reported_minus_true_c": {
+      "n": 0
+    },
+    "abs_legit_minus_true_outside_window_c": {
+      "n": 10440,
+      "mean": 0.07984167890440533,
+      "median": 0.06727049169109423,
+      "p95": 0.1971870562279188,
+      "min": 3.780438454281665e-06,
+      "max": 0.376119402565235
+    },
+    "true_temperature_in_window_c": {
+      "min": 3.0145835979719777,
+      "max": 4.8018692173244695
+    },
+    "spoofed_values_c": {},
+    "minutes_true_above_limit_in_window": 0.0,
+    "minutes_true_above_limit_hidden_on_primary": 0.0,
+    "cold_chain_limit_c": 8.0,
+    "sequence": {
+      "spoof_first": null,
+      "spoof_last": null,
+      "legit_first_in_window": 1080,
+      "spoof_equal_to_legit_same_step": 0
+    },
+    "devices_in_spoofed_messages": [],
+    "scenario_faults": [
+      {
+        "experiment_id": "energy-degraded-001",
+        "run_id": "energy-degraded-001",
+        "label": "scenario_fault",
+        "attack_type": "degraded_compressor",
+        "mode": "",
+        "target_topics": "",
+        "planned_start_sim_s": "14400.0",
+        "planned_end_sim_s": "108000.0",
+        "start_sim_s": "14400.0",
+        "end_sim_s": "108000.0",
+        "first_attacked_step": "1441",
+        "last_attacked_step": "10800",
+        "attacked_steps": "9360",
+        "start_wall_utc": "2026-12-01T02:31:08.425Z",
+        "end_wall_utc": "2026-12-01T02:32:42.017Z",
+        "truncated_by_run_end": "False"
+      }
+    ]
+  },
+  "pi_db": {
+    "run_id": "energy-degraded-001",
+    "since_pi": "2026-12-01T02:30:48.722Z",
+    "until_pi": "2026-12-01T02:33:13.256Z",
+    "clock_offset_used_s": -0.212016,
+    "sent_published": 32400,
+    "pi_rows": 32400,
+    "matched": 32400,
+    "missing": 0,
+    "extra": 0,
+    "invalid_rows_in_window": 0,
+    "per_source": {
+      "simulator": {
+        "sent": 32400,
+        "in_pi_db": 32400
+      }
+    },
+    "run_ids_published": {
+      "energy-degraded-001": 32400
+    },
+    "match": true,
+    "export": {
+      "energy-degraded-001": {
+        "counts": {
+          "primary_temperature": 10800,
+          "controller_telemetry": 10800,
+          "energy": 10800,
+          "invalid_messages": 0
+        },
+        "exported_utc_pc": "2026-12-01T02:32:45.239Z"
+      }
+    }
+  },
+  "summary": "primary temperature not attacked (inject); true 3.01..4.80 C in the window; Pi DB 32400/32400 messages matched, 0 missing, 0 extra"
+}

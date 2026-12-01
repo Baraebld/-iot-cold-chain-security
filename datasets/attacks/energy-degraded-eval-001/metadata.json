@@ -1,0 +1,248 @@
+{
+  "experiment_id": "energy-degraded-eval-001",
+  "run_id": "energy-degraded-eval-001",
+  "data_origin": "simulated",
+  "description": "HELD-OUT abnormal energy consumption: degraded compressor from 6 h to 30 h, 1.2 x rated power, 0.5 x rated cooling. No attack.",
+  "attack": {
+    "type": "null_attack",
+    "threat_scenario": "CONTROL, no adversarial action. The attack framework runs exactly as for a real attack: the attacker MQTT connection (inject mode) or the interception point (substitute mode), the window scheduling and the labelling. The attack sends nothing extra and passes intercepted values through unchanged. Any difference from a baseline run with the same seed would therefore be an artefact of the framework, not of an attack.",
+    "mode": "inject",
+    "start_offset_s": 18000.0,
+    "duration_s": 3600.0,
+    "end_offset_s": 21600.0,
+    "target_topics": [
+      "primary",
+      "controller",
+      "energy"
+    ],
+    "params": {},
+    "expected_effect": "Nothing is attacked. Ground truth contains the degraded-compressor fault; reports are honest.",
+    "mqtt_user": "attacker"
+  },
+  "expected_effect": "Nothing is attacked. Ground truth contains the degraded-compressor fault; reports are honest.",
+  "observed_effect": {
+    "status": "verified",
+    "verified_utc": "2026-12-01T02:34:52.039Z",
+    "by": "pc/analysis/verify_attacks.py",
+    "checks_passed": true,
+    "summary": "control: no attacker message; every report equals the true device value; ground truth == Part 1 baseline for 2160 steps",
+    "attack_specific": null,
+    "measured": {
+      "attack_window_sim_h": [
+        5.0,
+        6.0
+      ],
+      "attacked_steps": 360,
+      "attacker_messages": {},
+      "true_temperature_in_window_c": {
+        "min": 3.153,
+        "max": 4.897
+      },
+      "minutes_true_above_8c_in_window": 0.0,
+      "minutes_true_above_8c_hidden_on_primary": 0.0,
+      "device_path_primary_minus_true_abs_c": {
+        "mean": 0.084,
+        "max": 0.293
+      },
+      "device_path_mismatch_steps_in_window": {
+        "reported_temperature_c": 0,
+        "reported_compressor": 0,
+        "reported_defrost": 0,
+        "reported_power_w": 0,
+        "reported_energy_wh_cumulative": 0
+      },
+      "ground_truth_vs_control": {
+        "identical_to_baseline_steps": 2160
+      },
+      "pi_db": {
+        "matched": 32400,
+        "sent_published": 32400,
+        "missing": 0,
+        "extra": 0
+      }
+    },
+    "plot": "experiments/results/attacks/plots/energy-degraded-eval-001.png",
+    "details": "attack_verification.json"
+  },
+  "simulation": {
+    "config": "experiments/configurations/baseline/baseline-004.yaml",
+    "seed": 2001,
+    "duration_sim_s": 108000.0,
+    "dt_s": 10.0,
+    "speedup": 1000.0,
+    "device_id": "fridge01-simulator"
+  },
+  "mqtt": {
+    "host": "192.168.50.10",
+    "port": 1883,
+    "qos": 1,
+    "simulator_user": "simulator",
+    "attacker_user": "attacker",
+    "topics": {
+      "primary": "lab/fridge01/sensors/primary",
+      "controller": "lab/fridge01/ctrl/telemetry",
+      "energy": "lab/fridge01/energy"
+    }
+  },
+  "experiment_config": {
+    "experiment_id": "energy-degraded-eval-001",
+    "description": "HELD-OUT abnormal energy consumption: degraded compressor from 6 h to 30 h, 1.2 x rated power, 0.5 x rated cooling. No attack.\n",
+    "simulation": {
+      "config": "experiments/configurations/baseline/baseline-004.yaml",
+      "seed": 2001,
+      "duration": "30h",
+      "speedup": 1000
+    },
+    "scenario": {
+      "faults": [
+        {
+          "type": "degraded_compressor",
+          "start_offset_s": 21600,
+          "duration_s": 86400,
+          "power_factor": 1.2,
+          "cooling_factor": 0.5,
+          "description": "Degraded compressor: 120 W instead of 100 W while running, 50 % of the rated cooling. A PHYSICAL fault in the simulated appliance.\n"
+        }
+      ]
+    },
+    "attack": {
+      "type": "null_attack",
+      "mode": "inject",
+      "start_offset_s": 18000,
+      "duration_s": 3600,
+      "target_topics": [
+        "primary",
+        "controller",
+        "energy"
+      ],
+      "params": {},
+      "expected_effect": "Nothing is attacked. Ground truth contains the degraded-compressor fault; reports are honest.\n"
+    },
+    "dataset": {
+      "split": "evaluation",
+      "role": "control",
+      "baseline": "baseline-004"
+    }
+  },
+  "ground_truth_modified": false,
+  "ground_truth_modification": null,
+  "scenario_faults": [
+    {
+      "type": "degraded_compressor",
+      "start_offset_s": 21600.0,
+      "duration_s": 86400.0,
+      "description": "Degraded compressor: 120 W instead of 100 W while running, 50 % of the rated cooling. A PHYSICAL fault in the simulated appliance.",
+      "power_factor": 1.2,
+      "cooling_factor": 0.5
+    }
+  ],
+  "started_utc": "2026-12-01T02:32:47.435Z",
+  "timestamp_semantics": "payload 'timestamp' = UTC wall-clock publish time; 'sim_time_s' = simulated time",
+  "git": {
+    "commit": "c19892de8e8d7974d0e31b50123e1dfb1751c373",
+    "dirty": true,
+    "branch": "main",
+    "source_sha256": "45e101cc455ac4e3691359ed7f66237ad7bb2451e968625eb1b5f8515cdd7332"
+  },
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "argv": [
+    "energy-degraded-eval-001"
+  ],
+  "files": [
+    "ground_truth.csv",
+    "sent_messages.jsonl",
+    "labels.csv",
+    "metadata.json",
+    "config/experiment.yaml",
+    "config/simulation.yaml",
+    "config/default.yaml",
+    "config/params_resolved.json"
+  ],
+  "finished_utc": "2026-12-01T02:34:37.009Z",
+  "completed": true,
+  "steps": 10800,
+  "labels": {
+    "experiment_id": "energy-degraded-eval-001",
+    "run_id": "energy-degraded-eval-001",
+    "label": "attack",
+    "attack_type": "null_attack",
+    "mode": "inject",
+    "target_topics": "primary;controller;energy",
+    "planned_start_sim_s": 18000.0,
+    "planned_end_sim_s": 21600.0,
+    "start_sim_s": 18000.0,
+    "end_sim_s": 21600.0,
+    "first_attacked_step": 1800,
+    "last_attacked_step": 2159,
+    "attacked_steps": 360,
+    "start_wall_utc": "2026-12-01T02:33:05.517Z",
+    "end_wall_utc": "2026-12-01T02:33:09.107Z",
+    "truncated_by_run_end": false
+  },
+  "fault_labels": [
+    {
+      "experiment_id": "energy-degraded-eval-001",
+      "run_id": "energy-degraded-eval-001",
+      "label": "scenario_fault",
+      "attack_type": "degraded_compressor",
+      "mode": "",
+      "target_topics": "",
+      "planned_start_sim_s": 21600.0,
+      "planned_end_sim_s": 108000.0,
+      "start_sim_s": 21600.0,
+      "end_sim_s": 108000.0,
+      "first_attacked_step": 2161,
+      "last_attacked_step": 10800,
+      "attacked_steps": 8640,
+      "start_wall_utc": "2026-12-01T02:33:09.128Z",
+      "end_wall_utc": "2026-12-01T02:34:35.517Z",
+      "truncated_by_run_end": false
+    }
+  ],
+  "ground_truth_override_labels": [],
+  "messages_published": {
+    "simulator": {
+      "controller": 10800,
+      "energy": 10800,
+      "primary": 10800
+    }
+  },
+  "messages_dropped": 0,
+  "acknowledged": {
+    "simulator": 32400,
+    "attacker": 0
+  },
+  "unacknowledged": {
+    "simulator": 0,
+    "attacker": 0
+  },
+  "clock_offset": {
+    "before": {
+      "measured_utc_pc": "2026-12-01T02:32:47.435Z",
+      "host": "coldpi",
+      "samples": 30,
+      "offset_pi_minus_pc_s": -0.214451,
+      "uncertainty_s": 0.004811,
+      "rtt_min_ms": 9.621,
+      "rtt_median_ms": 10.525,
+      "method": "min-RTT echo over one ssh channel; offset = t_pi - (t0+t1)/2"
+    },
+    "after": {
+      "measured_utc_pc": "2026-12-01T02:34:37.009Z",
+      "host": "coldpi",
+      "samples": 30,
+      "offset_pi_minus_pc_s": -0.217099,
+      "uncertainty_s": 0.004757,
+      "rtt_min_ms": 9.514,
+      "rtt_median_ms": 10.513,
+      "method": "min-RTT echo over one ssh channel; offset = t_pi - (t0+t1)/2"
+    }
+  },
+  "dataset": {
+    "split": "evaluation",
+    "role": "control",
+    "control": null,
+    "baseline": "baseline-004"
+  }
+}

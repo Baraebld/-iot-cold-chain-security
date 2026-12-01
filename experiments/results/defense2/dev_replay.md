@@ -1,13 +1,14 @@
 # Defense 2: offline replay of the development experiments
 
-Generated 2026-12-01T02:06:33.936Z by `python -m pc.analysis.defense2_dev_replay` (config `raspberry_pi/config/detection.yaml`, recovery 7200 sim-s). SIMULATED data.
+Generated 2026-12-01T02:38:34.640Z by `python -m pc.analysis.defense2_dev_replay` (config `raspberry_pi/config/detection.yaml`, recovery 7200 sim-s). SIMULATED data.
 
-False positives: **0** alerts in 264 sim-h of event-free controls; **0** outside any labelled window in all 22 development experiments (405 sim-h).
+False positives: **0** alerts in 264 sim-h of event-free controls; **0** outside any labelled window in all 23 development experiments (435 sim-h).
 
 | Experiment | Role | Attack / fault | Inside window (first: sim-s after start) | After (recovery) | Outside (FP) |
 |---|---|---|---|---|---|
 | control-001 | control | null_attack inject | – | – | – |
 | control-fault-001 | control | null_attack inject; fault forced_defrost@7200+5400s | defrost_too_long ×1 (1810 s) | on_too_long ×1 | – |
+| energy-degraded-001 | control | null_attack inject; fault degraded_compressor@14400+93600s | on_too_long ×3 (12180 s) | – | – |
 | fault-shortcycle-fast-001 | control | null_attack inject; fault short_cycle@7200+3600s | excessive_switching ×1 (310 s), off_too_short ×1 (130 s), on_too_short ×1 (70 s) | excessive_switching ×1 | – |
 | fault-shortcycle-slow-001 | control | null_attack inject; fault short_cycle@10800+7200s | excessive_switching ×2 (1870 s), off_too_short ×2 (550 s), on_too_short ×2 (250 s) | – | – |
 | ctrl-cool-energy-fake | attack | controller_manipulation substitute report=normal_cooling; energy=falsified | on_too_long ×1 (3780 s), defrost_like_rise_unreported ×2 (380 s), on_but_rising ×2 (600 s) | on_too_long ×1 | – |

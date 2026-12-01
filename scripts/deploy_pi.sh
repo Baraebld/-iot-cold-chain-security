@@ -20,8 +20,9 @@ set -euo pipefail
 PI_HOST="${PI_HOST:-coldpi}"
 REMOTE_APP="coldchain/app"
 ITEMS=(shared raspberry_pi pyproject.toml)
-# small DEVELOPMENT-derived files the Pi detectors cite as the source of their thresholds (Tasks 3.3/3.4)
-for f in datasets/processed/baseline_stats.json datasets/processed/reference_agreement.json; do
+# small DEVELOPMENT-derived files the Pi detectors cite as the source of their thresholds (Tasks 3.3-3.5)
+for f in datasets/processed/baseline_stats.json datasets/processed/reference_agreement.json \
+         datasets/processed/energy_baseline.json; do
   [ -f "$f" ] && ITEMS+=("$f")
 done
 EXCLUDES=(__pycache__ '*.pyc' .pytest_cache 'secrets.env' '*.env')
