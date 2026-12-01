@@ -40,12 +40,13 @@ from shared.message_schemas import MessageValidator
 from shared.timeutil import utc_now, utc_now_iso
 
 log = logging.getLogger("detect")
+TICK_TOPIC = "$coldchain/tick"  # internal only, never an MQTT topic
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Pi detection service: detectors on every message, alerts out.")
     p.add_argument("--config", help="YAML config (default shared/config/default.yaml)")
-    p.add_argument("--detection-config", help="detectors (default shared/config/detection.yaml)")
+    p.add_argument("--detection-config", help="detectors (default raspberry_pi/config/detection.yaml)")
     p.add_argument("--secrets", help="secrets env file (default $COLDCHAIN_SECRETS or shared/config/secrets.env)")
     p.add_argument("--host")
     p.add_argument("--port", type=int)
@@ -137,6 +138,19 @@ def main(argv: list[str] | None = None) -> int:
                                                "dropped": ing.dropped, "alerts_out": sink.counts})
 
     threading.Thread(target=stats_loop, name="stats", daemon=True).start()
+
+    def tick_loop() -> None:
+        # Task 3.3: a `tick` every tick_interval_s goes through the same queue and input log as MQTT messages, so
+        # time-based checks (no reference message for > 45 s) fire without other traffic, and replay == live
+        while not stop.wait(dcfg.tick_interval_s):
+            try:
+                q.put_nowait(IngestedMessage(topic=TICK_TOPIC, receive_time=utc_now_iso(), valid=True,
+                                             message_type="tick", payload=None))
+            except queue.Full:
+                pass
+
+    if dcfg.tick_interval_s > 0:
+        threading.Thread(target=tick_loop, name="tick", daemon=True).start()
 
     def _stop(signum: int, _frame: Any) -> None:
         log.info("signal %d received, shutting down", signum)

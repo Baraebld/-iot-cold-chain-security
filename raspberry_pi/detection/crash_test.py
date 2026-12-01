@@ -1,4 +1,4 @@
-"""Deliberately faulty detector to TEST isolation (Task 3.1). Disabled in shared/config/detection.yaml.
+"""Deliberately faulty detector to TEST isolation (Task 3.1). Disabled in raspberry_pi/config/detection.yaml.
 
 Raises on every `every_n`-th message it sees. Use it to show that a crashing detector raises
 detector_health alerts, is disabled after max_errors, and does not affect the other detectors:

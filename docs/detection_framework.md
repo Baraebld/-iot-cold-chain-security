@@ -40,7 +40,7 @@ is restarting.
 | `raspberry_pi/detection/engine.py` | `DetectionEngine`: runs detectors, isolation, error counters, `detector_health` |
 | `raspberry_pi/detection/heartbeat.py` | the heartbeat detector |
 | `raspberry_pi/detection/crash_test.py` | deliberately failing detector, only for the isolation demo (disabled) |
-| `raspberry_pi/detection/registry.py` + `shared/config/detection.yaml` | which detectors run, with which parameters |
+| `raspberry_pi/detection/registry.py` + `raspberry_pi/config/detection.yaml` | which detectors run, with which parameters |
 | `raspberry_pi/detection/service.py` | detect service (`python -m raspberry_pi.detection.service`) |
 | `raspberry_pi/alerts/schema.py`, `sink.py` | `Alert` / `AlertDraft`, schema check, outputs |
 | `raspberry_pi/jsonlog.py` | structured JSON logs |

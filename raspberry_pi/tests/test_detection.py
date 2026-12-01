@@ -255,6 +255,12 @@ def test_live_sink_survives_broker_and_db_failures(tmp_path: Path) -> None:
 
 # --- replay tool ---------------------------------------------------------------------------------
 
+def heartbeat_only(tmp_path: Path) -> str:
+    p = tmp_path / "heartbeat_only.yaml"
+    p.write_text("detectors: [{type: heartbeat, params: {interval_sim_s: 3600}}]\n", encoding="utf-8")
+    return str(p)
+
+
 def test_replay_tool_input_log_and_db_match_live(tmp_path: Path) -> None:
     """Simulate the live service: messages -> input log + engine -> DB alerts; then replay both ways."""
     store = MessageStore(tmp_path / "db.sqlite")
@@ -271,17 +277,18 @@ def test_replay_tool_input_log_and_db_match_live(tmp_path: Path) -> None:
     store.close()
     inp = str(next(tmp_path.glob("detect_input_*.jsonl")))
     db = str(tmp_path / "db.sqlite")
-    assert replay_detect.main(["--input", inp, "--run-id", "run-a", "--compare-db", db, "--quiet"]) == 0
-    assert replay_detect.main(["--db", db, "--run-id", "run-a", "--compare-db", db, "--quiet"]) == 0
+    hb = ["--detection-config", heartbeat_only(tmp_path)]  # same detector set as the simulated live engine
+    assert replay_detect.main(["--input", inp, "--run-id", "run-a", "--compare-db", db, "--quiet", *hb]) == 0
+    assert replay_detect.main(["--db", db, "--run-id", "run-a", "--compare-db", db, "--quiet", *hb]) == 0
     out = tmp_path / "rep.jsonl"
-    assert replay_detect.main(["--input", inp, "--out", str(out), "--quiet"]) == 0
+    assert replay_detect.main(["--input", inp, "--out", str(out), "--quiet", *hb]) == 0
     assert len(out.read_text(encoding="utf-8").splitlines()) == 4  # run-a: 3 beats, run-b: 1
     # a changed live alert is noticed
     con = sqlite3.connect(db)
     con.execute("UPDATE alerts SET payload_json = replace(payload_json, 'heartbeat #2', 'heartbeat #9')")
     con.commit()
     con.close()
-    assert replay_detect.main(["--input", inp, "--run-id", "run-a", "--compare-db", db, "--quiet"]) == 1
+    assert replay_detect.main(["--input", inp, "--run-id", "run-a", "--compare-db", db, "--quiet", *hb]) == 1
 
 
 def test_compare_reports_first_difference() -> None:
@@ -308,8 +315,9 @@ def test_json_logs_have_timestamp_service_and_run_id(tmp_path: Path, capsys: pyt
 
 def test_detection_config(tmp_path: Path) -> None:
     d = load_detection_config()
-    assert [n for n, _ in d.detectors] == ["heartbeat"]  # crash_test is disabled
-    assert [x.name for x in d.build()] == ["heartbeat"]
+    expected = ["heartbeat", "reference_check", "timestamp_check", "sequence_check", "duplicate_check"]
+    assert [n for n, _ in d.detectors] == expected  # crash_test is disabled
+    assert [x.name for x in d.build()] == expected
     bad = tmp_path / "d.yaml"
     bad.write_text("detectors: [{type: nope}]\n", encoding="utf-8")
     with pytest.raises(ConfigError, match="type"):
@@ -349,4 +357,5 @@ def test_db_replay_uses_arrival_order_when_receive_times_tie(tmp_path: Path, mon
     assert {m for (m,) in store.conn.execute("SELECT DISTINCT receive_time FROM energy")} == {"2026-11-30T12:00:00.000Z"}
     store.close()
     db = str(tmp_path / "db.sqlite")
-    assert replay_detect.main(["--db", db, "--run-id", "tie", "--compare-db", db, "--quiet"]) == 0
+    assert replay_detect.main(["--db", db, "--run-id", "tie", "--compare-db", db, "--quiet",
+                               "--detection-config", heartbeat_only(tmp_path)]) == 0

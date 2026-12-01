@@ -1,0 +1,87 @@
+# Pi detection service configuration (Task 3.1; Defense 1 added in Task 3.3). No secrets here.
+# Detectors run in this order on every message; each one is isolated by the engine
+# (raspberry_pi/detection/engine.py). Thresholds were chosen on DEVELOPMENT data only (control-001,
+# control-fault-001, the development attack experiments and the reference-coupled run coupled-001);
+# evaluation experiments were not looked at. Reasons are given next to each value.
+
+engine:
+  # a detector that raises this many times is disabled (each error -> detector_health alert)
+  max_errors_per_detector: 5
+  # wall seconds between "detection stats" log lines of the live service
+  stats_interval_s: 60
+  # live service: an internal `tick` message every 5 s (logged in the detect input log like every message), so that
+  # time-based checks such as "no reference message for 45 s" fire even when nothing else arrives. 5 s = half the
+  # ESP8266 publish period: an outage is seen at most 5 s after the 45 s limit.
+  tick_interval_s: 5
+
+detectors:
+  - type: heartbeat
+    enabled: true
+    params:
+      interval_sim_s: 3600     # one heartbeat alert per simulated hour per run_id (+ one at run start)
+
+  # ---------------------------------------------------------------- Defense 1: sensor integrity (Task 3.3)
+  - type: reference_check      # (a) reference_disagreement + (e) reference_unavailable / reference_available
+    enabled: true
+    params:
+      # Tolerance on |primary_smoothed - reference_smoothed|. Taken from datasets/processed/reference_agreement.json
+      # (Task 3.2): DHT11 accuracy 2.0 C + max(half resolution 0.5 C, observed p99 of the coupled run), rounded up
+      # to 0.5 C. pytest checks that this value equals the JSON.
+      tolerance_c: 2.5
+      agreement_source: datasets/processed/reference_agreement.json
+      # 60 s rolling median on both sides: covers 6 DHT11 messages (10 s period), enough to absorb its 1 C steps and
+      # single outliers, short enough that a sustained spoof is seen within ~1-2 min.
+      window_s: 60
+      # latest ok reference must be <= 30 s old (3 publish periods: one lost QoS-0 message is tolerated), otherwise
+      # the comparison is skipped (availability, not attack evidence).
+      max_ref_age_s: 30
+      # alert when 4 of the last 6 comparisons (~1 min of primary messages) exceed the tolerance: one or two noisy
+      # comparisons (e.g. right after a reference recovers) never alert.
+      k: 4
+      n: 6
+      # (e) no reference message for > 45 s = 4.5 publish periods (task default), i.e. 3-4 messages in a row lost.
+      unavailable_after_s: 45
+      # outage ends after 2 consecutive ok messages: one ok read between invalid ones (dry air near 20 %RH flapping
+      # around the DHT11 limit, seen on 2026-11-30) does not end and restart the outage every 10 s.
+      recover_ok_count: 2
+      realert_s: 60                  # an ongoing disagreement is re-alerted at most once per minute
+      unavailable_realert_s: 600     # an ongoing outage is re-alerted at most every 10 min (low severity)
+      reference_device: fridge01-esp8266-ref
+
+  - type: timestamp_check      # (b) stale_timestamp + reference_time_unsynced (info, once per device)
+    enabled: true
+    params:
+      # receive_time - timestamp on development controls: -2.97 .. -2.45 s (PC clock 2.96 s ahead of the Pi before
+      # chrony was installed in Task 3.2; 0.02 s now), simulator publish -> Pi latency < 0.6 s at speedup 1000.
+      # ESP8266 (NTP from the Pi): ~0.01 s. 10 s in the future covers an unsynced PC clock of a few seconds;
+      # 30 s in the past covers MQTT QoS-1 redelivery after a short reconnect. Replays are hours/days old.
+      max_past_skew_s: 30
+      max_future_skew_s: 10
+      realert_s: 60
+
+  - type: sequence_check       # (c) sequence_anomaly: repeated / decreasing / jump, per stream
+    enabled: true
+    params:
+      # jump = more than 2 missing numbers. Simulator topics are QoS 1 (0 gaps in all development controls); the
+      # ESP8266 publishes QoS 0, so losing 1-2 messages on Wi-Fi is normal and not an attack.
+      max_gap: 2
+      recent_window: 2000      # sequence numbers remembered per stream to recognise repeats (~5.5 h at 10 s)
+      realert_s: 60
+
+  - type: duplicate_check      # (d) duplicate_payload + replay_segment
+    enabled: true
+    params:
+      # fingerprints remembered (~ 46 h of the 3 simulator topics + reference at 10 s each)
+      window_messages: 50000
+      # 6 consecutive primary values (1 min) repeating an earlier segment exactly. With sensor noise (sigma 0.1 C,
+      # 3 decimals) a natural repeat of 6 values is practically impossible; constant segments are ignored.
+      # Only the primary topic: the DHT11 reference repeats integer-like values all the time.
+      segment_length: 6
+      segment_history: 50000
+      segment_topics: [primary]
+      realert_s: 60
+
+  - type: crash_test           # deliberately raises; only to demonstrate isolation. NEVER enable in experiments
+    enabled: false
+    params:
+      every_n: 100
