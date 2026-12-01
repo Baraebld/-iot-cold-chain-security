@@ -9,6 +9,7 @@ from typing import Any
 import yaml
 
 from raspberry_pi.detection.base import Detector
+from raspberry_pi.detection.compressor_monitor import CycleMonitorDetector, StateConsistencyDetector
 from raspberry_pi.detection.crash_test import CrashTestDetector
 from raspberry_pi.detection.heartbeat import HeartbeatDetector
 from raspberry_pi.detection.sensor_integrity import (
@@ -21,7 +22,7 @@ from shared.config_loader import REPO_ROOT, ConfigError
 
 DETECTORS: dict[str, type[Detector]] = {c.name: c for c in (
     HeartbeatDetector, CrashTestDetector, ReferenceCheckDetector, TimestampCheckDetector, SequenceCheckDetector,
-    DuplicateCheckDetector)}
+    DuplicateCheckDetector, CycleMonitorDetector, StateConsistencyDetector)}
 DEFAULT_DETECTION_CONFIG = REPO_ROOT / "raspberry_pi" / "config" / "detection.yaml"
 
 

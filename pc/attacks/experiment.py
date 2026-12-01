@@ -39,19 +39,25 @@ EXPERIMENTS_DIR = REPO_ROOT / "experiments" / "configurations" / "attacks"
 ID_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}")
 
 
-FAULT_TYPES = ("forced_defrost",)
+FAULT_TYPES = ("forced_defrost", "short_cycle")
 
 
 @dataclass(frozen=True)
 class ScenarioFault:
     """A PHYSICAL event in the simulated appliance (not an attack), applied through the model's
-    documented override hook. It changes the TrueState and is recorded in ground_truth.csv
-    (defrost_source = "forced") and in labels.csv (label = "scenario_fault")."""
+    documented override hook. It changes the TrueState and is recorded in labels.csv (label = "scenario_fault",
+    actual steps) and, for forced_defrost, in ground_truth.csv (defrost_source = "forced"); a short_cycle shows in
+    ground_truth.csv as the true compressor_actual switching.
+      forced_defrost: heater ON / compressor OFF for the window (e.g. stuck defrost heater)
+      short_cycle:    compressor ON on_s / OFF off_s alternately, thermostat and min ON/OFF protection bypassed
+                      (chattering relay / failed protection timer) - needs on_s and off_s"""
 
     type: str
     start_offset_s: float
     duration_s: float
     description: str
+    on_s: float | None = None
+    off_s: float | None = None
 
 
 @dataclass(frozen=True)
@@ -119,7 +125,13 @@ def _parse_faults(raw: dict[str, Any], run_s: float) -> tuple[ScenarioFault, ...
         desc = str(f.get("description", "")).strip()
         if not desc:
             raise ConfigError(f"scenario.faults[{i}].description is required (what physical event this models)")
-        out.append(ScenarioFault(f["type"], start, dur, desc))
+        on_s = off_s = None
+        if f["type"] == "short_cycle":
+            on_s = _num(f, "on_s", f"scenario.faults[{i}]", 0, exclusive=True)
+            off_s = _num(f, "off_s", f"scenario.faults[{i}]", 0, exclusive=True)
+        elif "on_s" in f or "off_s" in f:
+            raise ConfigError(f"scenario.faults[{i}]: on_s/off_s only apply to short_cycle")
+        out.append(ScenarioFault(f["type"], start, dur, desc, on_s, off_s))
     return tuple(out)
 
 

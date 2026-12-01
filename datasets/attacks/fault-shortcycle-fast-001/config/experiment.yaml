@@ -1,0 +1,34 @@
+# Task 3.4 - abnormal compressor cycle (scenario fault, NOT an attack). SIMULATED. See docs/defenses.md.
+experiment_id: fault-shortcycle-fast-001
+description: >
+  Abnormal compressor cycle: chattering compressor relay with a failed protection timer, ON 60 s / OFF 60 s for
+  1 sim-hour. No attack; every published value is the device's own.
+simulation:
+  config: experiments/configurations/baseline/baseline-001.yaml
+  seed: 1001
+  duration: 9h
+  speedup: 1000
+scenario:
+  faults:
+    - type: short_cycle
+      start_offset_s: 7200
+      duration_s: 3600
+      on_s: 60
+      off_s: 60
+      description: >
+        Compressor relay chattering / protection timer failed: ON 60 s, OFF 60 s alternately, thermostat and
+        minimum ON/OFF times bypassed (60 switches per hour). A PHYSICAL controller fault in the simulated appliance.
+attack:
+  type: null_attack
+  mode: inject
+  start_offset_s: 5400
+  duration_s: 12600
+  target_topics: [primary, controller, energy]
+  params: {}
+  expected_effect: >
+    Nothing is attacked. Ground truth contains the short-cycling fault (compressor_actual toggles every 60 s);
+    the reports are honest, so the abnormal cycle is visible in the controller telemetry.
+dataset:
+  split: development
+  role: control
+  baseline: baseline-001   # identical up to the fault start

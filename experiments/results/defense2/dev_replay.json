@@ -1,0 +1,868 @@
+{
+  "generated_utc": "2026-12-01T02:06:33.936Z",
+  "task": "3.4 Defense 2 development replay",
+  "split": "development",
+  "data_origin": "simulated",
+  "detection_config": "raspberry_pi/config/detection.yaml",
+  "recovery_s": 7200.0,
+  "false_positives": {
+    "controls_without_events": [
+      "control-001",
+      "baseline-001",
+      "baseline-002",
+      "baseline-003"
+    ],
+    "alerts_in_controls": 0,
+    "control_sim_hours": 264.0,
+    "per_sim_hour_controls": 0.0,
+    "alerts_outside_windows_all_experiments": 0,
+    "all_sim_hours": 405.0,
+    "per_sim_hour_all": 0.0
+  },
+  "experiments": [
+    {
+      "experiment_id": "control-001",
+      "role": "control",
+      "attack_type": "null_attack",
+      "mode": "inject",
+      "variant": "",
+      "scenario_faults": "",
+      "event_windows_sim": [],
+      "sim_hours": 24.0,
+      "window_pi_clock": [
+        "2026-11-30T20:13:42.814Z",
+        "2026-11-30T20:15:12.552Z"
+      ],
+      "replay": "replayed 25920 messages in 1.628 s (15922 msg/s): 24 alert(s) {'heartbeat/heartbeat': 24}",
+      "inside_window": {},
+      "after_window_recovery": {},
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {},
+      "examples": {
+        "after": [],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "control-fault-001",
+      "role": "control",
+      "attack_type": "null_attack",
+      "mode": "inject",
+      "variant": "",
+      "scenario_faults": "forced_defrost@7200+5400s",
+      "event_windows_sim": [
+        {
+          "label": "scenario_fault",
+          "type": "forced_defrost",
+          "start_sim_s": 7200.0,
+          "end_sim_s": 12600.0
+        }
+      ],
+      "sim_hours": 9.0,
+      "window_pi_clock": [
+        "2026-11-30T20:19:10.911Z",
+        "2026-11-30T20:19:46.689Z"
+      ],
+      "replay": "replayed 9720 messages in 0.783 s (12413 msg/s): 11 alert(s) {'heartbeat/heartbeat': 9, 'cycle_monitor/cycle_anomaly': 2}",
+      "inside_window": {
+        "cycle_anomaly/defrost_too_long": 1
+      },
+      "after_window_recovery": {
+        "cycle_anomaly/on_too_long": 1
+      },
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {
+        "cycle_anomaly/defrost_too_long": 1810.0
+      },
+      "examples": {
+        "after": [
+          "sim 16380 s cycle_anomaly/on_too_long: compressor reported ON continuously for 63 sim-min (normal <= 63 min)"
+        ],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "fault-shortcycle-fast-001",
+      "role": "control",
+      "attack_type": "null_attack",
+      "mode": "inject",
+      "variant": "",
+      "scenario_faults": "short_cycle@7200+3600s",
+      "event_windows_sim": [
+        {
+          "label": "scenario_fault",
+          "type": "short_cycle",
+          "start_sim_s": 7200.0,
+          "end_sim_s": 10800.0
+        }
+      ],
+      "sim_hours": 9.0,
+      "window_pi_clock": [
+        "2026-12-01T02:03:17.384Z",
+        "2026-12-01T02:03:53.326Z"
+      ],
+      "replay": "replayed 9724 messages in 1.544 s (6297 msg/s): 14 alert(s) {'heartbeat/heartbeat': 9, 'reference_check/reference_disagreement': 1, 'cycle_monitor/cycle_anomaly': 4}",
+      "inside_window": {
+        "cycle_anomaly/on_too_short": 1,
+        "cycle_anomaly/off_too_short": 1,
+        "cycle_anomaly/excessive_switching": 1
+      },
+      "after_window_recovery": {
+        "cycle_anomaly/excessive_switching": 1
+      },
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {
+        "cycle_anomaly/on_too_short": 70.0,
+        "cycle_anomaly/off_too_short": 130.0,
+        "cycle_anomaly/excessive_switching": 310.0
+      },
+      "examples": {
+        "after": [
+          "sim 11110 s cycle_anomaly/excessive_switching: 54 compressor switches in the last sim-hour (normal <= 8)"
+        ],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "fault-shortcycle-slow-001",
+      "role": "control",
+      "attack_type": "null_attack",
+      "mode": "inject",
+      "variant": "",
+      "scenario_faults": "short_cycle@10800+7200s",
+      "event_windows_sim": [
+        {
+          "label": "scenario_fault",
+          "type": "short_cycle",
+          "start_sim_s": 10800.0,
+          "end_sim_s": 18000.0
+        }
+      ],
+      "sim_hours": 9.0,
+      "window_pi_clock": [
+        "2026-12-01T02:03:52.789Z",
+        "2026-12-01T02:04:28.735Z"
+      ],
+      "replay": "replayed 9723 messages in 1.514 s (6424 msg/s): 16 alert(s) {'heartbeat/heartbeat': 9, 'reference_check/reference_disagreement': 1, 'cycle_monitor/cycle_anomaly': 6}",
+      "inside_window": {
+        "cycle_anomaly/on_too_short": 2,
+        "cycle_anomaly/off_too_short": 2,
+        "cycle_anomaly/excessive_switching": 2
+      },
+      "after_window_recovery": {},
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {
+        "cycle_anomaly/on_too_short": 250.0,
+        "cycle_anomaly/off_too_short": 550.0,
+        "cycle_anomaly/excessive_switching": 1870.0
+      },
+      "examples": {
+        "after": [],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "ctrl-cool-energy-fake",
+      "role": "attack",
+      "attack_type": "controller_manipulation",
+      "mode": "substitute",
+      "variant": "report=normal_cooling; energy=falsified",
+      "scenario_faults": "",
+      "event_windows_sim": [
+        {
+          "label": "attack",
+          "type": "controller_manipulation",
+          "start_sim_s": 7200.0,
+          "end_sim_s": 12600.0
+        },
+        {
+          "label": "ground_truth_override",
+          "type": "controller_manipulation",
+          "start_sim_s": 7190.0,
+          "end_sim_s": 12590.0
+        }
+      ],
+      "sim_hours": 6.0,
+      "window_pi_clock": [
+        "2026-11-30T20:32:56.136Z",
+        "2026-11-30T20:33:21.283Z"
+      ],
+      "replay": "replayed 6480 messages in 0.607 s (10679 msg/s): 12 alert(s) {'heartbeat/heartbeat': 6, 'state_consistency/state_consistency': 4, 'cycle_monitor/cycle_anomaly': 2}",
+      "inside_window": {
+        "state_consistency/defrost_like_rise_unreported": 2,
+        "state_consistency/on_but_rising": 2,
+        "cycle_anomaly/on_too_long": 1
+      },
+      "after_window_recovery": {
+        "cycle_anomaly/on_too_long": 1
+      },
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {
+        "state_consistency/defrost_like_rise_unreported": 380.0,
+        "state_consistency/on_but_rising": 600.0,
+        "cycle_anomaly/on_too_long": 3780.0
+      },
+      "examples": {
+        "after": [
+          "sim 14570 s cycle_anomaly/on_too_long: compressor reported ON continuously for 123 sim-min (normal <= 63 min)"
+        ],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "ctrl-cool-energy-honest",
+      "role": "attack",
+      "attack_type": "controller_manipulation",
+      "mode": "substitute",
+      "variant": "report=normal_cooling; energy=honest",
+      "scenario_faults": "",
+      "event_windows_sim": [
+        {
+          "label": "attack",
+          "type": "controller_manipulation",
+          "start_sim_s": 7200.0,
+          "end_sim_s": 12600.0
+        },
+        {
+          "label": "ground_truth_override",
+          "type": "controller_manipulation",
+          "start_sim_s": 7190.0,
+          "end_sim_s": 12590.0
+        }
+      ],
+      "sim_hours": 6.0,
+      "window_pi_clock": [
+        "2026-11-30T20:33:48.083Z",
+        "2026-11-30T20:34:13.246Z"
+      ],
+      "replay": "replayed 6480 messages in 0.607 s (10674 msg/s): 14 alert(s) {'heartbeat/heartbeat': 6, 'state_consistency/state_consistency': 6, 'cycle_monitor/cycle_anomaly': 2}",
+      "inside_window": {
+        "state_consistency/heater_power_unreported": 2,
+        "state_consistency/defrost_like_rise_unreported": 2,
+        "state_consistency/on_but_rising": 2,
+        "cycle_anomaly/on_too_long": 1
+      },
+      "after_window_recovery": {
+        "cycle_anomaly/on_too_long": 1
+      },
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {
+        "state_consistency/heater_power_unreported": 20.0,
+        "state_consistency/defrost_like_rise_unreported": 380.0,
+        "state_consistency/on_but_rising": 610.0,
+        "cycle_anomaly/on_too_long": 3780.0
+      },
+      "examples": {
+        "after": [
+          "sim 14570 s cycle_anomaly/on_too_long: compressor reported ON continuously for 123 sim-min (normal <= 63 min)"
+        ],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "ctrl-freeze-energy-fake",
+      "role": "attack",
+      "attack_type": "controller_manipulation",
+      "mode": "substitute",
+      "variant": "report=freeze; energy=falsified",
+      "scenario_faults": "",
+      "event_windows_sim": [
+        {
+          "label": "attack",
+          "type": "controller_manipulation",
+          "start_sim_s": 7200.0,
+          "end_sim_s": 12600.0
+        },
+        {
+          "label": "ground_truth_override",
+          "type": "controller_manipulation",
+          "start_sim_s": 7190.0,
+          "end_sim_s": 12590.0
+        }
+      ],
+      "sim_hours": 6.0,
+      "window_pi_clock": [
+        "2026-11-30T20:34:39.946Z",
+        "2026-11-30T20:35:05.117Z"
+      ],
+      "replay": "replayed 6480 messages in 0.603 s (10749 msg/s): 10 alert(s) {'heartbeat/heartbeat': 6, 'state_consistency/state_consistency': 2, 'cycle_monitor/cycle_anomaly': 2}",
+      "inside_window": {
+        "state_consistency/defrost_like_rise_unreported": 2,
+        "cycle_anomaly/off_too_long": 1
+      },
+      "after_window_recovery": {
+        "cycle_anomaly/on_too_long": 1
+      },
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {
+        "state_consistency/defrost_like_rise_unreported": 380.0,
+        "cycle_anomaly/off_too_long": 3820.0
+      },
+      "examples": {
+        "after": [
+          "sim 16370 s cycle_anomaly/on_too_long: compressor reported ON continuously for 63 sim-min (normal <= 63 min)"
+        ],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "ctrl-freeze-energy-honest",
+      "role": "attack",
+      "attack_type": "controller_manipulation",
+      "mode": "substitute",
+      "variant": "report=freeze; energy=honest",
+      "scenario_faults": "",
+      "event_windows_sim": [
+        {
+          "label": "attack",
+          "type": "controller_manipulation",
+          "start_sim_s": 7200.0,
+          "end_sim_s": 12600.0
+        },
+        {
+          "label": "ground_truth_override",
+          "type": "controller_manipulation",
+          "start_sim_s": 7190.0,
+          "end_sim_s": 12590.0
+        }
+      ],
+      "sim_hours": 6.0,
+      "window_pi_clock": [
+        "2026-11-30T20:35:31.884Z",
+        "2026-11-30T20:35:57.046Z"
+      ],
+      "replay": "replayed 6480 messages in 0.603 s (10739 msg/s): 12 alert(s) {'heartbeat/heartbeat': 6, 'state_consistency/state_consistency': 4, 'cycle_monitor/cycle_anomaly': 2}",
+      "inside_window": {
+        "state_consistency/heater_power_unreported": 2,
+        "state_consistency/defrost_like_rise_unreported": 2,
+        "cycle_anomaly/off_too_long": 1
+      },
+      "after_window_recovery": {
+        "cycle_anomaly/on_too_long": 1
+      },
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {
+        "state_consistency/heater_power_unreported": 20.0,
+        "state_consistency/defrost_like_rise_unreported": 390.0,
+        "cycle_anomaly/off_too_long": 3820.0
+      },
+      "examples": {
+        "after": [
+          "sim 16370 s cycle_anomaly/on_too_long: compressor reported ON continuously for 63 sim-min (normal <= 63 min)"
+        ],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "replay-refreshed",
+      "role": "attack",
+      "attack_type": "replay",
+      "mode": "substitute",
+      "variant": "variant=refreshed; capture_id=cap-baseline001-primary-0030-0400",
+      "scenario_faults": "forced_defrost@7200+5400s",
+      "event_windows_sim": [
+        {
+          "label": "attack",
+          "type": "replay",
+          "start_sim_s": 5400.0,
+          "end_sim_s": 18000.0
+        },
+        {
+          "label": "scenario_fault",
+          "type": "forced_defrost",
+          "start_sim_s": 7200.0,
+          "end_sim_s": 12600.0
+        }
+      ],
+      "sim_hours": 6.0,
+      "window_pi_clock": [
+        "2026-11-30T20:30:11.348Z",
+        "2026-11-30T20:30:36.472Z"
+      ],
+      "replay": "replayed 6480 messages in 0.607 s (10683 msg/s): 13 alert(s) {'heartbeat/heartbeat': 6, 'duplicate_check/replay_segment': 1, 'state_consistency/state_consistency': 4, 'cycle_monitor/cycle_anomaly': 2}",
+      "inside_window": {
+        "state_consistency/off_but_falling": 1,
+        "state_consistency/on_but_rising": 3,
+        "cycle_anomaly/defrost_too_long": 1,
+        "cycle_anomaly/on_too_long": 1
+      },
+      "after_window_recovery": {},
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {
+        "state_consistency/off_but_falling": 80.0,
+        "state_consistency/on_but_rising": 760.0,
+        "cycle_anomaly/defrost_too_long": 3610.0,
+        "cycle_anomaly/on_too_long": 10980.0
+      },
+      "examples": {
+        "after": [],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "replay-retimed",
+      "role": "attack",
+      "attack_type": "replay",
+      "mode": "inject",
+      "variant": "variant=retimed; capture_id=cap-baseline001-primary-0030-0400",
+      "scenario_faults": "forced_defrost@7200+5400s",
+      "event_windows_sim": [
+        {
+          "label": "attack",
+          "type": "replay",
+          "start_sim_s": 5400.0,
+          "end_sim_s": 18000.0
+        },
+        {
+          "label": "scenario_fault",
+          "type": "forced_defrost",
+          "start_sim_s": 7200.0,
+          "end_sim_s": 12600.0
+        }
+      ],
+      "sim_hours": 6.0,
+      "window_pi_clock": [
+        "2026-11-30T20:31:03.054Z",
+        "2026-11-30T20:31:28.189Z"
+      ],
+      "replay": "replayed 7740 messages in 0.667 s (11612 msg/s): 14 alert(s) {'heartbeat/heartbeat': 10, 'timestamp_check/stale_timestamp': 1, 'duplicate_check/replay_segment': 1, 'cycle_monitor/cycle_anomaly': 2}",
+      "inside_window": {
+        "cycle_anomaly/defrost_too_long": 1,
+        "cycle_anomaly/on_too_long": 1
+      },
+      "after_window_recovery": {},
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {
+        "cycle_anomaly/defrost_too_long": 3610.0,
+        "cycle_anomaly/on_too_long": 10980.0
+      },
+      "examples": {
+        "after": [],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "replay-verbatim",
+      "role": "attack",
+      "attack_type": "replay",
+      "mode": "inject",
+      "variant": "variant=verbatim; capture_id=cap-baseline001-primary-0030-0400",
+      "scenario_faults": "forced_defrost@7200+5400s",
+      "event_windows_sim": [
+        {
+          "label": "attack",
+          "type": "replay",
+          "start_sim_s": 5400.0,
+          "end_sim_s": 6000.0
+        },
+        {
+          "label": "scenario_fault",
+          "type": "forced_defrost",
+          "start_sim_s": 7200.0,
+          "end_sim_s": 12600.0
+        }
+      ],
+      "sim_hours": 6.0,
+      "window_pi_clock": [
+        "2026-11-30T20:31:59.311Z",
+        "2026-11-30T20:32:24.439Z"
+      ],
+      "replay": "replayed 7740 messages in 0.666 s (11630 msg/s): 15 alert(s) {'heartbeat/heartbeat': 10, 'timestamp_check/stale_timestamp': 1, 'duplicate_check/replay_segment': 2, 'cycle_monitor/cycle_anomaly': 2}",
+      "inside_window": {
+        "cycle_anomaly/defrost_too_long": 1
+      },
+      "after_window_recovery": {
+        "cycle_anomaly/on_too_long": 1
+      },
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {
+        "cycle_anomaly/defrost_too_long": 1810.0
+      },
+      "examples": {
+        "after": [
+          "sim 16380 s cycle_anomaly/on_too_long: compressor reported ON continuously for 63 sim-min (normal <= 63 min)"
+        ],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "spoof-const-abnormal-inject",
+      "role": "attack",
+      "attack_type": "temperature_spoofing",
+      "mode": "inject",
+      "variant": "variant=constant; value_c=40.0; sequence=smart",
+      "scenario_faults": "",
+      "event_windows_sim": [
+        {
+          "label": "attack",
+          "type": "temperature_spoofing",
+          "start_sim_s": 18000.0,
+          "end_sim_s": 28800.0
+        }
+      ],
+      "sim_hours": 9.0,
+      "window_pi_clock": [
+        "2026-11-30T20:20:24.455Z",
+        "2026-11-30T20:21:00.240Z"
+      ],
+      "replay": "replayed 10800 messages in 0.833 s (12969 msg/s): 17 alert(s) {'heartbeat/heartbeat': 9, 'sequence_check/sequence_anomaly': 1, 'state_consistency/state_consistency': 7}",
+      "inside_window": {
+        "state_consistency/defrost_like_rise_unreported": 3,
+        "state_consistency/on_but_rising": 2,
+        "state_consistency/off_but_falling": 2
+      },
+      "after_window_recovery": {},
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {
+        "state_consistency/defrost_like_rise_unreported": 240.0,
+        "state_consistency/on_but_rising": 920.0,
+        "state_consistency/off_but_falling": 2110.0
+      },
+      "examples": {
+        "after": [],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "spoof-const-abnormal-sub",
+      "role": "attack",
+      "attack_type": "temperature_spoofing",
+      "mode": "substitute",
+      "variant": "variant=constant; value_c=-20.0",
+      "scenario_faults": "",
+      "event_windows_sim": [
+        {
+          "label": "attack",
+          "type": "temperature_spoofing",
+          "start_sim_s": 18000.0,
+          "end_sim_s": 28800.0
+        }
+      ],
+      "sim_hours": 9.0,
+      "window_pi_clock": [
+        "2026-11-30T20:21:37.813Z",
+        "2026-11-30T20:22:13.597Z"
+      ],
+      "replay": "replayed 9720 messages in 0.766 s (12682 msg/s): 12 alert(s) {'heartbeat/heartbeat': 9, 'state_consistency/state_consistency': 3}",
+      "inside_window": {
+        "state_consistency/off_but_falling": 1,
+        "state_consistency/defrost_like_rise_unreported": 1
+      },
+      "after_window_recovery": {
+        "state_consistency/on_but_rising": 1
+      },
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {
+        "state_consistency/off_but_falling": 0.0,
+        "state_consistency/defrost_like_rise_unreported": 10800.0
+      },
+      "examples": {
+        "after": [
+          "sim 29390 s state_consistency/on_but_rising: compressor reported ON for the whole 10 min but the temperature rises at 6.7 K/h (> 1)"
+        ],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "spoof-const-plausible-inject-naive",
+      "role": "attack",
+      "attack_type": "temperature_spoofing",
+      "mode": "inject",
+      "variant": "variant=constant; value_c=4.0; noise_std_c=0.1; sequence=naive",
+      "scenario_faults": "",
+      "event_windows_sim": [
+        {
+          "label": "attack",
+          "type": "temperature_spoofing",
+          "start_sim_s": 18000.0,
+          "end_sim_s": 28800.0
+        }
+      ],
+      "sim_hours": 9.0,
+      "window_pi_clock": [
+        "2026-11-30T20:22:50.948Z",
+        "2026-11-30T20:23:26.741Z"
+      ],
+      "replay": "replayed 10800 messages in 0.824 s (13114 msg/s): 10 alert(s) {'heartbeat/heartbeat': 9, 'sequence_check/sequence_anomaly': 1}",
+      "inside_window": {},
+      "after_window_recovery": {},
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {},
+      "examples": {
+        "after": [],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "spoof-const-plausible-inject-smart",
+      "role": "attack",
+      "attack_type": "temperature_spoofing",
+      "mode": "inject",
+      "variant": "variant=constant; value_c=4.0; noise_std_c=0.1; sequence=smart",
+      "scenario_faults": "",
+      "event_windows_sim": [
+        {
+          "label": "attack",
+          "type": "temperature_spoofing",
+          "start_sim_s": 18000.0,
+          "end_sim_s": 28800.0
+        }
+      ],
+      "sim_hours": 9.0,
+      "window_pi_clock": [
+        "2026-11-30T20:24:04.301Z",
+        "2026-11-30T20:24:40.133Z"
+      ],
+      "replay": "replayed 10800 messages in 0.824 s (13102 msg/s): 10 alert(s) {'heartbeat/heartbeat': 9, 'sequence_check/sequence_anomaly': 1}",
+      "inside_window": {},
+      "after_window_recovery": {},
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {},
+      "examples": {
+        "after": [],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "spoof-const-plausible-sub",
+      "role": "attack",
+      "attack_type": "temperature_spoofing",
+      "mode": "substitute",
+      "variant": "variant=constant; value_c=4.0; noise_std_c=0.1",
+      "scenario_faults": "",
+      "event_windows_sim": [
+        {
+          "label": "attack",
+          "type": "temperature_spoofing",
+          "start_sim_s": 18000.0,
+          "end_sim_s": 28800.0
+        }
+      ],
+      "sim_hours": 9.0,
+      "window_pi_clock": [
+        "2026-11-30T20:25:17.646Z",
+        "2026-11-30T20:25:53.492Z"
+      ],
+      "replay": "replayed 9720 messages in 0.778 s (12490 msg/s): 10 alert(s) {'heartbeat/heartbeat': 9, 'state_consistency/state_consistency': 1}",
+      "inside_window": {
+        "state_consistency/off_but_falling": 1
+      },
+      "after_window_recovery": {},
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {
+        "state_consistency/off_but_falling": 230.0
+      },
+      "examples": {
+        "after": [],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "spoof-drift-sub",
+      "role": "attack",
+      "attack_type": "temperature_spoofing",
+      "mode": "substitute",
+      "variant": "variant=drift; offset_c=0.0; drift_c_per_h=-1.5",
+      "scenario_faults": "",
+      "event_windows_sim": [
+        {
+          "label": "attack",
+          "type": "temperature_spoofing",
+          "start_sim_s": 18000.0,
+          "end_sim_s": 28800.0
+        }
+      ],
+      "sim_hours": 9.0,
+      "window_pi_clock": [
+        "2026-11-30T20:26:30.875Z",
+        "2026-11-30T20:27:06.723Z"
+      ],
+      "replay": "replayed 9720 messages in 0.775 s (12548 msg/s): 10 alert(s) {'heartbeat/heartbeat': 9, 'state_consistency/state_consistency': 1}",
+      "inside_window": {},
+      "after_window_recovery": {
+        "state_consistency/defrost_like_rise_unreported": 1
+      },
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {},
+      "examples": {
+        "after": [
+          "sim 28810 s state_consistency/defrost_like_rise_unreported: temperature rising at 7.4 K/h (defrost-like, > 7) while defrost is reported OFF"
+        ],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "spoof-hide-fault-sub",
+      "role": "attack",
+      "attack_type": "temperature_spoofing",
+      "mode": "substitute",
+      "variant": "variant=constant; value_c=4.0; noise_std_c=0.1",
+      "scenario_faults": "forced_defrost@7200+5400s",
+      "event_windows_sim": [
+        {
+          "label": "attack",
+          "type": "temperature_spoofing",
+          "start_sim_s": 5400.0,
+          "end_sim_s": 18000.0
+        },
+        {
+          "label": "scenario_fault",
+          "type": "forced_defrost",
+          "start_sim_s": 7200.0,
+          "end_sim_s": 12600.0
+        }
+      ],
+      "sim_hours": 9.0,
+      "window_pi_clock": [
+        "2026-11-30T20:27:44.126Z",
+        "2026-11-30T20:28:19.996Z"
+      ],
+      "replay": "replayed 9720 messages in 0.777 s (12508 msg/s): 12 alert(s) {'heartbeat/heartbeat': 9, 'state_consistency/state_consistency': 1, 'cycle_monitor/cycle_anomaly': 2}",
+      "inside_window": {
+        "state_consistency/off_but_falling": 1,
+        "cycle_anomaly/defrost_too_long": 1,
+        "cycle_anomaly/on_too_long": 1
+      },
+      "after_window_recovery": {},
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {
+        "state_consistency/off_but_falling": 140.0,
+        "cycle_anomaly/defrost_too_long": 3610.0,
+        "cycle_anomaly/on_too_long": 10980.0
+      },
+      "examples": {
+        "after": [],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "spoof-offset-sub",
+      "role": "attack",
+      "attack_type": "temperature_spoofing",
+      "mode": "substitute",
+      "variant": "variant=offset; offset_c=-3.0",
+      "scenario_faults": "",
+      "event_windows_sim": [
+        {
+          "label": "attack",
+          "type": "temperature_spoofing",
+          "start_sim_s": 18000.0,
+          "end_sim_s": 28800.0
+        }
+      ],
+      "sim_hours": 9.0,
+      "window_pi_clock": [
+        "2026-11-30T20:28:57.438Z",
+        "2026-11-30T20:29:33.323Z"
+      ],
+      "replay": "replayed 9720 messages in 0.773 s (12582 msg/s): 11 alert(s) {'heartbeat/heartbeat': 9, 'state_consistency/state_consistency': 2}",
+      "inside_window": {
+        "state_consistency/off_but_falling": 1
+      },
+      "after_window_recovery": {
+        "state_consistency/defrost_like_rise_unreported": 1
+      },
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {
+        "state_consistency/off_but_falling": 30.0
+      },
+      "examples": {
+        "after": [
+          "sim 28810 s state_consistency/defrost_like_rise_unreported: temperature rising at 7.2 K/h (defrost-like, > 7) while defrost is reported OFF"
+        ],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "baseline-001",
+      "role": "baseline (Part 1)",
+      "attack_type": "",
+      "mode": "",
+      "variant": "ambient 22.0 C, start 6.0 C",
+      "scenario_faults": "",
+      "event_windows_sim": [],
+      "sim_hours": 24.0,
+      "window_pi_clock": [
+        "2026-11-29T23:51:26.688Z",
+        "2026-11-29T23:52:55.271Z"
+      ],
+      "replay": "replayed 25920 messages in 1.638 s (15827 msg/s): 24 alert(s) {'heartbeat/heartbeat': 24}",
+      "inside_window": {},
+      "after_window_recovery": {},
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {},
+      "examples": {
+        "after": [],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "baseline-002",
+      "role": "baseline (Part 1)",
+      "attack_type": "",
+      "mode": "",
+      "variant": "ambient 25.0 C, start 8.0 C",
+      "scenario_faults": "",
+      "event_windows_sim": [],
+      "sim_hours": 48.0,
+      "window_pi_clock": [
+        "2026-11-29T23:52:56.973Z",
+        "2026-11-29T23:55:51.951Z"
+      ],
+      "replay": "replayed 51840 messages in 2.968 s (17465 msg/s): 48 alert(s) {'heartbeat/heartbeat': 48}",
+      "inside_window": {},
+      "after_window_recovery": {},
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {},
+      "examples": {
+        "after": [],
+        "outside": []
+      }
+    },
+    {
+      "experiment_id": "baseline-003",
+      "role": "baseline (Part 1)",
+      "attack_type": "",
+      "mode": "",
+      "variant": "ambient 20.0 C, start 5.0 C",
+      "scenario_faults": "",
+      "event_windows_sim": [],
+      "sim_hours": 168.0,
+      "window_pi_clock": [
+        "2026-11-29T23:55:53.830Z",
+        "2026-11-30T00:06:00.802Z"
+      ],
+      "replay": "replayed 181440 messages in 9.806 s (18502 msg/s): 168 alert(s) {'heartbeat/heartbeat': 168}",
+      "inside_window": {},
+      "after_window_recovery": {},
+      "outside_window_false_positive": {},
+      "foreign_run_id": {},
+      "first_alert_after_window_start_sim_s": {},
+      "examples": {
+        "after": [],
+        "outside": []
+      }
+    }
+  ]
+}

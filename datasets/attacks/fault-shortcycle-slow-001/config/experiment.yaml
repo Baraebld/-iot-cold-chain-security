@@ -1,0 +1,35 @@
+# Task 3.4 - abnormal compressor cycle (scenario fault, NOT an attack). SIMULATED. See docs/defenses.md.
+experiment_id: fault-shortcycle-slow-001
+description: >
+  Abnormal compressor cycle: faulty thermostat cycling the compressor ON 240 s / OFF 300 s for 2 sim-hours. The
+  minimum ON (180 s) and OFF (300 s) protection times are still respected, so this is the subtle case.
+  No attack; every published value is the device's own.
+simulation:
+  config: experiments/configurations/baseline/baseline-001.yaml
+  seed: 1001
+  duration: 9h
+  speedup: 1000
+scenario:
+  faults:
+    - type: short_cycle
+      start_offset_s: 10800
+      duration_s: 7200
+      on_s: 240
+      off_s: 300
+      description: >
+        Faulty thermostat (e.g. sensor contact / wrong differential): compressor ON 240 s, OFF 300 s alternately
+        (~13 switches per hour) while staying within the minimum ON/OFF protection times. A PHYSICAL controller fault
+        in the simulated appliance.
+attack:
+  type: null_attack
+  mode: inject
+  start_offset_s: 9000
+  duration_s: 12600
+  target_topics: [primary, controller, energy]
+  params: {}
+  expected_effect: >
+    Nothing is attacked. Ground truth contains the short-cycling fault; reports are honest.
+dataset:
+  split: development
+  role: control
+  baseline: baseline-001   # identical up to the fault start

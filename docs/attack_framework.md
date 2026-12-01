@@ -96,16 +96,25 @@ attack:
     ...
 scenario:                        # optional (Task 2.2): PHYSICAL events in the simulated appliance
   faults:
-    - type: forced_defrost       # only type so far; uses the model's override hook force_defrost()
+    - type: forced_defrost       # override hook force_defrost(): heater ON, compressor OFF
       start_offset_s: 7200
       duration_s: 5400
       description: defrost heater stuck ON (required: what physical event this models)
+    - type: short_cycle          # Task 3.4, override hook force_short_cycle(): compressor ON on_s / OFF off_s,
+      start_offset_s: 7200       #   thermostat AND min ON/OFF protection bypassed (chattering relay); a defrost
+      duration_s: 3600           #   still takes precedence
+      on_s: 60
+      off_s: 60
+      description: compressor relay chattering
 ```
 
 A scenario fault is **not** the attack. It changes the TrueState (the true temperature) and is the reason an
 attack can matter, e.g. hiding a real excursion. It shows up in `ground_truth.csv` (`defrost_source = forced`)
 and as a `scenario_fault` row in `labels.csv`, with the interval the fault ACTUALLY ran. Its start can be
-deferred by the compressor's minimum ON time.
+deferred by the compressor's minimum ON time. A `short_cycle` fault has no `defrost_source` mark (the ground-truth
+CSV keeps the Part 1 columns); its steps are the `scenario_fault` label row, and `compressor_actual` in
+`ground_truth.csv` shows the true switching. The abnormal-cycle experiments (`fault-shortcycle-*`, Task 3.4) are
+null-attack runs with such a fault and role `control`: nothing is attacked, so every report is honest.
 
 Run: `python -m pc.attacks.attack_runner control-001` (`--overwrite` to replace, `--no-mqtt` for an offline
 dry run, `--no-clock` to skip the clock-offset measurement). The `run_id` in every payload is the `experiment_id`,

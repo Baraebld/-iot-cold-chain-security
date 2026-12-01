@@ -81,6 +81,52 @@ detectors:
       segment_topics: [primary]
       realert_s: 60
 
+  # ---------------------------------------------------------------- Defense 2: compressor monitoring (Task 3.4)
+  # Bounds = the normal envelope of the DEVELOPMENT baselines (datasets/processed/baseline_stats.json, baseline-001..003,
+  # ambient 20-25 C) widened by x0.5 (lower bounds, applied to p1) and x1.5 (upper bounds, applied to p99). Cycle
+  # lengths scale with ambient temperature and load; the margin keeps plausible other conditions (eval baselines,
+  # ~15-30 C rooms) inside, while faults that matter are far outside: short-cycling lasts seconds to a few minutes,
+  # stuck relays / forced states hours. mean +- k*std was not used: the ON/OFF distributions are skewed and bounded
+  # (min ON/OFF protection), and the defrost duration has std 0. pytest recomputes every bound from the JSON.
+  - type: cycle_monitor        # cycle_anomaly
+    enabled: true
+    params:
+      baseline_source: datasets/processed/baseline_stats.json
+      on_min_s: 373.75             # 0.5 x p1 ON (normal cycle) 747.5 s; ON segments cut by a defrost start excluded
+      off_min_s: 639.2             # 0.5 x p1 OFF (normal cycle) 1278.4 s; OFF segments containing a defrost excluded
+      on_max_s: 3779.55            # 1.5 x p99 ON incl. post-defrost recovery 2519.7 s (the longest normal ON)
+      off_max_s: 4542.15           # 1.5 x p99 OFF incl. segments containing a defrost 3028.1 s
+      switches_per_hour_max: 8     # 2 x p99 switches/sim-hour (4); short-cycling gives 20-60
+      defrost_min_s: 600           # 0.5 x defrost duration (always 1200 s, std 0)
+      defrost_max_s: 1800          # 1.5 x 1200 s; the stuck-heater fault (90 min) is far above
+      defrost_interval_min_s: 14344.1   # 0.5 x p1 interval between defrost starts 28688.2 s
+      defrost_interval_max_s: 43266.6   # 1.5 x p99 interval 28844.4 s
+      realert_sim_s: 3600          # one alert per (run, kind) per sim-hour while it lasts
+
+  - type: state_consistency    # state_consistency: reported state vs temperature trend and power
+    enabled: true
+    params:
+      baseline_source: datasets/processed/baseline_stats.json
+      # least-squares slope of the primary temperature over 10 sim-min (60 samples), only where the reported state was
+      # constant over the whole window. Slope noise with sigma 0.1 C: ~0.27 K/h std.
+      window_s: 600
+      min_samples: 30
+      # baseline 10-min rates: compressor ON  -7.2 +- 1.0 K/h (max -3.0); OFF +3.8 +- 0.9 (min +0.09, p99 +6.0);
+      # defrost +8.5 +- 0.9 (p1 +6.4). ON but rising > +1 K/h is 4 K/h above the highest normal ON rate; OFF but falling
+      # < -1 K/h is 1 K/h below the lowest normal OFF rate.
+      on_rising_k_per_h: 1.0
+      off_falling_k_per_h: -1.0
+      # between the OFF p99 (6.0) and the defrost mean (8.5): defrost-like warming while defrost is reported OFF
+      defrost_like_k_per_h: 7.0
+      # power levels of the baselines: 5 W (off), 105 W (compressor), 305 W (defrost heater); levels are >= 100 W
+      # apart, so +-25 W separates them with room for a real meter's error
+      standby_power_w: 5
+      compressor_power_w: 100
+      heater_power_w: 300
+      power_tolerance_w: 25
+      power_k: 2                   # 2 consecutive mismatching steps (one late/out-of-order sample never alerts)
+      realert_sim_s: 3600
+
   - type: crash_test           # deliberately raises; only to demonstrate isolation. NEVER enable in experiments
     enabled: false
     params:

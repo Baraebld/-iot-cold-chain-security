@@ -216,14 +216,18 @@ def run_experiment(
     ctx = AttackContext(cfg.experiment_id, app.device_id, dict(app.topics), dt,
                         np.random.default_rng(np.random.SeedSequence([p.seed, RNG_STREAM])), run_id=run_id)
     fridge = Refrigerator(p)
-    for f in cfg.faults:  # PHYSICAL scenario events (not the attack), via the model's override hook
-        fridge.force_defrost(f.start_offset_s, f.duration_s)
+    for f in cfg.faults:  # PHYSICAL scenario events (not the attack), via the model's override hooks
+        if f.type == "short_cycle":
+            fridge.force_short_cycle(f.start_offset_s, f.duration_s, f.on_s, f.off_s)
+        else:
+            fridge.force_defrost(f.start_offset_s, f.duration_s)
     overrides = attack.physical_overrides(dt)
     if overrides and not attack.modifies_ground_truth:
         raise ValueError(f"{attack.type_name} returned physical overrides but does not declare modifies_ground_truth")
     for o in overrides:  # the ONE kind of attack allowed to change the actual state (Task 2.4)
         fridge.force_defrost(o.start_s, o.duration_s)
     forced: list[tuple[int, float, str]] = []  # steps where a forced defrost was actually running
+    faulted: list[tuple[int, float, str]] = []  # steps where a controller fault (short_cycle) was actually running
     sim_pub = TelemetryPublisher(sim_transport, dict(app.topics), app.device_id, run_id)
     reporter = InterceptingReporter(IdentityReporter(), _AttackInterceptor(attack, ctx))
     window = AttackWindow(attack, ctx)
@@ -245,6 +249,8 @@ def run_experiment(
             reported: dict[str, Any] = {}
             if state.defrost_source and "forced" in state.defrost_source:
                 forced.append((k, t, wall_now))
+            if fridge.fault_active:
+                faulted.append((k, t, wall_now))
             base = {"step": k, "sim_time_s": t, "attack_active": active}
 
             for name, values in reporter.report(state).items():
@@ -295,7 +301,7 @@ def run_experiment(
         gt.close()
         sent.close()
     labels = window.label_row(cfg.experiment_id, run_id)
-    fault_rows = _fault_labels(cfg, run_id, forced, dt)
+    fault_rows = _fault_labels(cfg, run_id, forced, dt, faulted)
     override_rows = [_forced_row(cfg.experiment_id, run_id, "ground_truth_override", attack.type_name,
                                  f"physical:{o.kind}", o.start_s, o.duration_s, forced, dt) for o in overrides]
     with (run_dir / "labels.csv").open("w", newline="", encoding="utf-8") as fh:
@@ -324,10 +330,10 @@ def _forced_row(experiment_id: str, run_id: str, label: str, typ: str, mode: str
 
 
 def _fault_labels(cfg: ExperimentConfig, run_id: str, forced: list[tuple[int, float, str]],
-                  dt: float) -> list[dict[str, Any]]:
-    """One row per scenario fault (a physical event that is NOT the attack)."""
+                  dt: float, faulted: list[tuple[int, float, str]] | None = None) -> list[dict[str, Any]]:
+    """One row per scenario fault (a physical event that is NOT the attack), with the steps it actually ran."""
     return [_forced_row(cfg.experiment_id, run_id, "scenario_fault", f.type, "", f.start_offset_s, f.duration_s,
-                        forced, dt) for f in cfg.faults]
+                        (faulted or []) if f.type == "short_cycle" else forced, dt) for f in cfg.faults]
 
 
 def _write_json(path: Path, obj: Any) -> None:
@@ -412,7 +418,9 @@ def main(argv: list[str] | None = None) -> int:
                           for o in attack.physical_overrides(cfg.params.dt_s)],
             "how": "Refrigerator.force_defrost override hook (heater ON, compressor OFF); actual interval in labels.csv (label=ground_truth_override) and ground_truth.csv (defrost_source=forced)"},
         "scenario_faults": [dict(type=f.type, start_offset_s=f.start_offset_s, duration_s=f.duration_s,
-                                 description=f.description) for f in cfg.faults],
+                                 description=f.description,
+                                 **({"on_s": f.on_s, "off_s": f.off_s} if f.type == "short_cycle" else {}))
+                            for f in cfg.faults],
         "started_utc": utc_now_iso(),
         "timestamp_semantics": "payload 'timestamp' = UTC wall-clock publish time; 'sim_time_s' = simulated time",
         "git": git_info(),

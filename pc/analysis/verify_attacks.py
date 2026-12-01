@@ -188,6 +188,15 @@ def _first_forced(rows: list[list[str]]) -> int | None:
     return next((int(r[0]) for r in rows[1:] if "forced" in r[i]), None)
 
 
+def _first_fault_step(rows: list[list[str]], run_dir: Path) -> int | None:
+    """First step changed by a scenario fault: a forced defrost in ground truth, or the first step of a
+    scenario_fault label (short_cycle leaves no defrost_source mark)."""
+    steps = [s for s in [_first_forced(rows)] if s is not None]
+    steps += [int(r["first_attacked_step"]) for r in load_labels(run_dir)
+              if r["label"] == "scenario_fault" and r.get("first_attacked_step") not in (None, "")]
+    return min(steps) if steps else None
+
+
 def check_ground_truth(run_dir: Path, cfg: ExperimentConfig, index: dict[str, dict[str, Any]],
                        win: dict[str, Any], ck: Checks) -> dict[str, Any]:
     m = _meta(run_dir)
@@ -204,12 +213,12 @@ def check_ground_truth(run_dir: Path, cfg: ExperimentConfig, index: dict[str, di
         if not ck.add("control", (base / "ground_truth.csv").exists(), f"Part 1 baseline {base.name} on disk"):
             return res
         b = _gt(base)
-        upto = _first_forced(me)
+        upto = _first_fault_step(me, run_dir)
         n = min(len(me), len(b)) - 1 if upto is None else upto - 1
         same = me[0] == b[0] and me[1:n + 1] == b[1:n + 1]
         res["identical_to_baseline_steps"] = n
         ck.add("control", same, f"ground truth == Part 1 {base.name} for steps 1-{n}"
-                                + ("" if upto is None else f" (scenario fault forces defrost from step {upto})"))
+                                + ("" if upto is None else f" (scenario fault changes the state from step {upto})"))
         return res
     ctl_id = cfg.dataset["control"]
     ctl_dir = DATASET_DIR / ctl_id

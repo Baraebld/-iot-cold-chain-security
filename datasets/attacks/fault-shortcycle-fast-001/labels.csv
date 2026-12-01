@@ -1,0 +1,3 @@
+experiment_id,run_id,label,attack_type,mode,target_topics,planned_start_sim_s,planned_end_sim_s,start_sim_s,end_sim_s,first_attacked_step,last_attacked_step,attacked_steps,start_wall_utc,end_wall_utc,truncated_by_run_end
+fault-shortcycle-fast-001,fault-shortcycle-fast-001,attack,null_attack,inject,primary;controller;energy,5400.0,18000.0,5400.0,18000.0,540,1799,1260,2026-12-01T02:03:24.030Z,2026-12-01T02:03:36.642Z,False
+fault-shortcycle-fast-001,fault-shortcycle-fast-001,scenario_fault,short_cycle,,,7200.0,10800.0,7200.0,10800.0,721,1080,360,2026-12-01T02:03:25.841Z,2026-12-01T02:03:29.441Z,False

@@ -1,0 +1,34 @@
+# Task 3.4 - abnormal compressor cycle (scenario fault, NOT an attack). SIMULATED. HELD OUT for Task 3.7:
+# never used for tuning or development replays.
+experiment_id: fault-shortcycle-eval-001
+description: >
+  HELD-OUT abnormal compressor cycle: compressor ON 90 s / OFF 150 s for 90 sim-minutes (protection bypassed).
+  No attack; every published value is the device's own.
+simulation:
+  config: experiments/configurations/baseline/baseline-004.yaml
+  seed: 2001
+  duration: 9h
+  speedup: 1000
+scenario:
+  faults:
+    - type: short_cycle
+      start_offset_s: 12600
+      duration_s: 5400
+      on_s: 90
+      off_s: 150
+      description: >
+        Compressor relay fault: ON 90 s, OFF 150 s alternately, thermostat and minimum OFF time bypassed.
+        A PHYSICAL controller fault in the simulated appliance.
+attack:
+  type: null_attack
+  mode: inject
+  start_offset_s: 10800
+  duration_s: 12600
+  target_topics: [primary, controller, energy]
+  params: {}
+  expected_effect: >
+    Nothing is attacked. Ground truth contains the short-cycling fault; reports are honest.
+dataset:
+  split: evaluation
+  role: control
+  baseline: baseline-004   # identical up to the fault start

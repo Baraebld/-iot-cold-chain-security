@@ -144,7 +144,10 @@ def plot(run_dir: Path, out: Path | None = None, split: str | None = None) -> Pa
         names.append("null-attack window (nothing sent)" if null else "attack window (labels.csv)")
     if any(lab["label"] == "scenario_fault" for lab in labels):
         handles.append(Patch(facecolor="white", edgecolor=FAULT_HATCH, hatch="////", linewidth=0.6))
-        names.append("scenario fault: defrost heater stuck ON (physical, not an attack)")
+        what = {"forced_defrost": "defrost heater stuck ON", "short_cycle": "compressor short-cycling"}
+        kinds = sorted({what.get(lab["attack_type"], lab["attack_type"]) for lab in labels
+                        if lab["label"] == "scenario_fault"})
+        names.append(f"scenario fault: {', '.join(kinds)} (physical, not an attack)")
     ax.legend(handles, names, loc="upper left", frameon=False, fontsize=8, labelcolor=INK, ncol=2)
     ymin, ymax = ax.get_ylim()
     ax.set_ylim(ymin, ymax + 0.28 * (ymax - ymin))  # room for the legend

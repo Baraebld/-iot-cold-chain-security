@@ -21,6 +21,13 @@ e.g. to model a manipulated controller forcing heating. Nothing in Part 1 calls 
 Forced windows obey the same safety rules (compressor OFF while heating, min ON before
 stopping). The controller records whether each defrost was scheduled or forced
 (`defrost_source`), so experiments can label ground truth.
+
+Fault override (Task 3.4, DISABLED by default):
+    controller.force_short_cycle(start_s, duration_s, on_s, off_s)
+models a PHYSICAL controller fault - a chattering relay / failed protection timer: inside the window the
+compressor is switched ON for on_s and OFF for off_s alternately, ignoring the thermostat AND the minimum ON/OFF
+protection (that is the fault). A defrost (scheduled or forced) still takes precedence. `fault_active` names the
+fault running in the last update() ("short_cycle" or None) so experiments can label ground truth.
 """
 
 from __future__ import annotations
@@ -47,6 +54,22 @@ class ForcedDefrost:
 
 
 @dataclass(frozen=True)
+class ShortCycle:
+    """Fault override: compressor ON on_s / OFF off_s alternately in [start_s, start_s + duration_s)."""
+
+    start_s: float
+    duration_s: float
+    on_s: float
+    off_s: float
+
+    def covers(self, t: float) -> bool:
+        return self.start_s <= t < self.start_s + self.duration_s
+
+    def wants_on(self, t: float) -> bool:
+        return (t - self.start_s) % (self.on_s + self.off_s) < self.on_s
+
+
+@dataclass(frozen=True)
 class ControllerOutput:
     compressor_on: bool
     defrost_on: bool
@@ -64,6 +87,8 @@ class Controller:
         self._defrost_source: str | None = None
         self._next_scheduled_s = defrost.first_offset_s if defrost.enabled else math.inf
         self._forced: list[ForcedDefrost] = []
+        self._short_cycles: list[ShortCycle] = []
+        self.fault_active: str | None = None
         self.switch_count = 0
 
     # ---- override hook (Part 2) --------------------------------------------------------
@@ -73,9 +98,15 @@ class Controller:
             raise ValueError("duration_s must be > 0")
         self._forced.append(ForcedDefrost(float(start_s), float(duration_s)))
 
+    def force_short_cycle(self, start_s: float, duration_s: float, on_s: float, off_s: float) -> None:
+        """FAULT OVERRIDE (Task 3.4), disabled unless called: short-cycling compressor in the window."""
+        if duration_s <= 0 or on_s <= 0 or off_s <= 0:
+            raise ValueError("duration_s, on_s and off_s must be > 0")
+        self._short_cycles.append(ShortCycle(float(start_s), float(duration_s), float(on_s), float(off_s)))
+
     @property
     def overrides_active(self) -> bool:
-        return bool(self._forced)
+        return bool(self._forced) or bool(self._short_cycles)
 
     # ---- internals ---------------------------------------------------------------------
     def _set_compressor(self, on: bool, t: float) -> None:
@@ -99,6 +130,7 @@ class Controller:
     # ---- main --------------------------------------------------------------------------
     def update(self, t: float, measured_temperature_c: float) -> ControllerOutput:
         """Decide the actuator states for the interval [t, t + dt)."""
+        self.fault_active = None
         # 1. end of an active defrost
         if self._defrost_until is not None and t >= self._defrost_until:
             self._defrost_until = None
@@ -131,6 +163,13 @@ class Controller:
                 if self._defrost_source and "forced" not in self._defrost_source:
                     self._defrost_source += "+forced"
             return ControllerOutput(compressor_on=False, defrost_on=True, defrost_source=self._defrost_source)
+
+        # 4a. fault override: short-cycling (thermostat and min ON/OFF protection bypassed)
+        sc = next((w for w in self._short_cycles if w.covers(t)), None)
+        if sc is not None:
+            self.fault_active = "short_cycle"
+            self._set_compressor(sc.wants_on(t), t)
+            return ControllerOutput(compressor_on=self.compressor_on, defrost_on=False, defrost_source=None)
 
         # 4. hysteresis thermostat with compressor protection
         th = self.thermostat

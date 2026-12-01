@@ -1,0 +1,248 @@
+{
+  "experiment_id": "fault-shortcycle-slow-001",
+  "run_id": "fault-shortcycle-slow-001",
+  "data_origin": "simulated",
+  "description": "Abnormal compressor cycle: faulty thermostat cycling the compressor ON 240 s / OFF 300 s for 2 sim-hours. The minimum ON (180 s) and OFF (300 s) protection times are still respected, so this is the subtle case. No attack; every published value is the device's own.",
+  "attack": {
+    "type": "null_attack",
+    "threat_scenario": "CONTROL, no adversarial action. The attack framework runs exactly as for a real attack: the attacker MQTT connection (inject mode) or the interception point (substitute mode), the window scheduling and the labelling. The attack sends nothing extra and passes intercepted values through unchanged. Any difference from a baseline run with the same seed would therefore be an artefact of the framework, not of an attack.",
+    "mode": "inject",
+    "start_offset_s": 9000.0,
+    "duration_s": 12600.0,
+    "end_offset_s": 21600.0,
+    "target_topics": [
+      "primary",
+      "controller",
+      "energy"
+    ],
+    "params": {},
+    "expected_effect": "Nothing is attacked. Ground truth contains the short-cycling fault; reports are honest.",
+    "mqtt_user": "attacker"
+  },
+  "expected_effect": "Nothing is attacked. Ground truth contains the short-cycling fault; reports are honest.",
+  "observed_effect": {
+    "status": "verified",
+    "verified_utc": "2026-12-01T02:05:41.500Z",
+    "by": "pc/analysis/verify_attacks.py",
+    "checks_passed": true,
+    "summary": "control: no attacker message; every report equals the true device value; ground truth == Part 1 baseline for 1080 steps",
+    "attack_specific": null,
+    "measured": {
+      "attack_window_sim_h": [
+        2.5,
+        6.0
+      ],
+      "attacked_steps": 1260,
+      "attacker_messages": {},
+      "true_temperature_in_window_c": {
+        "min": 2.801,
+        "max": 4.948
+      },
+      "minutes_true_above_8c_in_window": 0.0,
+      "minutes_true_above_8c_hidden_on_primary": 0.0,
+      "device_path_primary_minus_true_abs_c": {
+        "mean": 0.076,
+        "max": 0.355
+      },
+      "device_path_mismatch_steps_in_window": {
+        "reported_temperature_c": 0,
+        "reported_compressor": 0,
+        "reported_defrost": 0,
+        "reported_power_w": 0,
+        "reported_energy_wh_cumulative": 0
+      },
+      "ground_truth_vs_control": {
+        "identical_to_baseline_steps": 1080
+      },
+      "pi_db": {
+        "matched": 9720,
+        "sent_published": 9720,
+        "missing": 0,
+        "extra": 0
+      }
+    },
+    "plot": "experiments/results/attacks/plots/fault-shortcycle-slow-001.png",
+    "details": "attack_verification.json"
+  },
+  "simulation": {
+    "config": "experiments/configurations/baseline/baseline-001.yaml",
+    "seed": 1001,
+    "duration_sim_s": 32400.0,
+    "dt_s": 10.0,
+    "speedup": 1000.0,
+    "device_id": "fridge01-simulator"
+  },
+  "mqtt": {
+    "host": "192.168.50.10",
+    "port": 1883,
+    "qos": 1,
+    "simulator_user": "simulator",
+    "attacker_user": "attacker",
+    "topics": {
+      "primary": "lab/fridge01/sensors/primary",
+      "controller": "lab/fridge01/ctrl/telemetry",
+      "energy": "lab/fridge01/energy"
+    }
+  },
+  "experiment_config": {
+    "experiment_id": "fault-shortcycle-slow-001",
+    "description": "Abnormal compressor cycle: faulty thermostat cycling the compressor ON 240 s / OFF 300 s for 2 sim-hours. The minimum ON (180 s) and OFF (300 s) protection times are still respected, so this is the subtle case. No attack; every published value is the device's own.\n",
+    "simulation": {
+      "config": "experiments/configurations/baseline/baseline-001.yaml",
+      "seed": 1001,
+      "duration": "9h",
+      "speedup": 1000
+    },
+    "scenario": {
+      "faults": [
+        {
+          "type": "short_cycle",
+          "start_offset_s": 10800,
+          "duration_s": 7200,
+          "on_s": 240,
+          "off_s": 300,
+          "description": "Faulty thermostat (e.g. sensor contact / wrong differential): compressor ON 240 s, OFF 300 s alternately (~13 switches per hour) while staying within the minimum ON/OFF protection times. A PHYSICAL controller fault in the simulated appliance.\n"
+        }
+      ]
+    },
+    "attack": {
+      "type": "null_attack",
+      "mode": "inject",
+      "start_offset_s": 9000,
+      "duration_s": 12600,
+      "target_topics": [
+        "primary",
+        "controller",
+        "energy"
+      ],
+      "params": {},
+      "expected_effect": "Nothing is attacked. Ground truth contains the short-cycling fault; reports are honest.\n"
+    },
+    "dataset": {
+      "split": "development",
+      "role": "control",
+      "baseline": "baseline-001"
+    }
+  },
+  "ground_truth_modified": false,
+  "ground_truth_modification": null,
+  "scenario_faults": [
+    {
+      "type": "short_cycle",
+      "start_offset_s": 10800.0,
+      "duration_s": 7200.0,
+      "description": "Faulty thermostat (e.g. sensor contact / wrong differential): compressor ON 240 s, OFF 300 s alternately (~13 switches per hour) while staying within the minimum ON/OFF protection times. A PHYSICAL controller fault in the simulated appliance.",
+      "on_s": 240.0,
+      "off_s": 300.0
+    }
+  ],
+  "started_utc": "2026-12-01T02:03:53.965Z",
+  "timestamp_semantics": "payload 'timestamp' = UTC wall-clock publish time; 'sim_time_s' = simulated time",
+  "git": {
+    "commit": "fd692d9a4d67266abe3df5c589886e564e180ea6",
+    "dirty": true,
+    "branch": "main",
+    "source_sha256": "b0bd1c8837756b7a3831243e48ecc1b20f2aeb21c681e016cb4b2f1f393ca8ba"
+  },
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "argv": [
+    "fault-shortcycle-slow-001"
+  ],
+  "files": [
+    "ground_truth.csv",
+    "sent_messages.jsonl",
+    "labels.csv",
+    "metadata.json",
+    "config/experiment.yaml",
+    "config/simulation.yaml",
+    "config/default.yaml",
+    "config/params_resolved.json"
+  ],
+  "finished_utc": "2026-12-01T02:04:27.911Z",
+  "completed": true,
+  "steps": 3240,
+  "labels": {
+    "experiment_id": "fault-shortcycle-slow-001",
+    "run_id": "fault-shortcycle-slow-001",
+    "label": "attack",
+    "attack_type": "null_attack",
+    "mode": "inject",
+    "target_topics": "primary;controller;energy",
+    "planned_start_sim_s": 9000.0,
+    "planned_end_sim_s": 21600.0,
+    "start_sim_s": 9000.0,
+    "end_sim_s": 21600.0,
+    "first_attacked_step": 900,
+    "last_attacked_step": 2159,
+    "attacked_steps": 1260,
+    "start_wall_utc": "2026-12-01T02:04:03.045Z",
+    "end_wall_utc": "2026-12-01T02:04:15.638Z",
+    "truncated_by_run_end": false
+  },
+  "fault_labels": [
+    {
+      "experiment_id": "fault-shortcycle-slow-001",
+      "run_id": "fault-shortcycle-slow-001",
+      "label": "scenario_fault",
+      "attack_type": "short_cycle",
+      "mode": "",
+      "target_topics": "",
+      "planned_start_sim_s": 10800.0,
+      "planned_end_sim_s": 18000.0,
+      "start_sim_s": 10800.0,
+      "end_sim_s": 18000.0,
+      "first_attacked_step": 1081,
+      "last_attacked_step": 1800,
+      "attacked_steps": 720,
+      "start_wall_utc": "2026-12-01T02:04:04.859Z",
+      "end_wall_utc": "2026-12-01T02:04:12.044Z",
+      "truncated_by_run_end": false
+    }
+  ],
+  "ground_truth_override_labels": [],
+  "messages_published": {
+    "simulator": {
+      "controller": 3240,
+      "energy": 3240,
+      "primary": 3240
+    }
+  },
+  "messages_dropped": 0,
+  "acknowledged": {
+    "simulator": 9720,
+    "attacker": 0
+  },
+  "unacknowledged": {
+    "simulator": 0,
+    "attacker": 0
+  },
+  "clock_offset": {
+    "before": {
+      "measured_utc_pc": "2026-12-01T02:03:53.965Z",
+      "host": "coldpi",
+      "samples": 30,
+      "offset_pi_minus_pc_s": -0.175161,
+      "uncertainty_s": 0.004623,
+      "rtt_min_ms": 9.246,
+      "rtt_median_ms": 10.536,
+      "method": "min-RTT echo over one ssh channel; offset = t_pi - (t0+t1)/2"
+    },
+    "after": {
+      "measured_utc_pc": "2026-12-01T02:04:27.911Z",
+      "host": "coldpi",
+      "samples": 30,
+      "offset_pi_minus_pc_s": -0.176045,
+      "uncertainty_s": 0.004502,
+      "rtt_min_ms": 9.003,
+      "rtt_median_ms": 10.538,
+      "method": "min-RTT echo over one ssh channel; offset = t_pi - (t0+t1)/2"
+    }
+  },
+  "dataset": {
+    "split": "development",
+    "role": "control",
+    "control": null,
+    "baseline": "baseline-001"
+  }
+}

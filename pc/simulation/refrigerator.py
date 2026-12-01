@@ -73,6 +73,15 @@ class Refrigerator:
         """OVERRIDE HOOK (Part 2; disabled by default). See pc.simulation.compressor."""
         self.controller.force_defrost(start_s, duration_s)
 
+    def force_short_cycle(self, start_s: float, duration_s: float, on_s: float, off_s: float) -> None:
+        """FAULT OVERRIDE (Task 3.4; disabled by default). See pc.simulation.compressor."""
+        self.controller.force_short_cycle(start_s, duration_s, on_s, off_s)
+
+    @property
+    def fault_active(self) -> str | None:
+        """Fault override that ran in the last step (ground-truth label), e.g. "short_cycle"."""
+        return self.controller.fault_active
+
     def step(self) -> TrueState:
         t = self.sim_time_s
         out = self.controller.update(t, self.measured_temperature_c)

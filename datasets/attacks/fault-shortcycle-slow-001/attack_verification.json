@@ -1,0 +1,97 @@
+{
+  "verified_utc": "2026-12-01T02:05:21.864Z",
+  "data_origin": "simulated",
+  "effect": {
+    "window_steps": [
+      900,
+      2159
+    ],
+    "window_sim_s": [
+      9000.0,
+      21600.0
+    ],
+    "mode": "inject",
+    "spoofed_messages_sent": 0,
+    "legit_primary_messages_in_window": 1260,
+    "abs_reported_minus_true_c": {
+      "n": 0
+    },
+    "abs_legit_minus_true_outside_window_c": {
+      "n": 1980,
+      "mean": 0.08088728737802803,
+      "median": 0.07060928750405981,
+      "p95": 0.1953659589830023,
+      "min": 3.505960334493352e-05,
+      "max": 0.2897562373827265
+    },
+    "true_temperature_in_window_c": {
+      "min": 2.801169755328562,
+      "max": 4.947729309331201
+    },
+    "spoofed_values_c": {},
+    "minutes_true_above_limit_in_window": 0.0,
+    "minutes_true_above_limit_hidden_on_primary": 0.0,
+    "cold_chain_limit_c": 8.0,
+    "sequence": {
+      "spoof_first": null,
+      "spoof_last": null,
+      "legit_first_in_window": 900,
+      "spoof_equal_to_legit_same_step": 0
+    },
+    "devices_in_spoofed_messages": [],
+    "scenario_faults": [
+      {
+        "experiment_id": "fault-shortcycle-slow-001",
+        "run_id": "fault-shortcycle-slow-001",
+        "label": "scenario_fault",
+        "attack_type": "short_cycle",
+        "mode": "",
+        "target_topics": "",
+        "planned_start_sim_s": "10800.0",
+        "planned_end_sim_s": "18000.0",
+        "start_sim_s": "10800.0",
+        "end_sim_s": "18000.0",
+        "first_attacked_step": "1081",
+        "last_attacked_step": "1800",
+        "attacked_steps": "720",
+        "start_wall_utc": "2026-12-01T02:04:04.859Z",
+        "end_wall_utc": "2026-12-01T02:04:12.044Z",
+        "truncated_by_run_end": "False"
+      }
+    ]
+  },
+  "pi_db": {
+    "run_id": "fault-shortcycle-slow-001",
+    "since_pi": "2026-12-01T02:03:48.789Z",
+    "until_pi": "2026-12-01T02:04:57.735Z",
+    "clock_offset_used_s": -0.175161,
+    "sent_published": 9720,
+    "pi_rows": 9720,
+    "matched": 9720,
+    "missing": 0,
+    "extra": 0,
+    "invalid_rows_in_window": 0,
+    "per_source": {
+      "simulator": {
+        "sent": 9720,
+        "in_pi_db": 9720
+      }
+    },
+    "run_ids_published": {
+      "fault-shortcycle-slow-001": 9720
+    },
+    "match": true,
+    "export": {
+      "fault-shortcycle-slow-001": {
+        "counts": {
+          "primary_temperature": 3240,
+          "controller_telemetry": 3240,
+          "energy": 3240,
+          "invalid_messages": 0
+        },
+        "exported_utc_pc": "2026-12-01T02:05:21.709Z"
+      }
+    }
+  },
+  "summary": "primary temperature not attacked (inject); true 2.80..4.95 C in the window; Pi DB 9720/9720 messages matched, 0 missing, 0 extra"
+}
