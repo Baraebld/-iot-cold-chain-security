@@ -12,7 +12,7 @@ Authentication and ACLs are in `docs/broker_setup.md`. Schemas: `shared/schemas/
 | `lab/fridge01/ctrl/telemetry` | PC simulator (`simulator`) | Reported compressor and defrost state | `controller_telemetry.schema.json` |
 | `lab/fridge01/energy` | PC simulator (`simulator`) | Power and cumulative energy | `energy.schema.json` |
 | `lab/fridge01/security/alerts` | Pi detection service (`detector`) | Detection alerts (**draft**, finalised in Task 3.1) | `alert.schema.json` |
-| `lab/fridge01/sensors/reference` | ESP32, Part 3 (`esp32`) | Independent **physical** temperature | `reference_temperature.schema.json` |
+| `lab/fridge01/sensors/reference` | ESP8266 NodeMCU + DHT11, Part 3 (`esp8266`) | Independent **physical** temperature | `reference_temperature.schema.json` |
 
 All messages are JSON objects, UTF-8, QoS 1, not retained. Unknown fields are **rejected**
 (`additionalProperties: false`).
@@ -70,13 +70,24 @@ start [Wh], ≥ 0.
 ### Reference temperature: `lab/fridge01/sensors/reference` (Part 3, PHYSICAL)
 
 ```json
-{"device_id":"fridge01-esp32-ref","boot_id":"7f3a","sequence":42,"timestamp":"2026-11-30T10:00:01.000Z",
- "time_synced":true,"temperature_c":4.44,"sensor_status":"ok"}
+{"device_id":"fridge01-esp8266-ref","boot_id":"3fa85f64","sequence":42,"timestamp":"2026-12-01T10:00:01.123Z",
+ "time_synced":true,"temperature_c":22.0,"humidity_pct":41.0,"sensor_model":"DHT11","sensor_status":"ok",
+ "consecutive_read_failures":0}
 ```
-This is a physical measurement, so it differs from the simulator envelope. There's no `sim_time_s`, and
-`run_id` is optional/nullable. `boot_id` distinguishes ESP32 reboots (the sequence restarts at 1).
-`timestamp` is `null` when the ESP32 has no NTP time (`time_synced: false`). `temperature_c` is
-`null` unless `sensor_status` is `ok` (`disconnected` / `invalid` otherwise).
+This is a **physical** measurement (ESP8266 NodeMCU + DHT11, Task 3.2), so it differs from the simulator envelope.
+There's no `sim_time_s`, and `run_id` is optional/nullable. `boot_id` (8 hex chars, random per boot) distinguishes
+reboots; `sequence` restarts at 1 on each boot. Published every 10 s (QoS 0, PubSubClient) and at once when
+`sensor_status` changes.
+
+| Field | Rule (enforced by the schema) |
+|---|---|
+| `timestamp` | `null` **exactly when** `time_synced` is `false` (no NTP time from the Pi yet); never a 1970 time |
+| `sensor_status` | `ok` / `invalid` (outside 0–50 °C or 20–90 %RH, or a jump > 5 °C) / `disconnected` (≥ 3 failed reads in a row) |
+| `temperature_c`, `humidity_pct` | numbers within 0–50 °C / 20–90 % when `ok`; `null` otherwise (the last good value is never sent) |
+| `sensor_model` | `"DHT11"` |
+| `consecutive_read_failures` | failed DHT11 reads in a row (1–2 = glitch, status kept) |
+
+Details: `docs/reference_sensor.md`.
 
 ### Alert: `lab/fridge01/security/alerts` (DRAFT)
 

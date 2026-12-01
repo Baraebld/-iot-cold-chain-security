@@ -1,0 +1,175 @@
+{
+  "generated_utc": "2026-12-01T02:03:01.999Z",
+  "task": "3.2 reference agreement characterisation",
+  "data_origin": {
+    "primary": "SIMULATED (reference-coupled mode)",
+    "reference": "PHYSICAL ESP8266 NodeMCU + DHT11 measurement"
+  },
+  "runs": [
+    {
+      "run_id": "coupled-001",
+      "started_utc": "2026-12-01T00:02:17.428Z",
+      "finished_utc": "2026-12-01T02:02:20.685Z",
+      "duration_sim_s": 7200.0,
+      "seed": 42,
+      "reference_coupling": {
+        "source_topic": "lab/fridge01/sensors/reference",
+        "mqtt_user": "simreader",
+        "device_ids": [
+          "fridge01-esp8266-ref"
+        ],
+        "smoothing": "moving average of valid (status ok) DHT11 readings received in the last window_s",
+        "window_s": 60.0,
+        "max_age_s": 30.0,
+        "stale_behaviour": "true temperature held at the last coupled value",
+        "physical_data_file": "reference_coupling.csv (PHYSICAL DHT11 values, kept separate from ground truth)",
+        "readings_used": 721,
+        "readings_rejected": 0
+      },
+      "physical_setup": "room air, on the desk next to the PC (NodeMCU on USB, DHT11 module on D0)"
+    }
+  ],
+  "window_s": 60.0,
+  "max_ref_age_s": 30.0,
+  "pairing": {
+    "rule": "latest reference with sensor_status ok received <= 30 s before the primary message (Pi receive_time)",
+    "primary_messages": 720,
+    "paired": 720,
+    "skipped_no_fresh_reference": 0,
+    "warmup_excluded_s": 60.0
+  },
+  "difference_raw_c": {
+    "n": 713,
+    "mean": -0.0039,
+    "std": 0.1148,
+    "min": -0.352,
+    "max": 0.375,
+    "p1": -0.256,
+    "p5": -0.1914,
+    "p50": -0.004,
+    "p95": 0.1864,
+    "p99": 0.2773
+  },
+  "abs_difference_raw_c": {
+    "n": 713,
+    "mean": 0.0909,
+    "std": 0.0702,
+    "min": 0.0,
+    "max": 0.375,
+    "p1": 0.001,
+    "p5": 0.007,
+    "p50": 0.076,
+    "p95": 0.229,
+    "p99": 0.2982
+  },
+  "difference_smoothed_c": {
+    "n": 713,
+    "mean": -0.0054,
+    "std": 0.0767,
+    "min": -0.299,
+    "max": 0.402,
+    "p1": -0.1773,
+    "p5": -0.1189,
+    "p50": -0.0105,
+    "p95": 0.1177,
+    "p99": 0.2394
+  },
+  "abs_difference_smoothed_c": {
+    "n": 713,
+    "mean": 0.0564,
+    "std": 0.0523,
+    "min": 0.0,
+    "max": 0.402,
+    "p1": 0.0005,
+    "p5": 0.004,
+    "p50": 0.043,
+    "p95": 0.149,
+    "p99": 0.2843
+  },
+  "reference_age_at_primary_s": {
+    "n": 720,
+    "mean": 6.4616,
+    "std": 4.6534,
+    "min": 0.0,
+    "max": 10.018,
+    "p1": 0.0098,
+    "p5": 0.041,
+    "p50": 9.815,
+    "p95": 9.978,
+    "p99": 9.9988
+  },
+  "reference_stream": {
+    "messages": 718,
+    "status_counts": {
+      "ok": 718
+    },
+    "boot_ids": [
+      "5b2bb6ca"
+    ],
+    "sequence_gaps": 0,
+    "interval_s": {
+      "n": 717,
+      "mean": 10.0003,
+      "std": 0.2221,
+      "min": 8.334,
+      "max": 11.72,
+      "p1": 8.7944,
+      "p5": 9.988,
+      "p50": 10.0,
+      "p95": 10.016,
+      "p99": 11.0646
+    },
+    "time_synced_messages": 718,
+    "receive_minus_esp_timestamp_s": {
+      "n": 718,
+      "mean": 0.0999,
+      "std": 0.1943,
+      "min": 0.018,
+      "max": 1.812,
+      "p1": 0.02,
+      "p5": 0.0249,
+      "p50": 0.074,
+      "p95": 0.1221,
+      "p99": 1.376
+    },
+    "temperature_ok_c": {
+      "n": 718,
+      "mean": 25.4712,
+      "std": 0.6129,
+      "min": 24.5,
+      "max": 27.4,
+      "p1": 24.6,
+      "p5": 24.8,
+      "p50": 25.3,
+      "p95": 26.7,
+      "p99": 26.8
+    },
+    "humidity_ok_pct": {
+      "n": 718,
+      "mean": 28.0265,
+      "std": 1.1141,
+      "min": 26.0,
+      "max": 31.4,
+      "p1": 26.1,
+      "p5": 26.8,
+      "p50": 27.6,
+      "p95": 30.3,
+      "p99": 30.9
+    }
+  },
+  "tolerance": {
+    "tolerance_c": 2.5,
+    "applies_to": "|primary_smoothed - reference_smoothed|, 60 s rolling medians",
+    "formula": "round_up_0.5( DHT11 accuracy 2.0 + max(DHT11 half-resolution 0.5, observed p99 |smoothed diff|) )",
+    "dht11_accuracy_c": 2.0,
+    "dht11_half_resolution_c": 0.5,
+    "observed_p99_abs_smoothed_diff_c": 0.284,
+    "justification": "In the coupled lab setup the primary is derived from the DHT11, so the DHT11's absolute error cancels and the observed spread is resolution + smoothing lag + simulated noise. The +-2 C DHT11 accuracy is added for the real case of an independent primary sensor. Rounded up to 0.5 C."
+  },
+  "spoof_offset_detectability": {
+    "never_detected_below_c": 2.22,
+    "min_reliably_detected_offset_c": 2.78,
+    "real_independent_sensor_worst_case_c": 4.78,
+    "note": "A sustained offset d shifts the smoothed difference by d. In this lab setup |d| > tol + p99 is always above the tolerance and |d| < tol - p99 never is. With an independent primary the DHT11's own +-2 C error can mask part of d, so the worst case is tol + p99 + 2 C."
+  }
+}

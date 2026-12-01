@@ -13,7 +13,7 @@ import sqlite3
 from pathlib import Path
 from typing import Any
 
-SCHEMA_VERSION = 3  # 2: unique alert_id; 3: ingest_seq arrival order (Task 3.1)
+SCHEMA_VERSION = 4  # 2: unique alert_id; 3: ingest_seq arrival order (Task 3.1); 4: DHT11 reference columns (3.2)
 
 COMMON_COLUMNS = [
     ("receive_time", "TEXT NOT NULL"),
@@ -31,7 +31,8 @@ TABLES: dict[str, tuple[str, list[tuple[str, str]]]] = {
     "controller": ("controller_telemetry", [("compressor_reported", "INTEGER"), ("defrost_reported", "INTEGER")]),
     "energy": ("energy", [("power_w", "REAL"), ("energy_wh_cumulative", "REAL")]),
     "reference": ("reference_temperature", [("boot_id", "TEXT"), ("time_synced", "INTEGER"),
-                                            ("temperature_c", "REAL"), ("sensor_status", "TEXT")]),
+                                            ("temperature_c", "REAL"), ("sensor_status", "TEXT"),
+                                            ("humidity_pct", "REAL"), ("consecutive_read_failures", "INTEGER")]),
     "alerts": ("alerts", [("alert_id", "TEXT"), ("type", "TEXT"), ("severity", "TEXT"),
                           ("detector", "TEXT"), ("reason", "TEXT")]),
 }
@@ -82,6 +83,12 @@ class MessageStore:
                 cols = {r[1] for r in self.conn.execute(f"PRAGMA table_info({table})")}
                 if "ingest_seq" not in cols:
                     self.conn.execute(f"ALTER TABLE {table} ADD COLUMN ingest_seq INTEGER")
+            # value columns added after a table was first created (v4: DHT11 humidity / read failures)
+            for table, values in TABLES.values():
+                cols = {r[1] for r in self.conn.execute(f"PRAGMA table_info({table})")}
+                for name, typ in values:
+                    if name not in cols:
+                        self.conn.execute(f"ALTER TABLE {table} ADD COLUMN {name} {typ}")
             self.conn.execute("CREATE INDEX IF NOT EXISTS idx_invalid_time ON invalid_messages (receive_time)")
             self.conn.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
 

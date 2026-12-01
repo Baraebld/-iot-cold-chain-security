@@ -41,3 +41,7 @@ desktop.ini
 datasets/attacks/repeats/
 # Full-history Pi exports made by verify_replay to count repeated (run_id, sequence) rows (re-derivable)
 datasets/attacks/**/received/history/
+
+# ESP8266 firmware (Task 3.2)
+esp8266/**/include/secrets.h
+esp8266/**/.pio/

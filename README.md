@@ -2,11 +2,11 @@
 
 A university research project. It builds and evaluates a **simulated** smart refrigerator /
 cold-chain monitoring system, generates realistic IoT attacks from a PC, and detects
-them at a **Raspberry Pi 5 edge gateway**. An ESP32 with a physical temperature
+them at a **Raspberry Pi 5 edge gateway**. An ESP8266 NodeMCU + DHT11 with a physical temperature
 sensor is added later as an independent reference.
 
 > All refrigerator data in this project is **simulated** unless explicitly labelled
-> as a physical ESP32 measurement.
+> as a physical ESP8266/DHT11 measurement.
 
 Full specification: [`PROJECT_PLAN.md`](PROJECT_PLAN.md). Task order: [`AGENT_TASKS.md`](AGENT_TASKS.md).
 
@@ -14,7 +14,7 @@ Full specification: [`PROJECT_PLAN.md`](PROJECT_PLAN.md). Task order: [`AGENT_TA
 |---|---|
 | PC (Windows 11, native Python 3.12) | Refrigerator simulator + attack generator. Publishes MQTT. **Not** a security decision point |
 | Raspberry Pi 5 (Debian 13, Python 3.13) | Mosquitto broker + all detection, logging, alerting, metrics |
-| ESP32 (Part 3) | Independent physical reference temperature sensor |
+| ESP8266 NodeMCU + DHT11 (Part 3) | Independent physical reference temperature sensor (replaces the ESP32 of the original plan) |
 
 Network: direct Ethernet cable, PC `192.168.50.1` ↔ Pi `192.168.50.10`
 (see [`docs/network_setup.md`](docs/network_setup.md)). The broker is authenticated and
@@ -27,14 +27,14 @@ ACL-restricted ([`docs/broker_setup.md`](docs/broker_setup.md), [`docs/threat_mo
 | 0. First milestone: lab link, secure broker, PC → Pi MQTT test | **done (Tasks 0.1–0.3)** |
 | 1. Refrigerator simulation | **done (Tasks 1.1–1.3)**: model, MQTT schemas + Pi ingestion, baseline dataset ([`docs/baseline.md`](docs/baseline.md)) |
 | 2. Attacks | Task 2.1 done: attack framework + null-attack control ([`docs/attack_framework.md`](docs/attack_framework.md)). Task 2.2: temperature spoofing ([`docs/attack_spoofing.md`](docs/attack_spoofing.md)). Task 2.3: replay ([`docs/attack_replay.md`](docs/attack_replay.md)). Task 2.4: controller-state manipulation ([`docs/attack_controller.md`](docs/attack_controller.md)). Task 2.5: labeled attack dataset, verified ([`docs/attacks.md`](docs/attacks.md)): **Part 2 done** |
-| 3. Edge defense + ESP32 | Task 3.1 done: Pi detection framework, systemd services `coldchain-ingest` + `coldchain-detect`, heartbeat detector, offline replay ([`docs/detection_framework.md`](docs/detection_framework.md)) |
+| 3. Edge defense + ESP8266/DHT11 | Task 3.1 done: Pi detection framework, systemd services `coldchain-ingest` + `coldchain-detect`, heartbeat detector, offline replay ([`docs/detection_framework.md`](docs/detection_framework.md)). Task 3.2: Pi lab Wi-Fi, ESP8266 + DHT11 firmware, reference-coupled simulator ([`docs/reference_sensor.md`](docs/reference_sensor.md)). |
 
 ## Repository layout
 
 ```
 pc/                 PC code: simulation/ (Part 1), attacks/ (Part 2), tools/, analysis/, tests/
 raspberry_pi/       Pi code: mqtt/ (ingestion), detection/, alerts/, services/, broker/ (Mosquitto config), tests/
-esp32/              ESP32 firmware (Part 3)
+esp8266/            ESP8266 NodeMCU + DHT11 firmware (Part 3, PlatformIO)
 shared/             config_loader.py, timeutil.py, config/ (default.yaml, secrets.env[.example]), schemas/
 datasets/           baseline/ (index.csv + one folder per run_id), attacks/, processed/ (baseline_stats.json)
 experiments/        configurations/, logs/ (gitignored), results/

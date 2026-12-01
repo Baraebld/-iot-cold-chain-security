@@ -76,9 +76,7 @@ class Refrigerator:
     def step(self) -> TrueState:
         t = self.sim_time_s
         out = self.controller.update(t, self.measured_temperature_c)
-        self.true_temperature_c = step_temperature_c(
-            self.true_temperature_c, self.params.thermal, out.compressor_on, out.defrost_on, self.dt_s
-        )
+        self.true_temperature_c = self._next_true_temperature_c(out.compressor_on, out.defrost_on)
         p = power_w(self.params.energy, out.compressor_on, out.defrost_on)
         e_step = self.meter.add(p, self.dt_s)
         self.step_index += 1
@@ -95,6 +93,11 @@ class Refrigerator:
             energy_wh_cumulative=self.meter.cumulative_wh,
             defrost_source=out.defrost_source,
         )
+
+    def _next_true_temperature_c(self, compressor_on: bool, defrost_on: bool) -> float:
+        """True temperature at the end of this step (thermal model). Overridden by the reference-coupled mode
+        (pc/simulation/reference_coupling.py), which drives it from the physical DHT11 instead."""
+        return step_temperature_c(self.true_temperature_c, self.params.thermal, compressor_on, defrost_on, self.dt_s)
 
     def run(self, n_steps: int) -> list[TrueState]:
         return [self.step() for _ in range(n_steps)]

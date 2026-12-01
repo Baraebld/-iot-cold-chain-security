@@ -167,7 +167,7 @@ def load_credentials(
     secrets_path: str | os.PathLike[str] | None = None,
     environ: Mapping[str, str] | None = None,
 ) -> MqttCredentials:
-    """Credentials for an MQTT role (simulator, detector, esp32, attacker, admin)."""
+    """Credentials for an MQTT role (simulator, detector, esp8266, simreader, attacker, admin)."""
     env = os.environ if environ is None else environ
     prefix = f"MQTT_{role.upper()}_"
     user_key, pass_key = prefix + "USERNAME", prefix + "PASSWORD"

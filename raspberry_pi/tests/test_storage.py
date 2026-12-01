@@ -76,6 +76,25 @@ def test_tables_persist_and_schema_version(tmp_path: Path) -> None:
     names = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
     assert {"primary_temperature", "controller_telemetry", "energy", "reference_temperature", "alerts",
             "invalid_messages"} <= names
-    assert conn.execute("PRAGMA user_version").fetchone()[0] == 3  # 2: unique alert_id, 3: ingest_seq (Task 3.1)
+    assert conn.execute("PRAGMA user_version").fetchone()[0] == 4  # 3: ingest_seq (3.1), 4: DHT11 columns (3.2)
     idx = conn.execute("SELECT sql FROM sqlite_master WHERE name='idx_alerts_alert_id'").fetchone()[0]
     assert "UNIQUE" in idx
+
+
+def test_v3_reference_table_gets_dht11_columns(tmp_path: Path) -> None:
+    """A DB created before Task 3.2 is migrated in place: humidity_pct / consecutive_read_failures added."""
+    db = tmp_path / "old.db"
+    conn = sqlite3.connect(db)
+    conn.execute("CREATE TABLE reference_temperature (id INTEGER PRIMARY KEY, receive_time TEXT NOT NULL, topic TEXT "
+                 "NOT NULL, device_id TEXT, run_id TEXT, sequence INTEGER, timestamp TEXT, sim_time_s REAL, boot_id "
+                 "TEXT, time_synced INTEGER, temperature_c REAL, sensor_status TEXT, payload_json TEXT NOT NULL)")
+    conn.commit()
+    conn.close()
+    s = MessageStore(db)
+    s.insert_valid("reference", "lab/fridge01/sensors/reference", "2026-12-01T10:00:00.000Z",
+                   {"device_id": "fridge01-esp8266-ref", "boot_id": "ab", "sequence": 1, "timestamp": None,
+                    "time_synced": False, "temperature_c": 21.0, "humidity_pct": 40.0, "sensor_model": "DHT11",
+                    "sensor_status": "ok", "consecutive_read_failures": 0})
+    row = s.conn.execute("SELECT humidity_pct, consecutive_read_failures, time_synced FROM reference_temperature").fetchone()
+    assert row == (40.0, 0, 0)
+    s.close()

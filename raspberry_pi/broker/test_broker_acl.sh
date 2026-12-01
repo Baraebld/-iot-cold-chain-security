@@ -63,7 +63,8 @@ expect_delivery "P1 simulator -> primary, admin receives"            simulator a
 expect_delivery "P2 simulator -> ctrl/telemetry, detector receives"  simulator detector lab/fridge01/ctrl/telemetry
 expect_delivery "P3 simulator -> energy, detector receives"          simulator detector lab/fridge01/energy
 expect_delivery "P4 detector -> security/alerts, admin receives"     detector  admin    lab/fridge01/security/alerts
-expect_delivery "P5 esp32 -> sensors/reference, detector receives"   esp32     detector lab/fridge01/sensors/reference
+expect_delivery "P5 esp8266 -> sensors/reference, detector receives" esp8266   detector lab/fridge01/sensors/reference
+expect_delivery "P8 esp8266 -> sensors/reference, simreader receives" esp8266  simreader lab/fridge01/sensors/reference
 expect_delivery "P6 attacker -> primary, detector receives"          attacker  detector lab/fridge01/sensors/primary
 expect_delivery "P7 loopback listener 127.0.0.1 (detector)"          simulator detector lab/fridge01/sensors/primary 127.0.0.1
 
@@ -74,9 +75,13 @@ expect_connect_refused "N3 unknown user refused"              -u nobody -P whate
 # read denied (authorized publisher, subscriber without read right)
 expect_no_delivery     "N4 simulator cannot read alerts"           detector  simulator lab/fridge01/security/alerts
 expect_no_delivery     "N5 attacker cannot read anything (lab/fridge01/#)" simulator attacker lab/fridge01/sensors/primary 'lab/fridge01/#'
-expect_no_delivery     "N6 esp32 cannot read primary"              simulator esp32     lab/fridge01/sensors/primary
+expect_no_delivery     "N6 esp8266 cannot read primary"            simulator esp8266   lab/fridge01/sensors/primary
+expect_no_delivery     "N11 simreader cannot read primary"         simulator simreader lab/fridge01/sensors/primary
+expect_no_delivery     "N12 simreader cannot read alerts (lab/fridge01/#)" detector simreader lab/fridge01/security/alerts 'lab/fridge01/#'
 # publish denied (publisher without write right, authorized subscriber)
-expect_no_delivery     "N7 esp32 cannot publish to primary"        esp32     detector  lab/fridge01/sensors/primary
+expect_no_delivery     "N7 esp8266 cannot publish to primary"      esp8266   detector  lab/fridge01/sensors/primary
+expect_no_delivery     "N13 simreader cannot publish to reference" simreader detector  lab/fridge01/sensors/reference
+expect_connect_refused "N14 old esp32 account no longer exists"     -u esp32 -P whatever
 expect_no_delivery     "N8 simulator cannot publish fake alerts"   simulator detector  lab/fridge01/security/alerts
 expect_no_delivery     "N9 attacker cannot publish to reference"   attacker  detector  lab/fridge01/sensors/reference
 expect_no_delivery     "N10 detector cannot publish to primary"    detector  admin     lab/fridge01/sensors/primary

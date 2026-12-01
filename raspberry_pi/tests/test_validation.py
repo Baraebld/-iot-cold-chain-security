@@ -38,13 +38,22 @@ def test_valid_messages_for_each_simulator_topic() -> None:
 
 
 def test_valid_reference_and_alert_messages() -> None:
-    ref = {"device_id": "fridge01-esp32-ref", "boot_id": "a1b2", "sequence": 3, "timestamp": TS,
-           "time_synced": True, "temperature_c": 4.4, "sensor_status": "ok"}
-    assert V.validate(CFG.topic("reference"), b(ref)).valid
-    disc = dict(ref, temperature_c=None, sensor_status="disconnected", timestamp=None, time_synced=False)
-    assert V.validate(CFG.topic("reference"), b(disc)).valid
-    bad = dict(ref, temperature_c=None)  # status ok requires a number
-    assert not V.validate(CFG.topic("reference"), b(bad)).valid
+    ref = {"device_id": "fridge01-esp8266-ref", "boot_id": "a1b2c3d4", "sequence": 3, "timestamp": TS,
+           "time_synced": True, "temperature_c": 22.0, "humidity_pct": 41.0, "sensor_model": "DHT11",
+           "sensor_status": "ok", "consecutive_read_failures": 0}
+    R = CFG.topic("reference")
+    assert V.validate(R, b(ref)).valid
+    disc = dict(ref, temperature_c=None, humidity_pct=None, sensor_status="disconnected", timestamp=None,
+                time_synced=False, consecutive_read_failures=3)
+    assert V.validate(R, b(disc)).valid
+    assert V.validate(R, b(dict(ref, sensor_status="invalid", temperature_c=None, humidity_pct=None))).valid
+    assert not V.validate(R, b(dict(ref, temperature_c=None))).valid                 # ok requires a number
+    assert not V.validate(R, b(dict(disc, temperature_c=21.0))).valid               # not ok -> never a value
+    assert not V.validate(R, b(dict(ref, time_synced=False))).valid                  # unsynced -> timestamp null
+    assert not V.validate(R, b(dict(ref, timestamp=None))).valid                     # synced -> timestamp
+    assert not V.validate(R, b(dict(ref, temperature_c=55.0))).valid                 # outside DHT11 range
+    assert not V.validate(R, b(dict(ref, sensor_model="DHT22"))).valid
+    assert not V.validate(R, b(dict(ref, device_id="fridge01-esp32-ref"))).valid    # old device id unknown
     alert = {"device_id": "fridge01-pi-detector", "run_id": None, "sequence": 1, "timestamp": TS, "alert_id": "a-1",
              "type": "heartbeat", "severity": "info", "detector": "heartbeat", "reason": "alive", "evidence": {}}
     assert V.validate(CFG.topic("alerts"), b(alert)).valid

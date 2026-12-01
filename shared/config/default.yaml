@@ -29,7 +29,7 @@ known_devices:
   primary: [fridge01-simulator]
   controller: [fridge01-simulator]
   energy: [fridge01-simulator]
-  reference: [fridge01-esp32-ref]
+  reference: [fridge01-esp8266-ref]   # ESP8266 NodeMCU + DHT11 (Task 3.2)
   alerts: [fridge01-pi-detector]
 
 paths:

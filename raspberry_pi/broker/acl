@@ -14,9 +14,14 @@ user detector
 topic read lab/fridge01/#
 topic write lab/fridge01/security/alerts
 
-# ESP32 physical reference sensor (Part 3): its own topic only
-user esp32
+# ESP8266 NodeMCU + DHT11 physical reference sensor (Part 3, Task 3.2; replaced the planned "esp32"):
+# its own topic only
+user esp8266
 topic write lab/fridge01/sensors/reference
+
+# PC simulator in reference-coupled mode (Task 3.2): may only READ the reference sensor
+user simreader
+topic read lab/fridge01/sensors/reference
 
 # Attack generator: simulated COMPROMISED / LEAKED simulator credential
 # (same rights as simulator, separate account so experiments are traceable).

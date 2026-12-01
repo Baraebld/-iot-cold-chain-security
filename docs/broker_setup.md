@@ -66,7 +66,8 @@ user, stored only in `shared/config/secrets.env` on the PC and as hashes on the 
 |---|---|---|---|
 | `simulator` | PC refrigerator simulator | `lab/fridge01/sensors/primary`, `lab/fridge01/ctrl/telemetry`, `lab/fridge01/energy` | none |
 | `detector` | Pi ingestion/detection services | `lab/fridge01/security/alerts` | `lab/fridge01/#` |
-| `esp32` | ESP32 reference sensor (Part 3) | `lab/fridge01/sensors/reference` | none |
+| `esp8266` | ESP8266 NodeMCU + DHT11 reference sensor (Task 3.2; replaced the planned `esp32` user, which was deleted) | `lab/fridge01/sensors/reference` | none |
+| `simreader` | PC simulator in reference-coupled mode (Task 3.2) | none | `lab/fridge01/sensors/reference` |
 | `attacker` | PC attack generator (simulated leaked credential, see `docs/threat_model.md`) | same 3 topics as `simulator` | none |
 | `admin` | Operator debugging | `lab/#` | `lab/#` |
 
@@ -79,6 +80,29 @@ Everything else is denied. Two behaviours of Mosquitto 2.0 to know:
 * **Denied read:** the SUBSCRIBE is **accepted** (SUBACK granted QoS), but messages on
   topics the user may not read are never delivered. Tests therefore check delivery,
   not the SUBACK code.
+
+## Listeners
+
+| Listener | Interface | Since |
+|---|---|---|
+| `192.168.50.10:1883` | eth0, PC lab link | Task 0.2 |
+| `127.0.0.1:1883` | loopback, Pi services | Task 0.2 |
+| `192.168.60.1:1883` | wlan0, isolated lab Wi-Fi `coldchain-lab` (ESP8266) | Task 3.2 |
+
+The Wi-Fi listener can bind even before the hotspot is up (`net.ipv4.ip_nonlocal_bind=1`, see
+`docs/network_setup.md`), so a Wi-Fi problem never stops the broker. ufw only allows 1883 on wlan0 from
+192.168.60.0/24 to 192.168.60.1.
+
+## Task 3.2 changes and test results (2026-11-30)
+
+* User `esp32` deleted, `esp8266` and `simreader` added (hashes made with `mosquitto_passwd -U` from a file in
+  `/dev/shm`, shredded afterwards). ACL file updated (`raspberry_pi/broker/acl`).
+* `test_broker_acl.sh` extended: P8 (esp8266 → reference, simreader receives), N11/N12 (simreader cannot read
+  primary or anything else under `lab/fridge01/#`), N13 (simreader cannot publish), N14 (old `esp32` account is
+  refused). P5/N6/N7 now use `esp8266`.
+* Result: **22 passed, 0 failed**, against 192.168.50.10 **and** against the new 192.168.60.1 listener.
+  N7: `esp8266` publishing to `lab/fridge01/sensors/primary` → `Warning: Publish 1 failed: Not authorized.`, not
+  delivered.
 
 ## Test results (2026-11-29, before and after a reboot)
 

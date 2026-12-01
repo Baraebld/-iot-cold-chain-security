@@ -17,6 +17,11 @@ YAML configs + resolved parameters). Secrets are never copied.
 Usage (repo root, venv active):
     python -m pc.simulation.run_simulator --run-id demo-001 --duration 30m --speedup 10
     python -m pc.simulation.run_simulator --duration 24h --speedup 0 --no-mqtt   # offline, max speed
+    python -m pc.simulation.run_simulator --mode reference-coupled --run-id coupled-001 --duration 2h
+
+Modes: "standalone" (default, thermal model) and "reference-coupled" (Task 3.2): the TRUE temperature follows the
+smoothed PHYSICAL ESP8266/DHT11 reading (pc/simulation/reference_coupling.py), real time only (speedup 1), MQTT user
+simreader (read-only). The DHT11 values used are logged separately to <run_dir>/reference_coupling.csv.
 """
 
 from __future__ import annotations
@@ -158,9 +163,11 @@ def run(
     stop_flag: Callable[[], bool] = lambda: False,
     sleep: Callable[[float], None] = time.sleep,
     monotonic: Callable[[], float] = time.monotonic,
+    fridge: Refrigerator | None = None,
+    on_step: Callable[[TrueState, str], None] | None = None,
 ) -> RunResult:
     reporter = reporter or IdentityReporter()
-    fridge = Refrigerator(params)
+    fridge = fridge or Refrigerator(params)
     publisher = TelemetryPublisher(transport, dict(app.topics), app.device_id, run_id)
     n_steps = int(round(duration_s / params.dt_s))
     wall_per_step = params.dt_s / speedup if speedup > 0 else 0.0
@@ -177,7 +184,10 @@ def run(
                 if stop_flag():
                     break
                 state = fridge.step()
-                gt.write(state, utc_now_iso())
+                wall = utc_now_iso()
+                gt.write(state, wall)
+                if on_step is not None:
+                    on_step(state, wall)
                 for name, values in reporter.report(state).items():
                     topic, payload, rc = publisher.publish(name, state.sim_time_s, values)
                     sent_log.write(json.dumps({"topic": topic, "publish_rc": rc, "payload": payload},
@@ -219,8 +229,17 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out-root", default=str(REPO_ROOT / "datasets" / "baseline"), help="parent folder of the run folder")
     ap.add_argument("--overwrite", action="store_true", help="replace an existing run folder")
     ap.add_argument("--no-mqtt", action="store_true", help="do not publish (ground truth + local message log only)")
+    ap.add_argument("--mode", choices=["standalone", "reference-coupled"], default="standalone",
+                    help="reference-coupled: TRUE temperature follows the physical DHT11 (Task 3.2); real time only")
+    ap.add_argument("--coupling-window", type=float, default=60.0,
+                    help="reference-coupled: moving-average window over DHT11 readings [s] (default 60)")
+    ap.add_argument("--coupling-max-age", type=float, default=30.0,
+                    help="reference-coupled: hold the last value if no valid reading for this long [s] (default 30)")
+    ap.add_argument("--physical-setup", default=None,
+                    help="reference-coupled: where the DHT11 is (e.g. 'room air, desk'); saved in run_metadata.json")
     ap.add_argument("--log-level", default="INFO")
     args = ap.parse_args(argv)
+    coupled = args.mode == "reference-coupled"
 
     logging.basicConfig(level=args.log_level.upper(),
                         format="%(asctime)s.%(msecs)03dZ %(levelname)s %(name)s: %(message)s",
@@ -235,11 +254,16 @@ def main(argv: list[str] | None = None) -> int:
         speedup = params.speedup if args.speedup is None else args.speedup
         if speedup < 0:
             raise ConfigError("--speedup must be >= 0")
+        if coupled and (speedup != 1 or args.no_mqtt):
+            raise ConfigError("--mode reference-coupled needs real time (--speedup 1) and MQTT (no --no-mqtt)")
+        if coupled and args.out_root == ap.get_default("out_root"):
+            args.out_root = str(REPO_ROOT / "datasets" / "reference")
         params = dataclasses.replace(params, speedup=speedup)
         app = load_config(args.app_config)
         run_id = args.run_id or f"sim-{utc_now().strftime('%Y%m%dT%H%M%SZ')}"
         run_dir = prepare_run_dir(Path(args.out_root), run_id, args.overwrite)
         creds = None if args.no_mqtt else load_credentials("simulator", args.secrets)
+        ref_creds = load_credentials("simreader", args.secrets) if coupled else None
     except ConfigError as exc:
         log.error("%s", exc)
         return 2
@@ -251,7 +275,19 @@ def main(argv: list[str] | None = None) -> int:
     meta: dict[str, Any] = {
         "run_id": run_id,
         "data_origin": "simulated",
-        "description": "Normal operation of the SIMULATED refrigerator; no attacks (Part 1).",
+        "description": ("Normal operation of the SIMULATED refrigerator; no attacks (Part 1)." if not coupled else
+                        "REFERENCE-COUPLED run (Task 3.2): SIMULATED refrigerator whose true temperature follows the "
+                        "smoothed PHYSICAL ESP8266/DHT11 reading; no attacks."),
+        "mode": args.mode,
+        "physical_setup": args.physical_setup if coupled else None,
+        "reference_coupling": None if not coupled else {
+            "source_topic": app.topics["reference"], "mqtt_user": "simreader",
+            "device_ids": list(app.known_devices.get("reference", ())),
+            "smoothing": "moving average of valid (status ok) DHT11 readings received in the last window_s",
+            "window_s": args.coupling_window, "max_age_s": args.coupling_max_age,
+            "stale_behaviour": "true temperature held at the last coupled value",
+            "physical_data_file": "reference_coupling.csv (PHYSICAL DHT11 values, kept separate from ground truth)",
+        },
         "attack": None,
         "started_utc": utc_now_iso(),
         "duration_sim_s": args.duration,
@@ -291,8 +327,53 @@ def main(argv: list[str] | None = None) -> int:
         if not transport.wait_connected(10):
             log.warning("not connected after 10 s; messages are queued until the broker is reachable")
 
-    result = run(params, app, run_id, args.duration, speedup, run_dir, transport, stop_flag=lambda: stop["flag"])
+    fridge: Refrigerator | None = None
+    on_step: Callable[[TrueState, str], None] | None = None
+    subscriber: Any = None
+    coupling_fh: Any = None
+    if coupled:
+        from pc.simulation.reference_coupling import ReferenceCoupledRefrigerator, ReferenceSmoother
+        from pc.simulation.reference_subscriber import ReferenceSubscriber
+        from shared.message_schemas import MessageValidator
+
+        smoother = ReferenceSmoother(args.coupling_window, args.coupling_max_age)
+        subscriber = ReferenceSubscriber(app.broker.host, app.broker.port, ref_creds, app.topics["reference"],
+                                         list(app.known_devices.get("reference", ())), smoother,
+                                         client_id=f"coldchain-simreader-{run_id}", validator=MessageValidator(app))
+        log.info("waiting up to 60 s for a valid DHT11 reading on %s ...", app.topics["reference"])
+        if not subscriber.wait_first_reading(60):
+            log.error("no valid reference reading within 60 s (is the ESP8266 publishing with status ok?)")
+            subscriber.close()
+            transport.close()
+            return 2
+        first = smoother.sample()
+        fridge = ReferenceCoupledRefrigerator(params, smoother, initial_temperature_c=first.smoothed_c)
+        coupling_fh = (run_dir / "reference_coupling.csv").open("w", newline="", encoding="utf-8")
+        cw = csv.writer(coupling_fh)
+        cw.writerow(["wall_time", "step", "sim_time_s", "coupling_status", "smoothed_reference_c", "n_in_window",
+                     "latest_reference_c", "latest_age_s", "latest_receive_time", "latest_boot_id",
+                     "latest_sequence", "latest_esp_timestamp", "true_temperature_c", "measured_temperature_c"])
+        meta["files"].append("reference_coupling.csv")
+        cfr = fridge
+
+        def on_step(state: TrueState, wall: str) -> None:
+            s = cfr.last_sample
+            lt = s.latest if s else None
+            cw.writerow([wall, state.step, state.sim_time_s, s.status if s else "", s.smoothed_c if s else "",
+                         s.n_in_window if s else 0, lt.temperature_c if lt else "",
+                         round(s.latest_age_s, 3) if s and s.latest_age_s is not None else "",
+                         lt.receive_time if lt else "", lt.boot_id if lt else "", lt.sequence if lt else "",
+                         (lt.timestamp or "") if lt else "", state.true_temperature_c, state.measured_temperature_c])
+            coupling_fh.flush()
+
+    result = run(params, app, run_id, args.duration, speedup, run_dir, transport, stop_flag=lambda: stop["flag"],
+                 fridge=fridge, on_step=on_step)
     transport.close()
+    if subscriber is not None:
+        subscriber.close()
+        coupling_fh.close()
+        meta["reference_coupling"].update(readings_used=subscriber.smoother.received,
+                                          readings_rejected=subscriber.smoother.rejected)
 
     meta.update(
         finished_utc=utc_now_iso(),

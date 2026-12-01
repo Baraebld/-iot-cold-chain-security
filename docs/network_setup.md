@@ -224,3 +224,59 @@ Full commands and the lockout-safe procedure: `docs/broker_setup.md`.
   check that 192.168.50.1 is still present (`Get-NetIPAddress -InterfaceAlias Ethernet`).
 * The Pi login password is weak. Change it (`passwd`) and consider disabling SSH
   password login once key login is confirmed (`PasswordAuthentication no`).
+
+## Part 3: isolated lab Wi-Fi for the ESP8266 (Task 3.2)
+
+```
+ PC 192.168.50.1 ──eth0 (lab link + ICS internet)── Pi 5 ──wlan0 hotspot "coldchain-lab"── ESP8266 NodeMCU + DHT11
+                                                    192.168.60.1/24                        192.168.60.50-99 (DHCP)
+```
+
+| Item | Value |
+|---|---|
+| SSID / security | `coldchain-lab`, **WPA2-PSK only** (`key-mgmt wpa-psk`, `proto rsn`, `pairwise/group ccmp`, PMF disabled, no WPA3: the ESP8266 supports neither) |
+| Radio | **2.4 GHz** (`band bg`), fixed **channel 6**, 20 MHz; regulatory country **DZ** (`raspi-config nonint do_wifi_country DZ`) |
+| Address | 192.168.60.1/24, no gateway (`never-default`), IPv6 disabled on wlan0 |
+| DHCP | dnsmasq, DHCP only (`port=0`: no DNS server), range .50–.99, 12 h; sends **no router and no DNS** option, NTP option = 192.168.60.1 |
+| Isolation | `net.ipv4.ip_forward=0`, ufw routed policy `disabled`, no NAT/masquerade rule: an ESP8266 can reach only 192.168.60.1 |
+| Broker | `listener 1883 192.168.60.1` (+ `net.ipv4.ip_nonlocal_bind=1` so mosquitto starts even if the hotspot is down) |
+| Time | chrony (replaced systemd-timesyncd): syncs from the Debian pool via ICS, serves `allow 192.168.60.0/24`, `local stratum 10 orphan` |
+| Firewall (ufw, wlan0) | 67/udp (DHCP), 1883/tcp and 123/udp **from 192.168.60.0/24 to 192.168.60.1 only** |
+| Home Wi-Fi | profile `MMM` kept, `autoconnect no` |
+
+Files (versioned): `raspberry_pi/network/setup_lab_wifi.sh` (idempotent; installs chrony, dnsmasq, iw first),
+`dnsmasq-coldchain-lab.conf`, `chrony-coldchain.conf`, `sysctl-90-coldchain.conf`.
+
+**Internet:** in this lab the Pi's internet comes from the PC over eth0 (Windows ICS, see "Deviation"), not from the
+home Wi-Fi, so turning wlan0 into the hotspot did **not** cut it (`ping 1.1.1.1` still works). Packages were still
+installed before the switch, as the task asks. The hotspot PSK is only in `shared/config/secrets.env`
+(`WIFI_LAB_PSK`, gitignored); it was copied to the Pi through `/dev/shm` and the copy shredded.
+
+Run (from Git Bash in the repo, after `bash scripts/deploy_pi.sh`):
+```bash
+grep -E '^WIFI_LAB_(SSID|PSK)=' shared/config/secrets.env | ssh coldpi 'umask 077; cat > /dev/shm/wifi.env'
+ssh -t coldpi 'cd ~/coldchain/app && sudo bash raspberry_pi/network/setup_lab_wifi.sh /dev/shm/wifi.env'
+```
+
+Verify:
+```bash
+ssh coldpi '/usr/sbin/iw dev wlan0 info; nmcli -g 802-11-wireless.band,802-11-wireless.channel,802-11-wireless-security.key-mgmt,802-11-wireless-security.proto con show coldchain-lab'
+ssh coldpi 'cat /proc/sys/net/ipv4/ip_forward; chronyc sources; ss -ltn | grep 1883; ip neigh show dev wlan0'
+```
+Seen on 2026-11-30: `type AP, ssid coldchain-lab, channel 6 (2437 MHz), width 20 MHz`, `bg 6 wpa-psk rsn`,
+`ip_forward=0`, mosquitto listening on 192.168.50.10, 127.0.0.1 and 192.168.60.1.
+
+### Switch back (wlan0 → home Wi-Fi client)
+```bash
+sudo nmcli con down coldchain-lab
+sudo nmcli con modify coldchain-lab connection.autoconnect no
+sudo nmcli con modify MMM connection.autoconnect yes && sudo nmcli con up MMM
+# optional full removal:
+sudo nmcli con delete coldchain-lab
+sudo rm /etc/dnsmasq.d/coldchain-lab.conf && sudo systemctl disable --now dnsmasq
+sudo ufw delete allow in on wlan0 to any port 67 proto udp
+sudo ufw delete allow in on wlan0 from 192.168.60.0/24 to 192.168.60.1 port 1883 proto tcp
+sudo ufw delete allow in on wlan0 from 192.168.60.0/24 to 192.168.60.1 port 123 proto udp
+# and remove "listener 1883 192.168.60.1" from raspberry_pi/broker/coldchain.conf, redeploy, restart mosquitto
+```
+Mosquitto keeps running in either state (nonlocal bind). chrony can stay; it only serves 192.168.60.0/24.

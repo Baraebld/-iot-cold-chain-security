@@ -1,0 +1,28 @@
+{
+  "run_id": "coupled-001",
+  "since": "2026-12-01T00:00:17.428Z",
+  "until": "2026-12-01T02:04:20.685Z",
+  "counts": {
+    "primary_temperature": 720,
+    "controller_telemetry": 720,
+    "energy": 720,
+    "invalid_messages": 0
+  },
+  "exported_utc_pi": "2026-12-01T02:02:28.189Z",
+  "out_dir": "/home/baraa/coldchain/data/exports/coupled-001",
+  "db": "/home/baraa/coldchain/data/coldchain.db",
+  "exported_utc_pc": "2026-12-01T02:02:28.985Z",
+  "pi_host": "coldpi",
+  "files": [
+    "received_primary_temperature.csv",
+    "received_controller_telemetry.csv",
+    "received_energy.csv",
+    "received_invalid_messages.csv"
+  ],
+  "filter": "run_id = <run_id> AND receive_time BETWEEN since AND until (Pi clock)",
+  "expected_from_published": {
+    "primary_temperature": 720,
+    "controller_telemetry": 720,
+    "energy": 720
+  }
+}

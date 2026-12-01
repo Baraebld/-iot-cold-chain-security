@@ -1,0 +1,79 @@
+{
+  "run_id": "coupled-001",
+  "data_origin": "simulated",
+  "description": "REFERENCE-COUPLED run (Task 3.2): SIMULATED refrigerator whose true temperature follows the smoothed PHYSICAL ESP8266/DHT11 reading; no attacks.",
+  "mode": "reference-coupled",
+  "physical_setup": "room air, on the desk next to the PC (NodeMCU on USB, DHT11 module on D0)",
+  "reference_coupling": {
+    "source_topic": "lab/fridge01/sensors/reference",
+    "mqtt_user": "simreader",
+    "device_ids": [
+      "fridge01-esp8266-ref"
+    ],
+    "smoothing": "moving average of valid (status ok) DHT11 readings received in the last window_s",
+    "window_s": 60.0,
+    "max_age_s": 30.0,
+    "stale_behaviour": "true temperature held at the last coupled value",
+    "physical_data_file": "reference_coupling.csv (PHYSICAL DHT11 values, kept separate from ground truth)",
+    "readings_used": 721,
+    "readings_rejected": 0
+  },
+  "attack": null,
+  "started_utc": "2026-12-01T00:02:17.428Z",
+  "duration_sim_s": 7200.0,
+  "dt_s": 10.0,
+  "speedup": 1.0,
+  "seed": 42,
+  "reporter": "identity",
+  "device_id": "fridge01-simulator",
+  "mqtt": {
+    "host": "192.168.50.10",
+    "port": 1883,
+    "qos": 1,
+    "user": "simulator",
+    "topics": {
+      "primary": "lab/fridge01/sensors/primary",
+      "controller": "lab/fridge01/ctrl/telemetry",
+      "energy": "lab/fridge01/energy"
+    }
+  },
+  "timestamp_semantics": "payload 'timestamp' = UTC wall-clock publish time; 'sim_time_s' = simulated time",
+  "git": {
+    "commit": "fd692d9a4d67266abe3df5c589886e564e180ea6",
+    "dirty": true,
+    "branch": "main",
+    "source_sha256": "8f5d373e520fa4771e84349486887d692b11d9e830440a6e50f0472c2c621f4c"
+  },
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "argv": [
+    "--mode",
+    "reference-coupled",
+    "--run-id",
+    "coupled-001",
+    "--duration",
+    "2h",
+    "--speedup",
+    "1",
+    "--physical-setup",
+    "room air, on the desk next to the PC (NodeMCU on USB, DHT11 module on D0)"
+  ],
+  "files": [
+    "ground_truth.csv",
+    "published_messages.jsonl",
+    "config/simulation.yaml",
+    "config/default.yaml",
+    "config/params_resolved.json",
+    "reference_coupling.csv"
+  ],
+  "finished_utc": "2026-12-01T02:02:20.685Z",
+  "completed": true,
+  "steps": 720,
+  "published": {
+    "primary": 720,
+    "controller": 720,
+    "energy": 720
+  },
+  "acknowledged_total": 2160,
+  "unacknowledged_total": 0
+}
