@@ -1,0 +1,10 @@
+{
+ "description": "Task 3.6 live edge session on 2026-12-01: all detectors in coldchain-detect (systemd), PC simulator/attack runner, ESP8266/DHT11 online. SIMULATED refrigerator data; DHT11 values are PHYSICAL.",
+ "session_start_utc": "2026-12-01T03:01:30Z",
+ "session_end_utc": "2026-12-01T03:37:00Z",
+ "runs": ["datasets/edge/live-ref-edge-spoof-001", "datasets/edge/edge-replay-001", "datasets/edge/edge-ctrl-001",
+          "datasets/edge/edge-shortcycle-001", "datasets/edge/edge-degraded-001"],
+ "fault_isolation": {"run": "datasets/edge/edge-fi-001", "flag": "energy_monitor:300"},
+ "load_test": "experiments/results/edge/load_test_sent.csv",
+ "clock": ["experiments/results/edge/clock_before.json", "experiments/results/edge/clock_after.json"]
+}

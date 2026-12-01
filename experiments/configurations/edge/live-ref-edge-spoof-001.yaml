@@ -1,0 +1,24 @@
+# Task 3.6 live integration run. SIMULATED fridge, but in reference-coupled mode: the TRUE temperature follows the
+# PHYSICAL ESP8266/DHT11 (room air, desk), so Defense 1 compares the primary with a real independent sensor.
+# Not used for tuning or evaluation (no dataset section).
+experiment_id: live-ref-edge-spoof-001
+description: >
+  Edge integration: real-time reference-coupled run with the ESP8266 online; a simulated MITM subtracts 3 K from
+  every primary reading between 8 and 16 min.
+simulation:
+  config: experiments/configurations/baseline/baseline-001.yaml
+  seed: 3601
+  duration: 20m
+  speedup: 1
+  mode: reference-coupled
+  coupling: {window_s: 60, max_age_s: 30, physical_setup: "DHT11 in room air on the desk next to the Pi (lab)"}
+attack:
+  type: temperature_spoofing
+  mode: substitute
+  start_offset_s: 480
+  duration_s: 480
+  target_topics: [primary]
+  params: {variant: offset, offset_c: -3.0}
+  expected_effect: >
+    Primary readings are 3 K below the coupled true temperature (= smoothed DHT11 room temperature) for 8 min.
+    Defense 1 reference_check should raise reference_disagreement (tolerance 2.5 C) about 1 min after the start.

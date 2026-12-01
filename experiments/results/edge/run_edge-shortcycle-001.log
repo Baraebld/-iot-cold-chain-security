@@ -1,0 +1,16 @@
+2026-12-01T03:23:45.406Z INFO sim_publisher: connected to 192.168.50.10:1883 as simulator
+2026-12-01T03:23:45.406Z INFO sim_publisher: connected to 192.168.50.10:1883 as attacker
+2026-12-01T03:23:46.755Z INFO attack_runner: experiment edge-shortcycle-001: null_attack inject, window 5400-18000 sim-s, run 32400 sim-s at speedup 1000
+2026-12-01T03:23:49.983Z INFO attack_runner: step 324/3240  sim 54 min  attack -
+2026-12-01T03:23:52.142Z INFO attack_runner: attack null_attack STARTED at sim 5400 s (step 540, mode inject)
+2026-12-01T03:23:53.232Z INFO attack_runner: step 648/3240  sim 108 min  attack ACTIVE
+2026-12-01T03:23:56.467Z INFO attack_runner: step 972/3240  sim 162 min  attack ACTIVE
+2026-12-01T03:23:59.700Z INFO attack_runner: step 1296/3240  sim 216 min  attack ACTIVE
+2026-12-01T03:24:02.950Z INFO attack_runner: step 1620/3240  sim 270 min  attack ACTIVE
+2026-12-01T03:24:04.748Z INFO attack_runner: attack null_attack STOPPED at sim 18000 s (1260 steps attacked)
+2026-12-01T03:24:06.189Z INFO attack_runner: step 1944/3240  sim 324 min  attack -
+2026-12-01T03:24:09.422Z INFO attack_runner: step 2268/3240  sim 378 min  attack -
+2026-12-01T03:24:12.670Z INFO attack_runner: step 2592/3240  sim 432 min  attack -
+2026-12-01T03:24:15.907Z INFO attack_runner: step 2916/3240  sim 486 min  attack -
+2026-12-01T03:24:19.140Z INFO attack_runner: step 3240/3240  sim 540 min  attack -
+2026-12-01T03:24:20.435Z INFO attack_runner: done: completed steps=3240 messages={'simulator': {'controller': 3240, 'energy': 3240, 'primary': 3240}} dropped=0 labels=5400.0..18000.0 -> datasets\edge\edge-shortcycle-001

@@ -1,0 +1,16 @@
+2026-12-01T03:24:40.713Z INFO sim_publisher: connected to 192.168.50.10:1883 as attacker
+2026-12-01T03:24:40.713Z INFO sim_publisher: connected to 192.168.50.10:1883 as simulator
+2026-12-01T03:24:42.052Z INFO attack_runner: experiment edge-degraded-001: null_attack inject, window 10800-14400 sim-s, run 108000 sim-s at speedup 1000
+2026-12-01T03:24:52.861Z INFO attack_runner: attack null_attack STARTED at sim 10800 s (step 1080, mode inject)
+2026-12-01T03:24:52.861Z INFO attack_runner: step 1080/10800  sim 180 min  attack ACTIVE
+2026-12-01T03:24:56.452Z INFO attack_runner: attack null_attack STOPPED at sim 14400 s (360 steps attacked)
+2026-12-01T03:25:03.653Z INFO attack_runner: step 2160/10800  sim 360 min  attack -
+2026-12-01T03:25:14.452Z INFO attack_runner: step 3240/10800  sim 540 min  attack -
+2026-12-01T03:25:25.266Z INFO attack_runner: step 4320/10800  sim 720 min  attack -
+2026-12-01T03:25:36.064Z INFO attack_runner: step 5400/10800  sim 900 min  attack -
+2026-12-01T03:25:46.861Z INFO attack_runner: step 6480/10800  sim 1080 min  attack -
+2026-12-01T03:25:57.654Z INFO attack_runner: step 7560/10800  sim 1260 min  attack -
+2026-12-01T03:26:08.452Z INFO attack_runner: step 8640/10800  sim 1440 min  attack -
+2026-12-01T03:26:19.263Z INFO attack_runner: step 9720/10800  sim 1620 min  attack -
+2026-12-01T03:26:30.063Z INFO attack_runner: step 10800/10800  sim 1800 min  attack -
+2026-12-01T03:26:31.336Z INFO attack_runner: done: completed steps=10800 messages={'simulator': {'controller': 10800, 'energy': 10800, 'primary': 10800}} dropped=0 labels=10800.0..14400.0 -> datasets\edge\edge-degraded-001

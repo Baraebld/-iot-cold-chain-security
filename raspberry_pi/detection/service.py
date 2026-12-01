@@ -54,6 +54,9 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument("--data-dir", help="detection data dir (default: <db dir>/detect)")
     p.add_argument("--log-dir", help="JSON log directory (default: <db dir>/logs)")
     p.add_argument("--client-id", default="coldchain-pi-detection")
+    p.add_argument("--fault-inject", default=os.environ.get("COLDCHAIN_FAULT_INJECT") or None,
+                   metavar="DETECTOR[:AFTER_N]", help="TEST FLAG (Task 3.6): make DETECTOR raise after AFTER_N "
+                   "messages to demonstrate isolation (env COLDCHAIN_FAULT_INJECT). Never in normal operation")
     p.add_argument("--log-level", default="INFO")
     return p.parse_args(argv)
 
@@ -108,7 +111,16 @@ def main(argv: list[str] | None = None) -> int:
             raise RuntimeError(f"publish rc={info.rc}")
 
     sink = LiveAlertSink(alerts_topic, publish, store, data_dir / "alerts")
-    engine = DetectionEngine(dcfg.build(), sink, mode="live", max_errors=dcfg.max_errors_per_detector)
+    detectors = dcfg.build()
+    injected = None
+    if args.fault_inject:
+        from raspberry_pi.detection import fault_inject
+        try:
+            injected = fault_inject.apply(detectors, args.fault_inject)
+        except ValueError as exc:
+            log.error("%s", exc)
+            return 2
+    engine = DetectionEngine(detectors, sink, mode="live", max_errors=dcfg.max_errors_per_detector)
     inputs = DailyJsonlWriter(data_dir, prefix="detect_input")
 
     def detect(msg: IngestedMessage) -> None:
@@ -127,6 +139,11 @@ def main(argv: list[str] | None = None) -> int:
         engine.health("detection service restarted after an unclean exit (crash, kill or power loss); messages "
                       "that arrived while it was down are delivered from the broker's persistent session",
                       {"previous_start": prev, "session_id": engine.session_id}, severity="medium",
+                      type_="detector_health")
+    if injected is not None:
+        log.warning("TEST FLAG: fault injection active %s", injected)
+        engine.health(f"TEST FLAG active: detector {injected['detector']} will raise after {injected['after_n']} "
+                      "messages (fault-isolation test, Task 3.6)", injected, severity="medium",
                       type_="detector_health")
     worker.start()
 

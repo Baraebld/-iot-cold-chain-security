@@ -1,0 +1,18 @@
+2026-12-01T03:01:41.028Z INFO sim_publisher: connected to 192.168.50.10:1883 as simulator
+2026-12-01T03:01:41.112Z INFO coupling: waiting up to 60 s for a valid DHT11 reading on lab/fridge01/sensors/reference ...
+2026-12-01T03:01:41.117Z INFO reference_subscriber: subscribed to lab/fridge01/sensors/reference as simreader
+2026-12-01T03:01:50.042Z INFO attack_runner: experiment live-ref-edge-spoof-001: temperature_spoofing substitute, window 480-960 sim-s, run 1200 sim-s at speedup 1
+2026-12-01T03:03:40.036Z INFO attack_runner: step 12/120  sim 2 min  attack -
+2026-12-01T03:05:40.041Z INFO attack_runner: step 24/120  sim 4 min  attack -
+2026-12-01T03:07:40.038Z INFO attack_runner: step 36/120  sim 6 min  attack -
+2026-12-01T03:09:40.031Z INFO attack_runner: attack temperature_spoofing STARTED at sim 480 s (step 48, mode substitute)
+2026-12-01T03:09:40.032Z INFO attack_runner: step 48/120  sim 8 min  attack ACTIVE
+2026-12-01T03:11:40.042Z INFO attack_runner: step 60/120  sim 10 min  attack ACTIVE
+2026-12-01T03:13:40.044Z INFO attack_runner: step 72/120  sim 12 min  attack ACTIVE
+2026-12-01T03:15:40.030Z INFO attack_runner: step 84/120  sim 14 min  attack ACTIVE
+2026-12-01T03:17:40.033Z INFO attack_runner: attack temperature_spoofing STOPPED at sim 960 s (48 steps attacked)
+2026-12-01T03:17:40.033Z INFO attack_runner: step 96/120  sim 16 min  attack -
+2026-12-01T03:19:40.030Z INFO attack_runner: step 108/120  sim 18 min  attack -
+2026-12-01T03:21:40.031Z INFO attack_runner: step 120/120  sim 20 min  attack -
+2026-12-01T03:21:50.709Z WARNING reference_subscriber: simreader disconnected (Normal disconnection); paho reconnects
+2026-12-01T03:21:51.947Z INFO attack_runner: done: completed steps=120 messages={'attacker_substitute': {'primary': 48}, 'simulator': {'controller': 120, 'energy': 120, 'primary': 72}} dropped=0 labels=480.0..960.0 -> datasets\edge\live-ref-edge-spoof-001

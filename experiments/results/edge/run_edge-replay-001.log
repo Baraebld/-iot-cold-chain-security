@@ -1,0 +1,16 @@
+2026-12-01T03:22:16.422Z INFO sim_publisher: connected to 192.168.50.10:1883 as simulator
+2026-12-01T03:22:16.446Z INFO sim_publisher: connected to 192.168.50.10:1883 as attacker
+2026-12-01T03:22:17.760Z INFO attack_runner: experiment edge-replay-001: replay inject, window 5400-6000 sim-s, run 21600 sim-s at speedup 1000
+2026-12-01T03:22:19.925Z INFO attack_runner: step 216/2160  sim 36 min  attack -
+2026-12-01T03:22:22.075Z INFO attack_runner: step 432/2160  sim 72 min  attack -
+2026-12-01T03:22:23.155Z INFO attack_runner: attack replay STARTED at sim 5400 s (step 540, mode inject)
+2026-12-01T03:22:23.767Z INFO attack_runner: attack replay STOPPED at sim 6000 s (60 steps attacked)
+2026-12-01T03:22:24.248Z INFO attack_runner: step 648/2160  sim 108 min  attack -
+2026-12-01T03:22:26.406Z INFO attack_runner: step 864/2160  sim 144 min  attack -
+2026-12-01T03:22:28.566Z INFO attack_runner: step 1080/2160  sim 180 min  attack -
+2026-12-01T03:22:30.718Z INFO attack_runner: step 1296/2160  sim 216 min  attack -
+2026-12-01T03:22:32.889Z INFO attack_runner: step 1512/2160  sim 252 min  attack -
+2026-12-01T03:22:35.046Z INFO attack_runner: step 1728/2160  sim 288 min  attack -
+2026-12-01T03:22:37.204Z INFO attack_runner: step 1944/2160  sim 324 min  attack -
+2026-12-01T03:22:39.357Z INFO attack_runner: step 2160/2160  sim 360 min  attack -
+2026-12-01T03:22:40.630Z INFO attack_runner: done: completed steps=2160 messages={'attacker_inject': {'primary': 1260}, 'simulator': {'controller': 2160, 'energy': 2160, 'primary': 2160}} dropped=0 labels=5400.0..6000.0 -> datasets\edge\edge-replay-001

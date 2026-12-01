@@ -1,0 +1,32 @@
+# Task 3.6 live integration run (copy of energy-degraded-001, own seed). SIMULATED. Not used for tuning or evaluation.
+# Task 3.5 - abnormal energy consumption (scenario fault, NOT an attack). SIMULATED. See docs/defenses.md.
+experiment_id: edge-degraded-001
+description: >
+  Abnormal energy consumption: degraded compressor (worn compressor / refrigerant loss) from 4 h to 30 h. The running
+  compressor draws 1.15 x its rated power and delivers 0.6 x its rated cooling, so it runs much longer. The
+  temperature stays in the normal range; only the energy reveals the fault. No attack.
+simulation:
+  config: experiments/configurations/baseline/baseline-001.yaml
+  seed: 3605
+  duration: 30h
+  speedup: 1000
+scenario:
+  faults:
+    - type: degraded_compressor
+      start_offset_s: 14400
+      duration_s: 93600
+      power_factor: 1.15
+      cooling_factor: 0.6
+      description: >
+        Degraded compressor: 115 W instead of 100 W while running (still inside the 25 W power-level tolerance),
+        60 % of the rated cooling. A PHYSICAL fault in the simulated appliance.
+attack:
+  type: null_attack
+  mode: inject
+  start_offset_s: 10800
+  duration_s: 3600
+  target_topics: [primary, controller, energy]
+  params: {}
+  expected_effect: >
+    Nothing is attacked. Ground truth contains the degraded-compressor fault (longer ON periods, higher power while
+    ON); reports are honest.

@@ -1,0 +1,7 @@
+rate_msg_s,achieved_rate_msg_s,duration_s,sent,received_db,detect_processed,dropped_db,dropped_detect,probes_sent,probes_alerted,transport_latency_median_s,transport_latency_p95_s,transport_latency_p99_s,transport_latency_max_s,probe_processing_latency_median_s,probe_processing_latency_max_s,probe_end_to_end_latency_median_s,probe_end_to_end_latency_max_s,detect_queue_max_logged,detect_cpu_pct_mean,detect_cpu_pct_max,ingest_cpu_pct_mean,mosquitto_cpu_pct_mean,detect_rss_mb_max,ingest_rss_mb_max,system_cpu_pct_mean,soc_temp_c_max
+1.0,1.0,60.0,60,60,60,0,0,11,11,-0.0038,-0.0029,0.0059,0.0332,0.003,0.009,0.0011,0.0072,0,0.17,1.0,0.13,0.03,33.02,34.28,0.78,64.2
+10.0,10.0,60.0,600,600,600,0,0,11,11,-0.0044,-0.0038,-0.0036,-0.0036,0.001,0.001,-0.0027,-0.0022,0,0.78,2.0,0.78,0.17,33.73,34.28,2.03,63.7
+50.0,50.0,60.001,3000,3000,3000,0,0,11,11,-0.0045,-0.0041,-0.0039,0.0368,0.001,0.001,-0.0034,-0.0031,0,2.97,4.0,3.13,0.6,35.45,34.28,1.73,63.7
+100.0,100.0,60.0,6000,6000,6000,0,0,11,11,-0.0046,-0.0038,-0.0036,0.0357,0.0,0.001,-0.0036,-0.0031,0,5.7,8.0,6.05,1.13,37.95,34.28,5.7,64.2
+300.0,300.0,60.0,18000,18000,18000,0,0,11,11,-0.0046,-0.0039,-0.0037,0.076,0.0,0.001,-0.004,-0.0025,0,16.13,19.0,16.7,3.15,45.75,34.28,9.65,66.4
+1000.0,1000.0,60.0,60000,60000,60000,0,0,11,11,-0.0045,-0.0038,-0.0035,0.0536,0.001,0.002,-0.0039,-0.0025,0,41.52,46.0,41.32,6.78,60.33,34.28,23.88,73.0

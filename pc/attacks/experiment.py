@@ -77,9 +77,12 @@ class ExperimentConfig:
     raw: dict[str, Any]
     faults: tuple[ScenarioFault, ...] = ()
     dataset: dict[str, Any] | None = None  # Task 2.5: split, role, control / baseline
+    sim_mode: str = "standalone"           # Task 3.6: or "reference-coupled" (true temperature from the DHT11)
+    coupling: dict[str, Any] | None = None  # reference-coupled: window_s, max_age_s, physical_setup
 
 
 SPLITS = ("development", "evaluation")
+SIM_MODES = ("standalone", "reference-coupled")
 ROLES = ("attack", "control")
 
 
@@ -201,6 +204,21 @@ def load_experiment(path: str | Path) -> ExperimentConfig:
         raise ConfigError(f"simulation.duration: {exc}") from None
     speedup = _num(sim, "speedup", "simulation", 0)
     params = dataclasses.replace(params, speedup=speedup)
+    sim_mode = sim.get("mode", "standalone")
+    if sim_mode not in SIM_MODES:
+        raise ConfigError(f"simulation.mode must be one of {SIM_MODES}")
+    coupling = None
+    if sim_mode == "reference-coupled":
+        # Task 3.6: the PHYSICAL ESP8266/DHT11 drives the true temperature (Task 3.2); real time only
+        if speedup != 1:
+            raise ConfigError("simulation.mode reference-coupled needs real time (speedup: 1)")
+        c = sim.get("coupling", {}) or {}
+        if not isinstance(c, dict) or set(c) - {"window_s", "max_age_s", "physical_setup"}:
+            raise ConfigError("simulation.coupling: only window_s, max_age_s, physical_setup")
+        coupling = {"window_s": float(c.get("window_s", 60.0)), "max_age_s": float(c.get("max_age_s", 30.0)),
+                    "physical_setup": c.get("physical_setup")}
+    elif "coupling" in sim:
+        raise ConfigError("simulation.coupling only applies to mode reference-coupled")
 
     a = raw.get("attack")
     if isinstance(a, list):
@@ -235,4 +253,4 @@ def load_experiment(path: str | Path) -> ExperimentConfig:
     except ValueError as exc:
         raise ConfigError(f"attack: {exc}") from None
     return ExperimentConfig(eid, str(raw.get("description", "")).strip(), sim_path, params, duration_s, speedup, spec,
-                            path, raw, _parse_faults(raw, duration_s), _parse_dataset(raw, eid))
+                            path, raw, _parse_faults(raw, duration_s), _parse_dataset(raw, eid), sim_mode, coupling)

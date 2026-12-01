@@ -1,0 +1,2 @@
+experiment_id,run_id,label,attack_type,mode,target_topics,planned_start_sim_s,planned_end_sim_s,start_sim_s,end_sim_s,first_attacked_step,last_attacked_step,attacked_steps,start_wall_utc,end_wall_utc,truncated_by_run_end
+live-ref-edge-spoof-001,live-ref-edge-spoof-001,attack,temperature_spoofing,substitute,primary,480.0,960.0,480.0,960.0,48,95,48,2026-12-01T03:09:40.031Z,2026-12-01T03:17:40.033Z,False

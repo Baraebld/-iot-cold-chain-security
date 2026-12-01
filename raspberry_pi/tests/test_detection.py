@@ -360,3 +360,42 @@ def test_db_replay_uses_arrival_order_when_receive_times_tie(tmp_path: Path, mon
     db = str(tmp_path / "db.sqlite")
     assert replay_detect.main(["--db", db, "--run-id", "tie", "--compare-db", db, "--quiet",
                                "--detection-config", heartbeat_only(tmp_path)]) == 0
+
+
+# --- Task 3.6: fault-injection test flag + alerts table columns ----------------------------------
+
+def test_fault_inject_flag_isolates_one_real_detector() -> None:
+    from raspberry_pi.detection import fault_inject
+    from raspberry_pi.detection.sensor_integrity import SequenceCheckDetector
+
+    dets = [HeartbeatDetector(), SequenceCheckDetector()]
+    info = fault_inject.apply(dets, "sequence_check:10")
+    assert info == {"detector": "sequence_check", "after_n": 10, "flag": "COLDCHAIN_FAULT_INJECT"}
+    ms = msgs(1300)
+    ms.insert(1200, IngestedMessage(T["primary"], "2026-11-30T15:00:00.000Z", True, "primary",
+                                    json.loads(payload("primary", 999, "r9"))))   # new run -> heartbeat
+    eng, alerts = run_engine(ms, *dets, max_errors=5)
+    health = [a for a in alerts if a.type == "detector_health"]
+    assert len(health) == 5 and health[-1].evidence["disabled"] is True
+    assert {a.evidence["error_type"] for a in health} == {"InjectedFault"}
+    beats = [a.run_id for a in alerts if a.type == "heartbeat"]
+    assert sorted(beats) == ["r1", "r1", "r1", "r1", "r9"]                          # others keep going
+    assert alerts.index(health[-1]) < max(i for i, a in enumerate(alerts) if a.type == "heartbeat")
+    st = eng.stats()["detectors"]
+    assert st["sequence_check"]["enabled"] is False and st["heartbeat"]["processed"] == 3901
+    assert eng.messages == 3901                                                       # ingestion untouched
+    with pytest.raises(ValueError):
+        fault_inject.apply(dets, "no_such_detector")
+    with pytest.raises(ValueError):
+        fault_inject.parse_spec(":5")
+
+
+def test_alerts_table_has_experiment_id_and_evidence(tmp_path: Path) -> None:
+    store = MessageStore(tmp_path / "db.sqlite")
+    _, alerts = run_engine(msgs(2, "exp-a.r2"), HeartbeatDetector())
+    p = alerts[0].to_payload()
+    store.insert_valid("alerts", T["alerts"], "2026-11-30T12:00:00.000Z", p)
+    row = store.conn.execute("SELECT type, severity, timestamp, experiment_id, detector, evidence FROM alerts").fetchone()
+    assert row[:5] == ("heartbeat", "info", p["timestamp"], "exp-a", "heartbeat")
+    assert json.loads(row[5]) == p["evidence"]
+

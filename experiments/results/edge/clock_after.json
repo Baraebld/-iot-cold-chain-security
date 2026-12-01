@@ -1,0 +1,1 @@
+{"measured_utc_pc": "2026-12-01T03:36:07.371Z", "host": "coldpi", "samples": 30, "offset_pi_minus_pc_s": -0.302349, "uncertainty_s": 0.004502, "rtt_min_ms": 9.003, "rtt_median_ms": 10.506, "method": "min-RTT echo over one ssh channel; offset = t_pi - (t0+t1)/2"}

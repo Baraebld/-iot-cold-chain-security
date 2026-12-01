@@ -1,0 +1,1135 @@
+{
+ "generated_utc": "2026-12-01T04:21:38.255Z",
+ "session": {
+  "description": "Task 3.6 live edge session on 2026-12-01: all detectors in coldchain-detect (systemd), PC simulator/attack runner, ESP8266/DHT11 online. SIMULATED refrigerator data; DHT11 values are PHYSICAL.",
+  "session_start_utc": "2026-12-01T03:01:30Z",
+  "session_end_utc": "2026-12-01T03:37:00Z",
+  "runs": [
+   "datasets/edge/live-ref-edge-spoof-001",
+   "datasets/edge/edge-replay-001",
+   "datasets/edge/edge-ctrl-001",
+   "datasets/edge/edge-shortcycle-001",
+   "datasets/edge/edge-degraded-001"
+  ],
+  "fault_isolation": {
+   "run": "datasets/edge/edge-fi-001",
+   "flag": "energy_monitor:300"
+  },
+  "load_test": "experiments/results/edge/load_test_sent.csv",
+  "clock": [
+   "experiments/results/edge/clock_before.json",
+   "experiments/results/edge/clock_after.json"
+  ]
+ },
+ "clock": {
+  "measurements": [
+   {
+    "measured_utc_pc": "2026-12-01T03:01:34.999Z",
+    "host": "coldpi",
+    "samples": 30,
+    "offset_pi_minus_pc_s": -0.257382,
+    "uncertainty_s": 0.005001,
+    "rtt_min_ms": 10.003,
+    "rtt_median_ms": 10.563,
+    "method": "min-RTT echo over one ssh channel; offset = t_pi - (t0+t1)/2"
+   },
+   {
+    "measured_utc_pc": "2026-12-01T03:36:07.371Z",
+    "host": "coldpi",
+    "samples": 30,
+    "offset_pi_minus_pc_s": -0.302349,
+    "uncertainty_s": 0.004502,
+    "rtt_min_ms": 9.003,
+    "rtt_median_ms": 10.506,
+    "method": "min-RTT echo over one ssh channel; offset = t_pi - (t0+t1)/2"
+   }
+  ],
+  "offset_model": "linear interpolation between measurements",
+  "drift_ms_per_min": -1.302
+ },
+ "runs": [
+  {
+   "run_id": "live-ref-edge-spoof-001",
+   "experiment_id": "live-ref-edge-spoof-001",
+   "mode": "reference-coupled",
+   "speedup": 1.0,
+   "duration_sim_s": 1200.0,
+   "started_utc": "2026-12-01T03:01:49.956Z",
+   "finished_utc": "2026-12-01T03:21:51.947Z",
+   "wall_s": 1202.0,
+   "sent": {
+    "primary": 120,
+    "controller": 120,
+    "energy": 120
+   },
+   "sent_inject": 0,
+   "received_db": {
+    "primary": 120,
+    "controller": 120,
+    "energy": 120
+   },
+   "missing_on_pi": 0,
+   "inject_missing_on_pi": 0,
+   "detect_input": 360,
+   "transport_latency_raw_s": {
+    "n": 360,
+    "median": -0.273,
+    "p95": -0.261,
+    "p99": -0.246,
+    "max": -0.24,
+    "min": -0.288,
+    "mean": -0.2724
+   },
+   "transport_latency_corrected_s": {
+    "n": 360,
+    "median": -0.0021,
+    "p95": -0.0009,
+    "p99": 0.0373,
+    "max": 0.041,
+    "min": -0.0053,
+    "mean": -0.0018
+   },
+   "events": [
+    {
+     "label": "attack",
+     "event": "temperature_spoofing",
+     "start_sim_s": 480.0,
+     "end_sim_s": 960.0,
+     "first_msg_receive": "2026-12-01T03:09:39.759Z",
+     "event_wall_start": "2026-12-01T03:09:40.031Z",
+     "event_wall_end": "2026-12-01T03:17:40.033Z",
+     "detected": true,
+     "first_alert_type": "state_consistency",
+     "first_alert_detector": "state_consistency",
+     "first_alert_severity": "high",
+     "first_alert_emitted": "2026-12-01T03:18:39.752Z",
+     "detection_latency_wall_s": 539.993,
+     "processing_latency_s": 0.001,
+     "detection_latency_sim_s": 540.0,
+     "first_alert_during_event": false,
+     "alerts_in_event": 2,
+     "detectors_in_event": [
+      "state_consistency"
+     ],
+     "types_in_event": {
+      "state_consistency": 2
+     }
+    }
+   ],
+   "alerts_total": 24,
+   "alert_types": {
+    "heartbeat": 11,
+    "reference_unavailable": 3,
+    "reference_available": 1,
+    "state_consistency": 2,
+    "stale_timestamp": 1,
+    "cycle_anomaly": 2,
+    "high_consumption": 2,
+    "continuous_consumption": 2
+   },
+   "detection_alerts_before_first_event": 0,
+   "detection_alerts_before_first_event_types": {},
+   "resources": {
+    "mosquitto": {
+     "cpu_pct_mean": 0.01,
+     "cpu_pct_p95": 0.0,
+     "cpu_pct_max": 1.0,
+     "rss_mb_max": 8.56,
+     "rss_mb_last": 8.56,
+     "pids": [
+      "2865"
+     ]
+    },
+    "coldchain-ingest": {
+     "cpu_pct_mean": 0.04,
+     "cpu_pct_p95": 0.0,
+     "cpu_pct_max": 1.0,
+     "rss_mb_max": 32.62,
+     "rss_mb_last": 32.62,
+     "pids": [
+      "11082"
+     ]
+    },
+    "coldchain-detect": {
+     "cpu_pct_mean": 0.05,
+     "cpu_pct_p95": 0.0,
+     "cpu_pct_max": 1.0,
+     "rss_mb_max": 33.38,
+     "rss_mb_last": 33.38,
+     "pids": [
+      "11086"
+     ]
+    },
+    "system": {
+     "samples": 1202,
+     "cpu_pct_mean": 0.8,
+     "cpu_pct_max": 7.77,
+     "mem_used_mb_max": 341.3,
+     "soc_temp_c_max": 63.1,
+     "soc_temp_c_mean": 60.7,
+     "throttled": [
+      "0xe0000"
+     ]
+    }
+   }
+  },
+  {
+   "run_id": "edge-replay-001",
+   "experiment_id": "edge-replay-001",
+   "mode": "standalone",
+   "speedup": 1000.0,
+   "duration_sim_s": 21600.0,
+   "started_utc": "2026-12-01T03:22:17.683Z",
+   "finished_utc": "2026-12-01T03:22:40.629Z",
+   "wall_s": 22.9,
+   "sent": {
+    "primary": 2160,
+    "controller": 2160,
+    "energy": 2160
+   },
+   "sent_inject": 1260,
+   "received_db": {
+    "primary": 2160,
+    "controller": 2160,
+    "energy": 2160
+   },
+   "missing_on_pi": 0,
+   "inject_missing_on_pi": 0,
+   "detect_input": 6480,
+   "transport_latency_raw_s": {
+    "n": 6480,
+    "median": -0.288,
+    "p95": -0.287,
+    "p99": -0.154,
+    "max": -0.01,
+    "min": -0.29,
+    "mean": -0.2857
+   },
+   "transport_latency_corrected_s": {
+    "n": 6480,
+    "median": -0.0036,
+    "p95": -0.0023,
+    "p99": 0.1305,
+    "max": 0.2745,
+    "min": -0.0056,
+    "mean": -0.0011
+   },
+   "events": [
+    {
+     "label": "attack",
+     "event": "replay",
+     "start_sim_s": 5400.0,
+     "end_sim_s": 6000.0,
+     "first_msg_receive": "2026-12-01T03:22:22.872Z",
+     "event_wall_start": "2026-12-01T03:22:23.155Z",
+     "event_wall_end": "2026-12-01T03:22:23.767Z",
+     "detected": true,
+     "first_alert_type": "stale_timestamp",
+     "first_alert_detector": "timestamp_check",
+     "first_alert_severity": "high",
+     "first_alert_emitted": "2026-12-01T03:22:22.875Z",
+     "detection_latency_wall_s": 0.003,
+     "processing_latency_s": 0.003,
+     "detection_latency_sim_s": null,
+     "first_alert_during_event": true,
+     "alerts_in_event": 1,
+     "detectors_in_event": [
+      "timestamp_check"
+     ],
+     "types_in_event": {
+      "stale_timestamp": 1
+     }
+    },
+    {
+     "label": "scenario_fault",
+     "event": "forced_defrost",
+     "start_sim_s": 7200.0,
+     "end_sim_s": 12600.0,
+     "first_msg_receive": "2026-12-01T03:22:24.680Z",
+     "event_wall_start": "2026-12-01T03:22:24.968Z",
+     "event_wall_end": "2026-12-01T03:22:30.356Z",
+     "detected": true,
+     "first_alert_type": "cycle_anomaly",
+     "first_alert_detector": "cycle_monitor",
+     "first_alert_severity": "high",
+     "first_alert_emitted": "2026-12-01T03:22:26.482Z",
+     "detection_latency_wall_s": 1.802,
+     "processing_latency_s": 0.0,
+     "detection_latency_sim_s": 1810.0,
+     "first_alert_during_event": true,
+     "alerts_in_event": 6,
+     "detectors_in_event": [
+      "cycle_monitor",
+      "energy_monitor"
+     ],
+     "types_in_event": {
+      "cycle_anomaly": 2,
+      "high_consumption": 2,
+      "continuous_consumption": 2
+     }
+    }
+   ],
+   "alerts_total": 36,
+   "alert_types": {
+    "heartbeat": 16,
+    "stale_timestamp": 1,
+    "cycle_anomaly": 4,
+    "high_consumption": 4,
+    "continuous_consumption": 4,
+    "reference_available": 1,
+    "state_consistency": 4,
+    "power_state_mismatch": 2
+   },
+   "detection_alerts_before_first_event": 0,
+   "detection_alerts_before_first_event_types": {},
+   "resources": {
+    "mosquitto": {
+     "cpu_pct_mean": 2.0,
+     "cpu_pct_p95": 3.0,
+     "cpu_pct_max": 7.0,
+     "rss_mb_max": 9.16,
+     "rss_mb_last": 9.16,
+     "pids": [
+      "2865"
+     ]
+    },
+    "coldchain-ingest": {
+     "cpu_pct_mean": 16.17,
+     "cpu_pct_p95": 17.0,
+     "cpu_pct_max": 57.0,
+     "rss_mb_max": 34.28,
+     "rss_mb_last": 34.28,
+     "pids": [
+      "11082"
+     ]
+    },
+    "coldchain-detect": {
+     "cpu_pct_mean": 16.35,
+     "cpu_pct_p95": 18.0,
+     "cpu_pct_max": 56.0,
+     "rss_mb_max": 36.97,
+     "rss_mb_last": 36.97,
+     "pids": [
+      "11086"
+     ]
+    },
+    "system": {
+     "samples": 23,
+     "cpu_pct_mean": 9.46,
+     "cpu_pct_max": 32.0,
+     "mem_used_mb_max": 342.2,
+     "soc_temp_c_max": 65.9,
+     "soc_temp_c_mean": 63.3,
+     "throttled": [
+      "0xe0000"
+     ]
+    }
+   }
+  },
+  {
+   "run_id": "edge-ctrl-001",
+   "experiment_id": "edge-ctrl-001",
+   "mode": "standalone",
+   "speedup": 1000.0,
+   "duration_sim_s": 21600.0,
+   "started_utc": "2026-12-01T03:23:02.168Z",
+   "finished_utc": "2026-12-01T03:23:25.131Z",
+   "wall_s": 23.0,
+   "sent": {
+    "primary": 2160,
+    "controller": 2160,
+    "energy": 2160
+   },
+   "sent_inject": 0,
+   "received_db": {
+    "primary": 2160,
+    "controller": 2160,
+    "energy": 2160
+   },
+   "missing_on_pi": 0,
+   "inject_missing_on_pi": 0,
+   "detect_input": 6480,
+   "transport_latency_raw_s": {
+    "n": 6480,
+    "median": -0.289,
+    "p95": -0.288,
+    "p99": -0.287,
+    "max": -0.277,
+    "min": -0.291,
+    "mean": -0.2892
+   },
+   "transport_latency_corrected_s": {
+    "n": 6480,
+    "median": -0.0036,
+    "p95": -0.0023,
+    "p99": -0.0015,
+    "max": 0.0086,
+    "min": -0.0057,
+    "mean": -0.0037
+   },
+   "events": [
+    {
+     "label": "attack",
+     "event": "controller_manipulation",
+     "start_sim_s": 7200.0,
+     "end_sim_s": 12600.0,
+     "first_msg_receive": "2026-12-01T03:23:09.163Z",
+     "event_wall_start": "2026-12-01T03:23:09.452Z",
+     "event_wall_end": "2026-12-01T03:23:14.843Z",
+     "detected": true,
+     "first_alert_type": "state_consistency",
+     "first_alert_detector": "state_consistency",
+     "first_alert_severity": "high",
+     "first_alert_emitted": "2026-12-01T03:23:09.167Z",
+     "detection_latency_wall_s": 0.004,
+     "processing_latency_s": 0.001,
+     "detection_latency_sim_s": 10.0,
+     "first_alert_during_event": true,
+     "alerts_in_event": 12,
+     "detectors_in_event": [
+      "cycle_monitor",
+      "energy_monitor",
+      "state_consistency"
+     ],
+     "types_in_event": {
+      "state_consistency": 4,
+      "power_state_mismatch": 2,
+      "high_consumption": 2,
+      "cycle_anomaly": 2,
+      "continuous_consumption": 2
+     }
+    }
+   ],
+   "alerts_total": 32,
+   "alert_types": {
+    "heartbeat": 15,
+    "reference_available": 1,
+    "state_consistency": 4,
+    "power_state_mismatch": 2,
+    "high_consumption": 2,
+    "cycle_anomaly": 6,
+    "continuous_consumption": 2
+   },
+   "detection_alerts_before_first_event": 0,
+   "detection_alerts_before_first_event_types": {},
+   "resources": {
+    "mosquitto": {
+     "cpu_pct_mean": 1.87,
+     "cpu_pct_p95": 3.0,
+     "cpu_pct_max": 3.0,
+     "rss_mb_max": 9.16,
+     "rss_mb_last": 9.16,
+     "pids": [
+      "2865"
+     ]
+    },
+    "coldchain-ingest": {
+     "cpu_pct_mean": 15.65,
+     "cpu_pct_p95": 18.0,
+     "cpu_pct_max": 18.0,
+     "rss_mb_max": 34.28,
+     "rss_mb_last": 34.28,
+     "pids": [
+      "11082"
+     ]
+    },
+    "coldchain-detect": {
+     "cpu_pct_mean": 15.87,
+     "cpu_pct_p95": 18.0,
+     "cpu_pct_max": 19.0,
+     "rss_mb_max": 39.81,
+     "rss_mb_last": 39.81,
+     "pids": [
+      "11086"
+     ]
+    },
+    "system": {
+     "samples": 23,
+     "cpu_pct_mean": 9.13,
+     "cpu_pct_max": 10.55,
+     "mem_used_mb_max": 347.0,
+     "soc_temp_c_max": 64.2,
+     "soc_temp_c_mean": 63.0,
+     "throttled": [
+      "0xe0000"
+     ]
+    }
+   }
+  },
+  {
+   "run_id": "edge-shortcycle-001",
+   "experiment_id": "edge-shortcycle-001",
+   "mode": "standalone",
+   "speedup": 1000.0,
+   "duration_sim_s": 32400.0,
+   "started_utc": "2026-12-01T03:23:46.678Z",
+   "finished_utc": "2026-12-01T03:24:20.435Z",
+   "wall_s": 33.8,
+   "sent": {
+    "primary": 3240,
+    "controller": 3240,
+    "energy": 3240
+   },
+   "sent_inject": 0,
+   "received_db": {
+    "primary": 3240,
+    "controller": 3240,
+    "energy": 3240
+   },
+   "missing_on_pi": 0,
+   "inject_missing_on_pi": 0,
+   "detect_input": 9720,
+   "transport_latency_raw_s": {
+    "n": 9720,
+    "median": -0.29,
+    "p95": -0.289,
+    "p99": -0.288,
+    "max": -0.285,
+    "min": -0.292,
+    "mean": -0.2903
+   },
+   "transport_latency_corrected_s": {
+    "n": 9720,
+    "median": -0.0036,
+    "p95": -0.0022,
+    "p99": -0.0016,
+    "max": 0.0019,
+    "min": -0.0057,
+    "mean": -0.0037
+   },
+   "events": [
+    {
+     "label": "scenario_fault",
+     "event": "short_cycle",
+     "start_sim_s": 7200.0,
+     "end_sim_s": 10800.0,
+     "first_msg_receive": "2026-12-01T03:23:53.662Z",
+     "event_wall_start": "2026-12-01T03:23:53.952Z",
+     "event_wall_end": "2026-12-01T03:23:57.546Z",
+     "detected": true,
+     "first_alert_type": "cycle_anomaly",
+     "first_alert_detector": "cycle_monitor",
+     "first_alert_severity": "high",
+     "first_alert_emitted": "2026-12-01T03:23:53.665Z",
+     "detection_latency_wall_s": 0.003,
+     "processing_latency_s": 0.002,
+     "detection_latency_sim_s": 10.0,
+     "first_alert_during_event": true,
+     "alerts_in_event": 4,
+     "detectors_in_event": [
+      "cycle_monitor"
+     ],
+     "types_in_event": {
+      "cycle_anomaly": 4
+     }
+    }
+   ],
+   "alerts_total": 31,
+   "alert_types": {
+    "heartbeat": 20,
+    "cycle_anomaly": 5,
+    "reference_unavailable": 1,
+    "reference_available": 1,
+    "continuous_consumption": 1,
+    "energy_accumulation": 3
+   },
+   "detection_alerts_before_first_event": 0,
+   "detection_alerts_before_first_event_types": {},
+   "resources": {
+    "mosquitto": {
+     "cpu_pct_mean": 1.94,
+     "cpu_pct_p95": 3.0,
+     "cpu_pct_max": 3.0,
+     "rss_mb_max": 9.16,
+     "rss_mb_last": 9.16,
+     "pids": [
+      "2865"
+     ]
+    },
+    "coldchain-ingest": {
+     "cpu_pct_mean": 16.21,
+     "cpu_pct_p95": 17.0,
+     "cpu_pct_max": 18.0,
+     "rss_mb_max": 34.28,
+     "rss_mb_last": 34.28,
+     "pids": [
+      "11082"
+     ]
+    },
+    "coldchain-detect": {
+     "cpu_pct_mean": 16.33,
+     "cpu_pct_p95": 18.0,
+     "cpu_pct_max": 19.0,
+     "rss_mb_max": 44.2,
+     "rss_mb_last": 44.2,
+     "pids": [
+      "11086"
+     ]
+    },
+    "system": {
+     "samples": 33,
+     "cpu_pct_mean": 9.68,
+     "cpu_pct_max": 11.17,
+     "mem_used_mb_max": 352.0,
+     "soc_temp_c_max": 65.3,
+     "soc_temp_c_mean": 63.7,
+     "throttled": [
+      "0xe0000"
+     ]
+    }
+   }
+  },
+  {
+   "run_id": "edge-degraded-001",
+   "experiment_id": "edge-degraded-001",
+   "mode": "standalone",
+   "speedup": 1000.0,
+   "duration_sim_s": 108000.0,
+   "started_utc": "2026-12-01T03:24:41.975Z",
+   "finished_utc": "2026-12-01T03:26:31.336Z",
+   "wall_s": 109.4,
+   "sent": {
+    "primary": 10800,
+    "controller": 10800,
+    "energy": 10800
+   },
+   "sent_inject": 0,
+   "received_db": {
+    "primary": 10800,
+    "controller": 10800,
+    "energy": 10800
+   },
+   "missing_on_pi": 0,
+   "inject_missing_on_pi": 0,
+   "detect_input": 32400,
+   "transport_latency_raw_s": {
+    "n": 32400,
+    "median": -0.292,
+    "p95": -0.29,
+    "p99": -0.29,
+    "max": -0.247,
+    "min": -0.295,
+    "mean": -0.2923
+   },
+   "transport_latency_corrected_s": {
+    "n": 32400,
+    "median": -0.0037,
+    "p95": -0.0022,
+    "p99": -0.0015,
+    "max": 0.0419,
+    "min": -0.0057,
+    "mean": -0.0036
+   },
+   "events": [
+    {
+     "label": "scenario_fault",
+     "event": "degraded_compressor",
+     "start_sim_s": 14400.0,
+     "end_sim_s": 108000.0,
+     "first_msg_receive": "2026-12-01T03:24:56.182Z",
+     "event_wall_start": "2026-12-01T03:24:56.474Z",
+     "event_wall_end": "2026-12-01T03:26:30.063Z",
+     "detected": true,
+     "first_alert_type": "continuous_consumption",
+     "first_alert_detector": "energy_monitor",
+     "first_alert_severity": "high",
+     "first_alert_emitted": "2026-12-01T03:25:06.334Z",
+     "detection_latency_wall_s": 10.152,
+     "processing_latency_s": 0.0,
+     "detection_latency_sim_s": 10160.0,
+     "first_alert_during_event": true,
+     "alerts_in_event": 28,
+     "detectors_in_event": [
+      "cycle_monitor",
+      "energy_monitor"
+     ],
+     "types_in_event": {
+      "continuous_consumption": 3,
+      "cycle_anomaly": 3,
+      "energy_accumulation": 22
+     }
+    }
+   ],
+   "alerts_total": 78,
+   "alert_types": {
+    "reference_unavailable": 1,
+    "heartbeat": 36,
+    "reference_available": 1,
+    "continuous_consumption": 3,
+    "cycle_anomaly": 5,
+    "energy_accumulation": 22,
+    "detector_health": 6,
+    "state_consistency": 4
+   },
+   "detection_alerts_before_first_event": 0,
+   "detection_alerts_before_first_event_types": {},
+   "resources": {
+    "mosquitto": {
+     "cpu_pct_mean": 2.01,
+     "cpu_pct_p95": 3.0,
+     "cpu_pct_max": 3.0,
+     "rss_mb_max": 9.16,
+     "rss_mb_last": 9.16,
+     "pids": [
+      "2865"
+     ]
+    },
+    "coldchain-ingest": {
+     "cpu_pct_mean": 16.34,
+     "cpu_pct_p95": 18.0,
+     "cpu_pct_max": 18.0,
+     "rss_mb_max": 34.28,
+     "rss_mb_last": 34.28,
+     "pids": [
+      "11082"
+     ]
+    },
+    "coldchain-detect": {
+     "cpu_pct_mean": 16.83,
+     "cpu_pct_p95": 18.0,
+     "cpu_pct_max": 19.0,
+     "rss_mb_max": 53.92,
+     "rss_mb_last": 53.92,
+     "pids": [
+      "11086"
+     ]
+    },
+    "system": {
+     "samples": 109,
+     "cpu_pct_mean": 9.6,
+     "cpu_pct_max": 11.55,
+     "mem_used_mb_max": 362.9,
+     "soc_temp_c_max": 66.4,
+     "soc_temp_c_mean": 64.6,
+     "throttled": [
+      "0xe0000"
+     ]
+    }
+   }
+  }
+ ],
+ "esp8266": {
+  "messages": 215,
+  "rate_msg_per_min": 6.06,
+  "expected_per_min": 6.0,
+  "lost_by_sequence": 0,
+  "boot_ids": {
+   "9dd02824": 215
+  },
+  "sensor_status": {
+   "ok": 99,
+   "invalid": 116
+  },
+  "interval_s": {
+   "n": 214,
+   "median": 10.0,
+   "p95": 10.041,
+   "p99": 14.026,
+   "max": 17.125,
+   "min": 2.856,
+   "mean": 9.8835
+  },
+  "receive_minus_esp_timestamp_s": {
+   "n": 215,
+   "median": 0.087,
+   "p95": 1.07,
+   "p99": 4.154,
+   "max": 7.237,
+   "min": 0.012,
+   "mean": 0.219
+  },
+  "broker_connects": 0,
+  "broker_timeouts": 0,
+  "broker_lines": []
+ },
+ "alerts_total": 446,
+ "alerts_by_detector": {
+  "heartbeat": 374,
+  "reference_check": 7,
+  "state_consistency": 10,
+  "timestamp_check": 1,
+  "cycle_monitor": 13,
+  "energy_monitor": 35,
+  "engine": 6
+ },
+ "alerts_by_type": {
+  "heartbeat": 374,
+  "reference_unavailable": 4,
+  "reference_available": 3,
+  "state_consistency": 10,
+  "stale_timestamp": 1,
+  "cycle_anomaly": 13,
+  "high_consumption": 4,
+  "continuous_consumption": 7,
+  "power_state_mismatch": 2,
+  "energy_accumulation": 22,
+  "detector_health": 6
+ },
+ "incidents": 10,
+ "load_test": [
+  {
+   "rate_msg_s": 1.0,
+   "achieved_rate_msg_s": 1.0,
+   "duration_s": 60.0,
+   "sent": 60,
+   "received_db": 60,
+   "detect_processed": 60,
+   "dropped_db": 0,
+   "dropped_detect": 0,
+   "probes_sent": 11,
+   "probes_alerted": 11,
+   "transport_latency_median_s": -0.0038,
+   "transport_latency_p95_s": -0.0029,
+   "transport_latency_p99_s": 0.0059,
+   "transport_latency_max_s": 0.0332,
+   "probe_processing_latency_median_s": 0.003,
+   "probe_processing_latency_max_s": 0.009,
+   "probe_end_to_end_latency_median_s": 0.0011,
+   "probe_end_to_end_latency_max_s": 0.0072,
+   "detect_queue_max_logged": 0,
+   "detect_cpu_pct_mean": 0.17,
+   "detect_cpu_pct_max": 1.0,
+   "ingest_cpu_pct_mean": 0.13,
+   "mosquitto_cpu_pct_mean": 0.03,
+   "detect_rss_mb_max": 33.02,
+   "ingest_rss_mb_max": 34.28,
+   "system_cpu_pct_mean": 0.78,
+   "soc_temp_c_max": 64.2
+  },
+  {
+   "rate_msg_s": 10.0,
+   "achieved_rate_msg_s": 10.0,
+   "duration_s": 60.0,
+   "sent": 600,
+   "received_db": 600,
+   "detect_processed": 600,
+   "dropped_db": 0,
+   "dropped_detect": 0,
+   "probes_sent": 11,
+   "probes_alerted": 11,
+   "transport_latency_median_s": -0.0044,
+   "transport_latency_p95_s": -0.0038,
+   "transport_latency_p99_s": -0.0036,
+   "transport_latency_max_s": -0.0036,
+   "probe_processing_latency_median_s": 0.001,
+   "probe_processing_latency_max_s": 0.001,
+   "probe_end_to_end_latency_median_s": -0.0027,
+   "probe_end_to_end_latency_max_s": -0.0022,
+   "detect_queue_max_logged": 0,
+   "detect_cpu_pct_mean": 0.78,
+   "detect_cpu_pct_max": 2.0,
+   "ingest_cpu_pct_mean": 0.78,
+   "mosquitto_cpu_pct_mean": 0.17,
+   "detect_rss_mb_max": 33.73,
+   "ingest_rss_mb_max": 34.28,
+   "system_cpu_pct_mean": 2.03,
+   "soc_temp_c_max": 63.7
+  },
+  {
+   "rate_msg_s": 50.0,
+   "achieved_rate_msg_s": 50.0,
+   "duration_s": 60.001,
+   "sent": 3000,
+   "received_db": 3000,
+   "detect_processed": 3000,
+   "dropped_db": 0,
+   "dropped_detect": 0,
+   "probes_sent": 11,
+   "probes_alerted": 11,
+   "transport_latency_median_s": -0.0045,
+   "transport_latency_p95_s": -0.0041,
+   "transport_latency_p99_s": -0.0039,
+   "transport_latency_max_s": 0.0368,
+   "probe_processing_latency_median_s": 0.001,
+   "probe_processing_latency_max_s": 0.001,
+   "probe_end_to_end_latency_median_s": -0.0034,
+   "probe_end_to_end_latency_max_s": -0.0031,
+   "detect_queue_max_logged": 0,
+   "detect_cpu_pct_mean": 2.97,
+   "detect_cpu_pct_max": 4.0,
+   "ingest_cpu_pct_mean": 3.13,
+   "mosquitto_cpu_pct_mean": 0.6,
+   "detect_rss_mb_max": 35.45,
+   "ingest_rss_mb_max": 34.28,
+   "system_cpu_pct_mean": 1.73,
+   "soc_temp_c_max": 63.7
+  },
+  {
+   "rate_msg_s": 100.0,
+   "achieved_rate_msg_s": 100.0,
+   "duration_s": 60.0,
+   "sent": 6000,
+   "received_db": 6000,
+   "detect_processed": 6000,
+   "dropped_db": 0,
+   "dropped_detect": 0,
+   "probes_sent": 11,
+   "probes_alerted": 11,
+   "transport_latency_median_s": -0.0046,
+   "transport_latency_p95_s": -0.0038,
+   "transport_latency_p99_s": -0.0036,
+   "transport_latency_max_s": 0.0357,
+   "probe_processing_latency_median_s": 0.0,
+   "probe_processing_latency_max_s": 0.001,
+   "probe_end_to_end_latency_median_s": -0.0036,
+   "probe_end_to_end_latency_max_s": -0.0031,
+   "detect_queue_max_logged": 0,
+   "detect_cpu_pct_mean": 5.7,
+   "detect_cpu_pct_max": 8.0,
+   "ingest_cpu_pct_mean": 6.05,
+   "mosquitto_cpu_pct_mean": 1.13,
+   "detect_rss_mb_max": 37.95,
+   "ingest_rss_mb_max": 34.28,
+   "system_cpu_pct_mean": 5.7,
+   "soc_temp_c_max": 64.2
+  },
+  {
+   "rate_msg_s": 300.0,
+   "achieved_rate_msg_s": 300.0,
+   "duration_s": 60.0,
+   "sent": 18000,
+   "received_db": 18000,
+   "detect_processed": 18000,
+   "dropped_db": 0,
+   "dropped_detect": 0,
+   "probes_sent": 11,
+   "probes_alerted": 11,
+   "transport_latency_median_s": -0.0046,
+   "transport_latency_p95_s": -0.0039,
+   "transport_latency_p99_s": -0.0037,
+   "transport_latency_max_s": 0.076,
+   "probe_processing_latency_median_s": 0.0,
+   "probe_processing_latency_max_s": 0.001,
+   "probe_end_to_end_latency_median_s": -0.004,
+   "probe_end_to_end_latency_max_s": -0.0025,
+   "detect_queue_max_logged": 0,
+   "detect_cpu_pct_mean": 16.13,
+   "detect_cpu_pct_max": 19.0,
+   "ingest_cpu_pct_mean": 16.7,
+   "mosquitto_cpu_pct_mean": 3.15,
+   "detect_rss_mb_max": 45.75,
+   "ingest_rss_mb_max": 34.28,
+   "system_cpu_pct_mean": 9.65,
+   "soc_temp_c_max": 66.4
+  },
+  {
+   "rate_msg_s": 1000.0,
+   "achieved_rate_msg_s": 1000.0,
+   "duration_s": 60.0,
+   "sent": 60000,
+   "received_db": 60000,
+   "detect_processed": 60000,
+   "dropped_db": 0,
+   "dropped_detect": 0,
+   "probes_sent": 11,
+   "probes_alerted": 11,
+   "transport_latency_median_s": -0.0045,
+   "transport_latency_p95_s": -0.0038,
+   "transport_latency_p99_s": -0.0035,
+   "transport_latency_max_s": 0.0536,
+   "probe_processing_latency_median_s": 0.001,
+   "probe_processing_latency_max_s": 0.002,
+   "probe_end_to_end_latency_median_s": -0.0039,
+   "probe_end_to_end_latency_max_s": -0.0025,
+   "detect_queue_max_logged": 0,
+   "detect_cpu_pct_mean": 41.52,
+   "detect_cpu_pct_max": 46.0,
+   "ingest_cpu_pct_mean": 41.32,
+   "mosquitto_cpu_pct_mean": 6.78,
+   "detect_rss_mb_max": 60.33,
+   "ingest_rss_mb_max": 34.28,
+   "system_cpu_pct_mean": 23.88,
+   "soc_temp_c_max": 73.0
+  }
+ ],
+ "fault_isolation": {
+  "flag": "energy_monitor:300",
+  "target_detector": "energy_monitor",
+  "run": {
+   "run_id": "edge-fi-001",
+   "experiment_id": "edge-ctrl-001",
+   "mode": "standalone",
+   "speedup": 1000.0,
+   "duration_sim_s": 21600.0,
+   "started_utc": "2026-12-01T03:27:08.888Z",
+   "finished_utc": "2026-12-01T03:27:31.828Z",
+   "wall_s": 22.9,
+   "sent": {
+    "primary": 2160,
+    "controller": 2160,
+    "energy": 2160
+   },
+   "sent_inject": 0,
+   "received_db": {
+    "primary": 2160,
+    "controller": 2160,
+    "energy": 2160
+   },
+   "missing_on_pi": 0,
+   "inject_missing_on_pi": 0,
+   "detect_input": 6480,
+   "transport_latency_raw_s": {
+    "n": 6480,
+    "median": -0.295,
+    "p95": -0.293,
+    "p99": -0.293,
+    "max": -0.291,
+    "min": -0.296,
+    "mean": -0.2945
+   },
+   "transport_latency_corrected_s": {
+    "n": 6480,
+    "median": -0.0039,
+    "p95": -0.0021,
+    "p99": -0.0019,
+    "max": 0.0,
+    "min": -0.0053,
+    "mean": -0.0036
+   },
+   "events": [
+    {
+     "label": "attack",
+     "event": "controller_manipulation",
+     "start_sim_s": 7200.0,
+     "end_sim_s": 12600.0,
+     "first_msg_receive": "2026-12-01T03:27:15.876Z",
+     "event_wall_start": "2026-12-01T03:27:16.170Z",
+     "event_wall_end": "2026-12-01T03:27:21.562Z",
+     "detected": true,
+     "first_alert_type": "state_consistency",
+     "first_alert_detector": "state_consistency",
+     "first_alert_severity": "high",
+     "first_alert_emitted": "2026-12-01T03:27:15.880Z",
+     "detection_latency_wall_s": 0.004,
+     "processing_latency_s": 0.001,
+     "detection_latency_sim_s": 10.0,
+     "first_alert_during_event": true,
+     "alerts_in_event": 6,
+     "detectors_in_event": [
+      "cycle_monitor",
+      "state_consistency"
+     ],
+     "types_in_event": {
+      "state_consistency": 4,
+      "cycle_anomaly": 2
+     }
+    }
+   ],
+   "alerts_total": 68,
+   "alert_types": {
+    "heartbeat": 30,
+    "energy_accumulation": 22,
+    "continuous_consumption": 2,
+    "cycle_anomaly": 4,
+    "detector_health": 6,
+    "state_consistency": 4
+   },
+   "detection_alerts_before_first_event": 0,
+   "detection_alerts_before_first_event_types": {}
+  },
+  "detector_health": [
+   {
+    "timestamp": "2026-12-01T03:27:04.367Z",
+    "severity": "medium",
+    "reason": "TEST FLAG active: detector energy_monitor will raise after 300 messages (fault-isolation test, Task 3.6)",
+    "detector": "energy_monitor",
+    "error_type": null,
+    "disabled": null
+   },
+   {
+    "timestamp": "2026-12-01T03:27:09.675Z",
+    "severity": "high",
+    "reason": "detector energy_monitor raised InjectedFault: injected fault in energy_monitor (test flag COLDCHAIN_FAULT_INJECT, call 301) (error 1 of 5 before it is disabled)",
+    "detector": "energy_monitor",
+    "error_type": "InjectedFault",
+    "disabled": false
+   },
+   {
+    "timestamp": "2026-12-01T03:27:09.676Z",
+    "severity": "high",
+    "reason": "detector energy_monitor raised InjectedFault: injected fault in energy_monitor (test flag COLDCHAIN_FAULT_INJECT, call 302) (error 2 of 5 before it is disabled)",
+    "detector": "energy_monitor",
+    "error_type": "InjectedFault",
+    "disabled": false
+   },
+   {
+    "timestamp": "2026-12-01T03:27:09.677Z",
+    "severity": "high",
+    "reason": "detector energy_monitor raised InjectedFault: injected fault in energy_monitor (test flag COLDCHAIN_FAULT_INJECT, call 303) (error 3 of 5 before it is disabled)",
+    "detector": "energy_monitor",
+    "error_type": "InjectedFault",
+    "disabled": false
+   },
+   {
+    "timestamp": "2026-12-01T03:27:09.694Z",
+    "severity": "high",
+    "reason": "detector energy_monitor raised InjectedFault: injected fault in energy_monitor (test flag COLDCHAIN_FAULT_INJECT, call 304) (error 4 of 5 before it is disabled)",
+    "detector": "energy_monitor",
+    "error_type": "InjectedFault",
+    "disabled": false
+   },
+   {
+    "timestamp": "2026-12-01T03:27:09.697Z",
+    "severity": "critical",
+    "reason": "detector energy_monitor raised InjectedFault: injected fault in energy_monitor (test flag COLDCHAIN_FAULT_INJECT, call 305); disabled after 5 errors",
+    "detector": "energy_monitor",
+    "error_type": "InjectedFault",
+    "disabled": true
+   }
+  ],
+  "disabled_at": "2026-12-01T03:27:09.697Z",
+  "alerts_after_disable_by_detector": {
+   "heartbeat": 7,
+   "state_consistency": 4,
+   "cycle_monitor": 2
+  },
+  "target_alerts_after_disable": 0,
+  "ingestion_complete": true,
+  "detect_processed_equals_sent": true
+ },
+ "resources_session": {
+  "mosquitto": {
+   "cpu_pct_mean": 0.55,
+   "cpu_pct_p95": 3.0,
+   "cpu_pct_max": 9.0,
+   "rss_mb_max": 9.17,
+   "rss_mb_last": 9.17,
+   "pids": [
+    "2865"
+   ]
+  },
+  "coldchain-ingest": {
+   "cpu_pct_mean": 3.64,
+   "cpu_pct_p95": 17.0,
+   "cpu_pct_max": 57.0,
+   "rss_mb_max": 34.28,
+   "rss_mb_last": 34.28,
+   "pids": [
+    "11082"
+   ]
+  },
+  "coldchain-detect": {
+   "cpu_pct_mean": 3.65,
+   "cpu_pct_p95": 18.0,
+   "cpu_pct_max": 56.0,
+   "rss_mb_max": 60.34,
+   "rss_mb_last": 60.34,
+   "pids": [
+    "11086",
+    "19043",
+    "19338"
+   ]
+  },
+  "system": {
+   "samples": 2077,
+   "cpu_pct_mean": 2.84,
+   "cpu_pct_max": 37.47,
+   "mem_used_mb_max": 370.6,
+   "soc_temp_c_max": 73.0,
+   "soc_temp_c_mean": 61.9,
+   "throttled": [
+    "0xe0000"
+   ]
+  }
+ }
+}

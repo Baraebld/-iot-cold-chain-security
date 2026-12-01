@@ -1,0 +1,20 @@
+# Task 3.6 live integration run (copy of ctrl-freeze-energy-honest, own seed). SIMULATED. Not used for tuning or evaluation.
+# Task 2.4 - controller-state manipulation. SIMULATED. See docs/attack_controller.md.
+# This attack CHANGES GROUND TRUTH (forced defrost via the override hook) - see metadata.json.
+experiment_id: edge-ctrl-001
+description: >
+  Compromised controller forces defrost and repeats (freezes) its last legitimate report from before 2:00; energy telemetry honest.
+simulation:
+  config: experiments/configurations/baseline/baseline-001.yaml
+  seed: 3603
+  duration: 6h
+  speedup: 1000
+attack:
+  type: controller_manipulation
+  mode: substitute
+  start_offset_s: 7200       # 2:00 sim
+  duration_s: 5400           # 90 min: actual forced defrost (heater ON, compressor OFF) + manipulated reports
+  target_topics: [controller]
+  params: {report: freeze, energy: honest}
+  expected_effect: >
+    ACTUAL: heater forced ON and compressor OFF for 90 min from 2:00; the true temperature rises from ~4 C to ~15 C (above 8 C for ~1.9 h) and recovers by ~5 h. Primary temperature reports stay honest and show the rise. Controller telemetry repeats the last pre-attack report unchanged for 90 min (with seed 1001: idle, compressor 0 and defrost 0), although a working thermostat would switch the compressor on as the temperature rises. Energy honestly shows 305 W.

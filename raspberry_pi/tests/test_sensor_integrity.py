@@ -241,3 +241,21 @@ def test_config_loads_all_defense1_detectors_and_tolerance_matches_agreement_jso
         pytest.skip("reference_agreement.json not present")
     tol = json.loads(Path(agreement).read_text(encoding="utf-8"))["tolerance"]["tolerance_c"]
     assert params["tolerance_c"] == tol
+
+
+def test_unpaired_runs_are_not_compared_with_the_reference() -> None:
+    """Task 3.6: a standalone simulated run at 4 C next to a DHT11 in 25 C room air is not a spoof."""
+    msgs = coupled_stream(10, 25.0, 0.0)
+    msgs = [m if m.message_type != "primary" else
+            primary(epoch_s(m), 4.0, m.payload["sequence"], run="energy-degraded-001") for m in msgs]
+    det = ReferenceCheckDetector(tolerance_c=2.5, paired_run_id_pattern="(coupled|live-ref)-.*")
+    assert types(run([det], msgs)) == [] and det.comparisons == 0 and det.skipped_unpaired > 0
+    paired = [m if m.message_type != "primary" else
+              primary(epoch_s(m), 4.0, m.payload["sequence"], run="live-ref-spoof-001") for m in msgs]
+    det = ReferenceCheckDetector(tolerance_c=2.5, paired_run_id_pattern="(coupled|live-ref)-.*")
+    assert "reference_disagreement" in types(run([det], paired))
+
+
+def epoch_s(m: IngestedMessage) -> float:
+    return (datetime.strptime(m.receive_time, "%Y-%m-%dT%H:%M:%S.%fZ").replace(tzinfo=timezone.utc) - T0).total_seconds()
+

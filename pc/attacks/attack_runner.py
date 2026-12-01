@@ -208,6 +208,8 @@ def run_experiment(
     stop_flag: Callable[[], bool] = lambda: False,
     sleep: Callable[[float], None] = time.sleep,
     monotonic: Callable[[], float] = time.monotonic,
+    fridge: Refrigerator | None = None,
+    on_step: Callable[[TrueState, str], None] | None = None,
 ) -> ExperimentResult:
     attack = attack or create_attack(cfg.attack)
     p = cfg.params
@@ -215,7 +217,7 @@ def run_experiment(
     run_id = run_id or cfg.experiment_id
     ctx = AttackContext(cfg.experiment_id, app.device_id, dict(app.topics), dt,
                         np.random.default_rng(np.random.SeedSequence([p.seed, RNG_STREAM])), run_id=run_id)
-    fridge = Refrigerator(p)
+    fridge = fridge or Refrigerator(p)   # Task 3.6: a ReferenceCoupledRefrigerator in reference-coupled mode
     for f in cfg.faults:  # PHYSICAL scenario events (not the attack), via the model's override hooks
         if f.type == "short_cycle":
             fridge.force_short_cycle(f.start_offset_s, f.duration_s, f.on_s, f.off_s)
@@ -278,6 +280,8 @@ def run_experiment(
                     ctx.last_legit[name] = dict(payload)
 
             gt.write(state, wall_now, reported)
+            if on_step is not None:
+                on_step(state, wall_now)
 
             if active and attack.spec.mode == INJECT:
                 for msg in attack.inject(ctx):
@@ -367,6 +371,10 @@ def main(argv: list[str] | None = None) -> int:
         run_dir = prepare_run_dir(Path(args.out_root), run_id, args.overwrite)
         sim_creds = None if args.no_mqtt else load_credentials("simulator", args.secrets)
         att_creds = None if args.no_mqtt or cfg.attack.mode != INJECT else load_credentials(ATTACKER_MQTT_ROLE, args.secrets)
+        coupled = cfg.sim_mode == "reference-coupled"
+        if coupled and args.no_mqtt:
+            raise ConfigError("reference-coupled experiments need MQTT (the DHT11 readings come from the broker)")
+        ref_creds = load_credentials("simreader", args.secrets) if coupled else None
     except ConfigError as exc:
         log.error("%s", exc)
         return 2
@@ -390,6 +398,18 @@ def main(argv: list[str] | None = None) -> int:
             if isinstance(tr, MqttTransport) and not tr.wait_connected(10):
                 log.warning("%s connection not up after 10 s; messages are queued", name)
 
+    coupling = None
+    if coupled:
+        from pc.simulation.coupled_setup import start_coupling
+        try:
+            coupling = start_coupling(app, ref_creds, run_id, run_dir, cfg.params, cfg.coupling["window_s"],
+                                      cfg.coupling["max_age_s"])
+        except ConfigError as exc:
+            log.error("%s", exc)
+            sim_tr.close()
+            att_tr.close()
+            return 2
+
     clock: dict[str, Any] = {}
     measure_clock = not (args.no_clock or args.no_mqtt)
     if measure_clock:
@@ -405,6 +425,9 @@ def main(argv: list[str] | None = None) -> int:
         "expected_effect": cfg.attack.expected_effect,
         "observed_effect": {"status": "pending", "summary": None,
                             "note": "filled in by the attack-verification step of the attack's task (Part 2)"},
+        "mode": cfg.sim_mode,
+        "physical_setup": (cfg.coupling or {}).get("physical_setup"),
+        "reference_coupling": None,
         "simulation": {"config": cfg.sim_config_path.relative_to(REPO_ROOT).as_posix(), "seed": cfg.params.seed,
                        "duration_sim_s": cfg.duration_s, "dt_s": cfg.params.dt_s, "speedup": cfg.speedup,
                        "device_id": app.device_id},
@@ -451,10 +474,16 @@ def main(argv: list[str] | None = None) -> int:
              cfg.attack.type, cfg.attack.mode, cfg.attack.start_offset_s, cfg.attack.end_offset_s, cfg.duration_s,
              cfg.speedup)
     try:
-        res = run_experiment(cfg, app, run_dir, sim_tr, att_tr, attack, run_id=run_id, stop_flag=lambda: stop["flag"])
+        res = run_experiment(cfg, app, run_dir, sim_tr, att_tr, attack, run_id=run_id, stop_flag=lambda: stop["flag"],
+                             fridge=coupling.fridge if coupling else None,
+                             on_step=coupling.on_step if coupling else None)
     finally:
         sim_tr.close()
         att_tr.close()
+        if coupling is not None:
+            coupling.close()
+            meta["reference_coupling"] = coupling.metadata()
+            meta["files"].append("reference_coupling.csv")
     if measure_clock:
         clock["after"] = measure()
 

@@ -1,0 +1,15 @@
+2026-12-01T03:27:07.672Z INFO sim_publisher: connected to 192.168.50.10:1883 as simulator
+2026-12-01T03:27:08.963Z INFO attack_runner: experiment edge-ctrl-001: controller_manipulation substitute, window 7200-12600 sim-s, run 21600 sim-s at speedup 1000
+2026-12-01T03:27:11.128Z INFO attack_runner: step 216/2160  sim 36 min  attack -
+2026-12-01T03:27:13.279Z INFO attack_runner: step 432/2160  sim 72 min  attack -
+2026-12-01T03:27:15.450Z INFO attack_runner: step 648/2160  sim 108 min  attack -
+2026-12-01T03:27:16.170Z INFO attack_runner: attack controller_manipulation STARTED at sim 7200 s (step 720, mode substitute)
+2026-12-01T03:27:17.607Z INFO attack_runner: step 864/2160  sim 144 min  attack ACTIVE
+2026-12-01T03:27:19.770Z INFO attack_runner: step 1080/2160  sim 180 min  attack ACTIVE
+2026-12-01T03:27:21.562Z INFO attack_runner: attack controller_manipulation STOPPED at sim 12600 s (540 steps attacked)
+2026-12-01T03:27:21.920Z INFO attack_runner: step 1296/2160  sim 216 min  attack -
+2026-12-01T03:27:24.091Z INFO attack_runner: step 1512/2160  sim 252 min  attack -
+2026-12-01T03:27:26.251Z INFO attack_runner: step 1728/2160  sim 288 min  attack -
+2026-12-01T03:27:28.408Z INFO attack_runner: step 1944/2160  sim 324 min  attack -
+2026-12-01T03:27:30.562Z INFO attack_runner: step 2160/2160  sim 360 min  attack -
+2026-12-01T03:27:31.828Z INFO attack_runner: done: completed steps=2160 messages={'attacker_substitute': {'controller': 540}, 'simulator': {'controller': 1620, 'energy': 2160, 'primary': 2160}} dropped=0 labels=7200.0..12600.0 -> datasets\edge\edge-fi-001

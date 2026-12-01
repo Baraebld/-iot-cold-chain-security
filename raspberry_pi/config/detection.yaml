@@ -47,6 +47,11 @@ detectors:
       realert_s: 60                  # an ongoing disagreement is re-alerted at most once per minute
       unavailable_realert_s: 600     # an ongoing outage is re-alerted at most every 10 min (low severity)
       reference_device: fridge01-esp8266-ref
+      # Task 3.6: which primary runs share the compartment with the DHT11 (re.fullmatch on run_id). LAB SETTING: the
+      # DHT11 measures room air, so only reference-coupled runs (coupled-*, live-ref-*) are compared; a standalone
+      # simulated fridge at 4 C vs a 25 C room is not evidence (seen live on 2026-12-01). A real installation, where
+      # the reference sits in the fridge, uses ".*". Unpaired primaries are still checked by (b)-(d).
+      paired_run_id_pattern: "(coupled|live-ref)-.*"
 
   - type: timestamp_check      # (b) stale_timestamp + reference_time_unsynced (info, once per device)
     enabled: true

@@ -1,0 +1,269 @@
+[
+ {
+  "incident_id": "inc-0001",
+  "experiment_id": null,
+  "first_time": "2026-12-01T03:02:53.366Z",
+  "last_time": "2026-12-01T03:03:48.368Z",
+  "first_alert_type": "reference_unavailable",
+  "first_detector": "reference_check",
+  "severity": "low",
+  "detectors": [
+   "reference_check"
+  ],
+  "types": {
+   "reference_unavailable": 2
+  },
+  "n_alerts": 2,
+  "alert_ids": [
+   "19e074d309-000002",
+   "19e074d309-000004"
+  ],
+  "duration_s": 55.002
+ },
+ {
+  "incident_id": "inc-0002",
+  "experiment_id": null,
+  "first_time": "2026-12-01T03:13:48.387Z",
+  "last_time": "2026-12-01T03:13:48.387Z",
+  "first_alert_type": "reference_unavailable",
+  "first_detector": "reference_check",
+  "severity": "low",
+  "detectors": [
+   "reference_check"
+  ],
+  "types": {
+   "reference_unavailable": 1
+  },
+  "n_alerts": 1,
+  "alert_ids": [
+   "19e074d309-000005"
+  ],
+  "duration_s": 0.0
+ },
+ {
+  "incident_id": "inc-0003",
+  "experiment_id": "live-ref-edge-spoof-001",
+  "first_time": "2026-12-01T03:18:39.751Z",
+  "last_time": "2026-12-01T03:19:09.758Z",
+  "first_alert_type": "state_consistency",
+  "first_detector": "state_consistency",
+  "severity": "high",
+  "detectors": [
+   "state_consistency"
+  ],
+  "types": {
+   "state_consistency": 2
+  },
+  "n_alerts": 2,
+  "alert_ids": [
+   "19e074d309-000006",
+   "19e074d309-000007"
+  ],
+  "duration_s": 30.007
+ },
+ {
+  "incident_id": "inc-0004",
+  "experiment_id": "baseline-001",
+  "first_time": "2026-12-01T03:22:22.872Z",
+  "last_time": "2026-12-01T03:22:22.872Z",
+  "first_alert_type": "stale_timestamp",
+  "first_detector": "timestamp_check",
+  "severity": "high",
+  "detectors": [
+   "timestamp_check"
+  ],
+  "types": {
+   "stale_timestamp": 1
+  },
+  "n_alerts": 1,
+  "alert_ids": [
+   "19e074d309-000011"
+  ],
+  "duration_s": 0.0
+ },
+ {
+  "incident_id": "inc-0005",
+  "experiment_id": "edge-replay-001",
+  "first_time": "2026-12-01T03:22:26.482Z",
+  "last_time": "2026-12-01T03:22:33.851Z",
+  "first_alert_type": "cycle_anomaly",
+  "first_detector": "cycle_monitor",
+  "severity": "high",
+  "detectors": [
+   "cycle_monitor",
+   "energy_monitor"
+  ],
+  "types": {
+   "cycle_anomaly": 2,
+   "high_consumption": 2,
+   "continuous_consumption": 2
+  },
+  "n_alerts": 6,
+  "alert_ids": [
+   "19e074d309-000016",
+   "19e074d309-000017",
+   "19e074d309-000019",
+   "19e074d309-000020",
+   "19e074d309-000022",
+   "19e074d309-000023"
+  ],
+  "duration_s": 7.369
+ },
+ {
+  "incident_id": "inc-0006",
+  "experiment_id": "edge-ctrl-001",
+  "first_time": "2026-12-01T03:23:09.166Z",
+  "last_time": "2026-12-01T03:23:18.323Z",
+  "first_alert_type": "state_consistency",
+  "first_detector": "state_consistency",
+  "severity": "high",
+  "detectors": [
+   "state_consistency",
+   "energy_monitor",
+   "cycle_monitor"
+  ],
+  "types": {
+   "state_consistency": 4,
+   "power_state_mismatch": 2,
+   "high_consumption": 2,
+   "cycle_anomaly": 2,
+   "continuous_consumption": 2
+  },
+  "n_alerts": 12,
+  "alert_ids": [
+   "19e074d309-000029",
+   "19e074d309-000030",
+   "19e074d309-000031",
+   "19e074d309-000032",
+   "19e074d309-000034",
+   "19e074d309-000035",
+   "19e074d309-000036",
+   "19e074d309-000037",
+   "19e074d309-000038",
+   "19e074d309-000039",
+   "19e074d309-000041",
+   "19e074d309-000042"
+  ],
+  "duration_s": 9.157
+ },
+ {
+  "incident_id": "inc-0007",
+  "experiment_id": "edge-shortcycle-001",
+  "first_time": "2026-12-01T03:23:53.663Z",
+  "last_time": "2026-12-01T03:23:57.569Z",
+  "first_alert_type": "cycle_anomaly",
+  "first_detector": "cycle_monitor",
+  "severity": "high",
+  "detectors": [
+   "cycle_monitor"
+  ],
+  "types": {
+   "cycle_anomaly": 4
+  },
+  "n_alerts": 4,
+  "alert_ids": [
+   "19e074d309-000047",
+   "19e074d309-000048",
+   "19e074d309-000049",
+   "19e074d309-000051"
+  ],
+  "duration_s": 3.906
+ },
+ {
+  "incident_id": "inc-0008",
+  "experiment_id": null,
+  "first_time": "2026-12-01T03:24:38.404Z",
+  "last_time": "2026-12-01T03:24:38.404Z",
+  "first_alert_type": "reference_unavailable",
+  "first_detector": "reference_check",
+  "severity": "low",
+  "detectors": [
+   "reference_check"
+  ],
+  "types": {
+   "reference_unavailable": 1
+  },
+  "n_alerts": 1,
+  "alert_ids": [
+   "19e074d309-000057"
+  ],
+  "duration_s": 0.0
+ },
+ {
+  "incident_id": "inc-0009",
+  "experiment_id": "edge-degraded-001",
+  "first_time": "2026-12-01T03:25:06.334Z",
+  "last_time": "2026-12-01T03:26:26.180Z",
+  "first_alert_type": "continuous_consumption",
+  "first_detector": "energy_monitor",
+  "severity": "high",
+  "detectors": [
+   "energy_monitor",
+   "cycle_monitor"
+  ],
+  "types": {
+   "continuous_consumption": 3,
+   "cycle_anomaly": 3,
+   "energy_accumulation": 22
+  },
+  "n_alerts": 28,
+  "alert_ids": [
+   "19e074d309-000066",
+   "19e074d309-000068",
+   "19e074d309-000070",
+   "19e074d309-000072",
+   "19e074d309-000074",
+   "19e074d309-000076",
+   "19e074d309-000080",
+   "19e074d309-000081",
+   "19e074d309-000083",
+   "19e074d309-000084",
+   "19e074d309-000086",
+   "19e074d309-000088",
+   "19e074d309-000090",
+   "19e074d309-000092",
+   "19e074d309-000096",
+   "19e074d309-000097",
+   "19e074d309-000099",
+   "19e074d309-000100",
+   "19e074d309-000102",
+   "19e074d309-000103",
+   "19e074d309-000105",
+   "19e074d309-000106",
+   "19e074d309-000108",
+   "19e074d309-000109",
+   "19e074d309-000111",
+   "19e074d309-000112",
+   "19e074d309-000114",
+   "19e074d309-000116"
+  ],
+  "duration_s": 79.846
+ },
+ {
+  "incident_id": "inc-0010",
+  "experiment_id": "edge-fi-001",
+  "first_time": "2026-12-01T03:27:15.879Z",
+  "last_time": "2026-12-01T03:27:25.046Z",
+  "first_alert_type": "state_consistency",
+  "first_detector": "state_consistency",
+  "severity": "high",
+  "detectors": [
+   "state_consistency",
+   "cycle_monitor"
+  ],
+  "types": {
+   "state_consistency": 4,
+   "cycle_anomaly": 2
+  },
+  "n_alerts": 6,
+  "alert_ids": [
+   "fd4e0cb4a5-000010",
+   "fd4e0cb4a5-000011",
+   "fd4e0cb4a5-000013",
+   "fd4e0cb4a5-000014",
+   "fd4e0cb4a5-000015",
+   "fd4e0cb4a5-000017"
+  ],
+  "duration_s": 9.167
+ }
+]

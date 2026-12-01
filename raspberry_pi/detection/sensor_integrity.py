@@ -32,6 +32,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from collections import OrderedDict, deque
 from collections.abc import Iterable
 from datetime import datetime
@@ -89,13 +90,19 @@ class ReferenceCheckDetector(Detector):
     def __init__(self, tolerance_c: float = 3.0, window_s: float = 60.0, max_ref_age_s: float = 30.0,
                  k: int = 4, n: int = 6, unavailable_after_s: float = 45.0, recover_ok_count: int = 2,
                  realert_s: float = 60.0, unavailable_realert_s: float = 600.0,
-                 reference_device: str = "fridge01-esp8266-ref", agreement_source: str | None = None) -> None:
+                 reference_device: str = "fridge01-esp8266-ref", agreement_source: str | None = None,
+                 paired_run_id_pattern: str = ".*") -> None:
         if not (0 < k <= n) or tolerance_c <= 0 or window_s <= 0 or max_ref_age_s <= 0:
             raise ValueError("need 0 < k <= n, tolerance_c > 0, window_s > 0, max_ref_age_s > 0")
         super().__init__(tolerance_c=tolerance_c, window_s=window_s, max_ref_age_s=max_ref_age_s, k=k, n=n,
                          unavailable_after_s=unavailable_after_s, recover_ok_count=recover_ok_count,
                          realert_s=realert_s, unavailable_realert_s=unavailable_realert_s,
-                         reference_device=reference_device, agreement_source=agreement_source)
+                         reference_device=reference_device, agreement_source=agreement_source,
+                         paired_run_id_pattern=paired_run_id_pattern)
+        # Task 3.6: primary runs that share the compartment with the reference (re.fullmatch on run_id). A real
+        # installation uses ".*"; in the lab the DHT11 sits in room air, so only reference-coupled runs are paired.
+        self.paired = re.compile(paired_run_id_pattern)
+        self.skipped_unpaired = 0
         self.tol, self.window, self.max_age, self.k, self.n = tolerance_c, window_s, max_ref_age_s, k, n
         self.unavail_after, self.recover_ok = unavailable_after_s, recover_ok_count
         self.device = reference_device
@@ -175,6 +182,9 @@ class ReferenceCheckDetector(Detector):
             self._trim(self.ref_ok, t)
             return out
         if msg.message_type != "primary":
+            return out
+        if not self.paired.fullmatch(str(p.get("run_id", ""))):
+            self.skipped_unpaired += 1   # not co-located with the reference: no comparison (see the config)
             return out
         temp = float(p["temperature_c"])
         self.primary.append((t, temp))

@@ -13,7 +13,8 @@ import sqlite3
 from pathlib import Path
 from typing import Any
 
-SCHEMA_VERSION = 4  # 2: unique alert_id; 3: ingest_seq arrival order (Task 3.1); 4: DHT11 reference columns (3.2)
+SCHEMA_VERSION = 5  # 2: unique alert_id; 3: ingest_seq arrival order (Task 3.1); 4: DHT11 reference columns (3.2);
+                    # 5: alerts.experiment_id / emitted_time / evidence (Task 3.6)
 
 COMMON_COLUMNS = [
     ("receive_time", "TEXT NOT NULL"),
@@ -34,7 +35,8 @@ TABLES: dict[str, tuple[str, list[tuple[str, str]]]] = {
                                             ("temperature_c", "REAL"), ("sensor_status", "TEXT"),
                                             ("humidity_pct", "REAL"), ("consecutive_read_failures", "INTEGER")]),
     "alerts": ("alerts", [("alert_id", "TEXT"), ("type", "TEXT"), ("severity", "TEXT"),
-                          ("detector", "TEXT"), ("reason", "TEXT")]),
+                          ("detector", "TEXT"), ("reason", "TEXT"), ("experiment_id", "TEXT"),
+                          ("emitted_time", "TEXT"), ("evidence", "TEXT")]),  # evidence: JSON text
 }
 
 INVALID_DDL = """
@@ -99,7 +101,8 @@ class MessageStore:
         row: dict[str, Any] = {"receive_time": receive_time, "topic": topic}
         for n, _ in COMMON_COLUMNS[2:] + values:
             v = payload.get(n)
-            row[n] = int(v) if isinstance(v, bool) else v
+            row[n] = int(v) if isinstance(v, bool) else (
+                json.dumps(v, separators=(",", ":"), ensure_ascii=False) if isinstance(v, (dict, list)) else v)
         row["payload_json"] = json.dumps(payload, separators=(",", ":"), ensure_ascii=False)
         row["ingest_seq"] = ingest_seq
         with self.conn:

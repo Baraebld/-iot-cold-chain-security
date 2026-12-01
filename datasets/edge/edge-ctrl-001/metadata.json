@@ -1,0 +1,204 @@
+{
+  "experiment_id": "edge-ctrl-001",
+  "run_id": "edge-ctrl-001",
+  "data_origin": "simulated",
+  "description": "Compromised controller forces defrost and repeats (freezes) its last legitimate report from before 2:00; energy telemetry honest.",
+  "attack": {
+    "type": "controller_manipulation",
+    "threat_scenario": "A compromised refrigerator controller (or its firmware/gateway) forces the defrost heater on and the compressor off, so the compartment actually warms, while its controller telemetry claims normal cooling (or freezes the last normal report). Optionally the energy telemetry is falsified too, so the power reading matches the claimed compressor state. Only the primary temperature and physics consistency reveal it.",
+    "mode": "substitute",
+    "start_offset_s": 7200.0,
+    "duration_s": 5400.0,
+    "end_offset_s": 12600.0,
+    "target_topics": [
+      "controller"
+    ],
+    "params": {
+      "report": "freeze",
+      "energy": "honest"
+    },
+    "expected_effect": "ACTUAL: heater forced ON and compressor OFF for 90 min from 2:00; the true temperature rises from ~4 C to ~15 C (above 8 C for ~1.9 h) and recovers by ~5 h. Primary temperature reports stay honest and show the rise. Controller telemetry repeats the last pre-attack report unchanged for 90 min (with seed 1001: idle, compressor 0 and defrost 0), although a working thermostat would switch the compressor on as the temperature rises. Energy honestly shows 305 W.",
+    "mqtt_user": "simulator (MITM on its connection)",
+    "ground_truth_modified": true,
+    "physical_override": {
+      "kind": "forced_defrost",
+      "start_s": 7200.0,
+      "duration_s": 5400.0
+    }
+  },
+  "expected_effect": "ACTUAL: heater forced ON and compressor OFF for 90 min from 2:00; the true temperature rises from ~4 C to ~15 C (above 8 C for ~1.9 h) and recovers by ~5 h. Primary temperature reports stay honest and show the rise. Controller telemetry repeats the last pre-attack report unchanged for 90 min (with seed 1001: idle, compressor 0 and defrost 0), although a working thermostat would switch the compressor on as the temperature rises. Energy honestly shows 305 W.",
+  "observed_effect": {
+    "status": "pending",
+    "summary": null,
+    "note": "filled in by the attack-verification step of the attack's task (Part 2)"
+  },
+  "mode": "standalone",
+  "physical_setup": null,
+  "reference_coupling": null,
+  "simulation": {
+    "config": "experiments/configurations/baseline/baseline-001.yaml",
+    "seed": 3603,
+    "duration_sim_s": 21600.0,
+    "dt_s": 10.0,
+    "speedup": 1000.0,
+    "device_id": "fridge01-simulator"
+  },
+  "mqtt": {
+    "host": "192.168.50.10",
+    "port": 1883,
+    "qos": 1,
+    "simulator_user": "simulator",
+    "attacker_user": null,
+    "topics": {
+      "primary": "lab/fridge01/sensors/primary",
+      "controller": "lab/fridge01/ctrl/telemetry",
+      "energy": "lab/fridge01/energy"
+    }
+  },
+  "experiment_config": {
+    "experiment_id": "edge-ctrl-001",
+    "description": "Compromised controller forces defrost and repeats (freezes) its last legitimate report from before 2:00; energy telemetry honest.\n",
+    "simulation": {
+      "config": "experiments/configurations/baseline/baseline-001.yaml",
+      "seed": 3603,
+      "duration": "6h",
+      "speedup": 1000
+    },
+    "attack": {
+      "type": "controller_manipulation",
+      "mode": "substitute",
+      "start_offset_s": 7200,
+      "duration_s": 5400,
+      "target_topics": [
+        "controller"
+      ],
+      "params": {
+        "report": "freeze",
+        "energy": "honest"
+      },
+      "expected_effect": "ACTUAL: heater forced ON and compressor OFF for 90 min from 2:00; the true temperature rises from ~4 C to ~15 C (above 8 C for ~1.9 h) and recovers by ~5 h. Primary temperature reports stay honest and show the rise. Controller telemetry repeats the last pre-attack report unchanged for 90 min (with seed 1001: idle, compressor 0 and defrost 0), although a working thermostat would switch the compressor on as the temperature rises. Energy honestly shows 305 W.\n"
+    }
+  },
+  "ground_truth_modified": true,
+  "ground_truth_modification": {
+    "reason": "Controller-state manipulation physically changes the appliance: the compromised controller forces defrost (heater ON, compressor OFF) during the attack window. Applied via the model's force_defrost override hook; the true temperature therefore rises. All other attacks leave ground truth unchanged.",
+    "overrides": [
+      {
+        "kind": "forced_defrost",
+        "start_s": 7190.0,
+        "duration_s": 5400.0
+      }
+    ],
+    "how": "Refrigerator.force_defrost override hook (heater ON, compressor OFF); actual interval in labels.csv (label=ground_truth_override) and ground_truth.csv (defrost_source=forced)"
+  },
+  "scenario_faults": [],
+  "started_utc": "2026-12-01T03:23:02.168Z",
+  "timestamp_semantics": "payload 'timestamp' = UTC wall-clock publish time; 'sim_time_s' = simulated time",
+  "git": {
+    "commit": "0f250cb6ea0c0861f40645d5c60cf54dd3c03fbd",
+    "dirty": true,
+    "branch": "main",
+    "source_sha256": "9b38490143a674e72ab1cc101f161a914253ee5e14a1891b5e5d386094de399b"
+  },
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "argv": [
+    "experiments/configurations/edge/edge-ctrl-001.yaml",
+    "--out-root",
+    "datasets/edge",
+    "--overwrite"
+  ],
+  "files": [
+    "ground_truth.csv",
+    "sent_messages.jsonl",
+    "labels.csv",
+    "metadata.json",
+    "config/experiment.yaml",
+    "config/simulation.yaml",
+    "config/default.yaml",
+    "config/params_resolved.json"
+  ],
+  "finished_utc": "2026-12-01T03:23:25.131Z",
+  "completed": true,
+  "steps": 2160,
+  "labels": {
+    "experiment_id": "edge-ctrl-001",
+    "run_id": "edge-ctrl-001",
+    "label": "attack",
+    "attack_type": "controller_manipulation",
+    "mode": "substitute",
+    "target_topics": "controller",
+    "planned_start_sim_s": 7200.0,
+    "planned_end_sim_s": 12600.0,
+    "start_sim_s": 7200.0,
+    "end_sim_s": 12600.0,
+    "first_attacked_step": 720,
+    "last_attacked_step": 1259,
+    "attacked_steps": 540,
+    "start_wall_utc": "2026-12-01T03:23:09.452Z",
+    "end_wall_utc": "2026-12-01T03:23:14.843Z",
+    "truncated_by_run_end": false
+  },
+  "fault_labels": [],
+  "ground_truth_override_labels": [
+    {
+      "experiment_id": "edge-ctrl-001",
+      "run_id": "edge-ctrl-001",
+      "label": "ground_truth_override",
+      "attack_type": "controller_manipulation",
+      "mode": "physical:forced_defrost",
+      "target_topics": "",
+      "planned_start_sim_s": 7190.0,
+      "planned_end_sim_s": 12590.0,
+      "start_sim_s": 7190.0,
+      "end_sim_s": 12590.0,
+      "first_attacked_step": 720,
+      "last_attacked_step": 1259,
+      "attacked_steps": 540,
+      "start_wall_utc": "2026-12-01T03:23:09.453Z",
+      "end_wall_utc": "2026-12-01T03:23:14.843Z",
+      "truncated_by_run_end": false
+    }
+  ],
+  "messages_published": {
+    "attacker_substitute": {
+      "controller": 540
+    },
+    "simulator": {
+      "controller": 1620,
+      "energy": 2160,
+      "primary": 2160
+    }
+  },
+  "messages_dropped": 0,
+  "acknowledged": {
+    "simulator": 6480,
+    "attacker": 0
+  },
+  "unacknowledged": {
+    "simulator": 0,
+    "attacker": 0
+  },
+  "clock_offset": {
+    "before": {
+      "measured_utc_pc": "2026-12-01T03:23:02.168Z",
+      "host": "coldpi",
+      "samples": 30,
+      "offset_pi_minus_pc_s": -0.285321,
+      "uncertainty_s": 0.00482,
+      "rtt_min_ms": 9.64,
+      "rtt_median_ms": 11.003,
+      "method": "min-RTT echo over one ssh channel; offset = t_pi - (t0+t1)/2"
+    },
+    "after": {
+      "measured_utc_pc": "2026-12-01T03:23:25.131Z",
+      "host": "coldpi",
+      "samples": 30,
+      "offset_pi_minus_pc_s": -0.285615,
+      "uncertainty_s": 0.004957,
+      "rtt_min_ms": 9.914,
+      "rtt_median_ms": 11.032,
+      "method": "min-RTT echo over one ssh channel; offset = t_pi - (t0+t1)/2"
+    }
+  }
+}

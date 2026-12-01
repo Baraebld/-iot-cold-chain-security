@@ -128,7 +128,9 @@ No `reference_time_unsynced` either: the ESP8266 synced NTP with the Pi before i
 * **Lab setup:** the DHT11 measures room air. Normal (not coupled) simulator runs recorded while the ESP8266 is
   online therefore raise `reference_disagreement` (fridge ≈ 4 °C vs room ≈ 27 °C), as seen on 2026-12-01. Run
   standalone experiments with the ESP8266 unplugged, or treat these alerts as expected. In a real installation the
-  reference sensor sits in the same compartment.
+  reference sensor sits in the same compartment. *Task 3.6:* `paired_run_id_pattern` (lab value
+  `(coupled|live-ref)-.*`) now limits the comparison to reference-coupled runs. See
+  [`edge_operation.md`](edge_operation.md) and [`weakened_settings.md`](weakened_settings.md).
 * `replay_segment` remembers primary segments across runs. Two runs with the **same seed** produce identical values
   until they diverge, so live, the second one looks like a replay (seen live for fault-shortcycle-slow-001 after
   -fast-001, both seed 1001). The offline replays analyse each experiment on its own and are not affected.

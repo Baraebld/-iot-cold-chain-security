@@ -1,0 +1,204 @@
+{
+  "experiment_id": "edge-shortcycle-001",
+  "run_id": "edge-shortcycle-001",
+  "data_origin": "simulated",
+  "description": "Abnormal compressor cycle: chattering compressor relay with a failed protection timer, ON 60 s / OFF 60 s for 1 sim-hour. No attack; every published value is the device's own.",
+  "attack": {
+    "type": "null_attack",
+    "threat_scenario": "CONTROL, no adversarial action. The attack framework runs exactly as for a real attack: the attacker MQTT connection (inject mode) or the interception point (substitute mode), the window scheduling and the labelling. The attack sends nothing extra and passes intercepted values through unchanged. Any difference from a baseline run with the same seed would therefore be an artefact of the framework, not of an attack.",
+    "mode": "inject",
+    "start_offset_s": 5400.0,
+    "duration_s": 12600.0,
+    "end_offset_s": 18000.0,
+    "target_topics": [
+      "primary",
+      "controller",
+      "energy"
+    ],
+    "params": {},
+    "expected_effect": "Nothing is attacked. Ground truth contains the short-cycling fault (compressor_actual toggles every 60 s); the reports are honest, so the abnormal cycle is visible in the controller telemetry.",
+    "mqtt_user": "attacker"
+  },
+  "expected_effect": "Nothing is attacked. Ground truth contains the short-cycling fault (compressor_actual toggles every 60 s); the reports are honest, so the abnormal cycle is visible in the controller telemetry.",
+  "observed_effect": {
+    "status": "pending",
+    "summary": null,
+    "note": "filled in by the attack-verification step of the attack's task (Part 2)"
+  },
+  "mode": "standalone",
+  "physical_setup": null,
+  "reference_coupling": null,
+  "simulation": {
+    "config": "experiments/configurations/baseline/baseline-001.yaml",
+    "seed": 3604,
+    "duration_sim_s": 32400.0,
+    "dt_s": 10.0,
+    "speedup": 1000.0,
+    "device_id": "fridge01-simulator"
+  },
+  "mqtt": {
+    "host": "192.168.50.10",
+    "port": 1883,
+    "qos": 1,
+    "simulator_user": "simulator",
+    "attacker_user": "attacker",
+    "topics": {
+      "primary": "lab/fridge01/sensors/primary",
+      "controller": "lab/fridge01/ctrl/telemetry",
+      "energy": "lab/fridge01/energy"
+    }
+  },
+  "experiment_config": {
+    "experiment_id": "edge-shortcycle-001",
+    "description": "Abnormal compressor cycle: chattering compressor relay with a failed protection timer, ON 60 s / OFF 60 s for 1 sim-hour. No attack; every published value is the device's own.\n",
+    "simulation": {
+      "config": "experiments/configurations/baseline/baseline-001.yaml",
+      "seed": 3604,
+      "duration": "9h",
+      "speedup": 1000
+    },
+    "scenario": {
+      "faults": [
+        {
+          "type": "short_cycle",
+          "start_offset_s": 7200,
+          "duration_s": 3600,
+          "on_s": 60,
+          "off_s": 60,
+          "description": "Compressor relay chattering / protection timer failed: ON 60 s, OFF 60 s alternately, thermostat and minimum ON/OFF times bypassed (60 switches per hour). A PHYSICAL controller fault in the simulated appliance.\n"
+        }
+      ]
+    },
+    "attack": {
+      "type": "null_attack",
+      "mode": "inject",
+      "start_offset_s": 5400,
+      "duration_s": 12600,
+      "target_topics": [
+        "primary",
+        "controller",
+        "energy"
+      ],
+      "params": {},
+      "expected_effect": "Nothing is attacked. Ground truth contains the short-cycling fault (compressor_actual toggles every 60 s); the reports are honest, so the abnormal cycle is visible in the controller telemetry.\n"
+    }
+  },
+  "ground_truth_modified": false,
+  "ground_truth_modification": null,
+  "scenario_faults": [
+    {
+      "type": "short_cycle",
+      "start_offset_s": 7200.0,
+      "duration_s": 3600.0,
+      "description": "Compressor relay chattering / protection timer failed: ON 60 s, OFF 60 s alternately, thermostat and minimum ON/OFF times bypassed (60 switches per hour). A PHYSICAL controller fault in the simulated appliance.",
+      "on_s": 60.0,
+      "off_s": 60.0
+    }
+  ],
+  "started_utc": "2026-12-01T03:23:46.678Z",
+  "timestamp_semantics": "payload 'timestamp' = UTC wall-clock publish time; 'sim_time_s' = simulated time",
+  "git": {
+    "commit": "0f250cb6ea0c0861f40645d5c60cf54dd3c03fbd",
+    "dirty": true,
+    "branch": "main",
+    "source_sha256": "9b38490143a674e72ab1cc101f161a914253ee5e14a1891b5e5d386094de399b"
+  },
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "argv": [
+    "experiments/configurations/edge/edge-shortcycle-001.yaml",
+    "--out-root",
+    "datasets/edge",
+    "--overwrite"
+  ],
+  "files": [
+    "ground_truth.csv",
+    "sent_messages.jsonl",
+    "labels.csv",
+    "metadata.json",
+    "config/experiment.yaml",
+    "config/simulation.yaml",
+    "config/default.yaml",
+    "config/params_resolved.json"
+  ],
+  "finished_utc": "2026-12-01T03:24:20.435Z",
+  "completed": true,
+  "steps": 3240,
+  "labels": {
+    "experiment_id": "edge-shortcycle-001",
+    "run_id": "edge-shortcycle-001",
+    "label": "attack",
+    "attack_type": "null_attack",
+    "mode": "inject",
+    "target_topics": "primary;controller;energy",
+    "planned_start_sim_s": 5400.0,
+    "planned_end_sim_s": 18000.0,
+    "start_sim_s": 5400.0,
+    "end_sim_s": 18000.0,
+    "first_attacked_step": 540,
+    "last_attacked_step": 1799,
+    "attacked_steps": 1260,
+    "start_wall_utc": "2026-12-01T03:23:52.142Z",
+    "end_wall_utc": "2026-12-01T03:24:04.748Z",
+    "truncated_by_run_end": false
+  },
+  "fault_labels": [
+    {
+      "experiment_id": "edge-shortcycle-001",
+      "run_id": "edge-shortcycle-001",
+      "label": "scenario_fault",
+      "attack_type": "short_cycle",
+      "mode": "",
+      "target_topics": "",
+      "planned_start_sim_s": 7200.0,
+      "planned_end_sim_s": 10800.0,
+      "start_sim_s": 7200.0,
+      "end_sim_s": 10800.0,
+      "first_attacked_step": 721,
+      "last_attacked_step": 1080,
+      "attacked_steps": 360,
+      "start_wall_utc": "2026-12-01T03:23:53.952Z",
+      "end_wall_utc": "2026-12-01T03:23:57.546Z",
+      "truncated_by_run_end": false
+    }
+  ],
+  "ground_truth_override_labels": [],
+  "messages_published": {
+    "simulator": {
+      "controller": 3240,
+      "energy": 3240,
+      "primary": 3240
+    }
+  },
+  "messages_dropped": 0,
+  "acknowledged": {
+    "simulator": 9720,
+    "attacker": 0
+  },
+  "unacknowledged": {
+    "simulator": 0,
+    "attacker": 0
+  },
+  "clock_offset": {
+    "before": {
+      "measured_utc_pc": "2026-12-01T03:23:46.678Z",
+      "host": "coldpi",
+      "samples": 30,
+      "offset_pi_minus_pc_s": -0.286091,
+      "uncertainty_s": 0.005001,
+      "rtt_min_ms": 10.003,
+      "rtt_median_ms": 10.968,
+      "method": "min-RTT echo over one ssh channel; offset = t_pi - (t0+t1)/2"
+    },
+    "after": {
+      "measured_utc_pc": "2026-12-01T03:24:20.435Z",
+      "host": "coldpi",
+      "samples": 30,
+      "offset_pi_minus_pc_s": -0.286821,
+      "uncertainty_s": 0.005001,
+      "rtt_min_ms": 10.003,
+      "rtt_median_ms": 11.003,
+      "method": "min-RTT echo over one ssh channel; offset = t_pi - (t0+t1)/2"
+    }
+  }
+}

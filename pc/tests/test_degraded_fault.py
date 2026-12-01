@@ -17,6 +17,7 @@ from shared.config_loader import DEFAULT_CONFIG_PATH, ConfigError, load_config
 
 APP = load_config(DEFAULT_CONFIG_PATH)
 CFG = load_experiment(EXPERIMENTS_DIR / "energy-degraded-001.yaml")
+EDGE = EXPERIMENTS_DIR.parent / "edge"   # Task 3.6 integration runs (not part of the attack dataset)
 
 
 class Recorder:
@@ -75,3 +76,29 @@ def test_invalid_degraded_fault_rejected(tmp_path: Path, extra: str, match: str)
                  f"{extra}, description: x}}\nattack:" + tail, encoding="utf-8")
     with pytest.raises(ConfigError, match=match):
         load_experiment(p)
+
+
+# --- Task 3.6: reference-coupled attack experiments ----------------------------------------------
+
+def test_reference_coupled_experiment_config(tmp_path: Path) -> None:
+    c = load_experiment(EDGE / "live-ref-edge-spoof-001.yaml")
+    assert c.sim_mode == "reference-coupled" and c.speedup == 1 and c.coupling["window_s"] == 60.0
+    assert load_experiment(EDGE / "edge-replay-001.yaml").sim_mode == "standalone"
+    src = (EDGE / "live-ref-edge-spoof-001.yaml").read_text(encoding="utf-8")
+    for old, new, match in [("speedup: 1\n", "speedup: 1000\n", "real time"),
+                            ("mode: reference-coupled", "mode: coupled", "simulation.mode"),
+                            ("max_age_s: 30,", "max_age_s: 30, foo: 1,", "only window_s")]:
+        p = tmp_path / "live-ref-edge-spoof-001.yaml"
+        p.write_text(src.replace(old, new, 1), encoding="utf-8")
+        with pytest.raises(ConfigError, match=match):
+            load_experiment(p)
+
+
+def test_runner_uses_injected_fridge_and_on_step(tmp_path: Path) -> None:
+    c = dataclasses.replace(load_experiment(EDGE / "edge-ctrl-001.yaml"), duration_s=600.0, speedup=0.0)
+    d = prepare_run_dir(tmp_path, "inj", overwrite=False)
+    seen: list[int] = []
+    fridge = Refrigerator(c.params)
+    run_experiment(c, APP, d, Recorder(), Recorder(), run_id="inj", fridge=fridge,
+                   on_step=lambda s, wall: seen.append(s.step))
+    assert seen == list(range(1, 61)) and fridge.step().step == 61
