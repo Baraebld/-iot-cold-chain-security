@@ -6,7 +6,7 @@ Independent **physical** temperature reference. It publishes to `lab/fridge01/se
 
 ## Legacy sketch
 
-`AGENTS.md` refers to an existing sketch in `esp8266/legacy_dht11_sketch/`. **There was none** (the owner had no
+The task description refers to an existing sketch in `esp8266/legacy_dht11_sketch/`. **There was none** (the owner had no
 copy). The owner wired the DHT11 data line to **D0 (GPIO16)**.
 
 **DHT library:** the Adafruit "DHT sensor library" (the fallback the task names) **cannot read a DHT11 on D0**. It

@@ -8,7 +8,7 @@ sensor is added later as an independent reference.
 > All refrigerator data in this project is **simulated** unless explicitly labelled
 > as a physical ESP8266/DHT11 measurement.
 
-Full specification: [`PROJECT_PLAN.md`](PROJECT_PLAN.md). Task order: [`AGENT_TASKS.md`](AGENT_TASKS.md).
+Full specification: [`PROJECT_PLAN.md`](PROJECT_PLAN.md).
 
 | Component | Role |
 |---|---|

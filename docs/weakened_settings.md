@@ -1,7 +1,7 @@
 # Weakened / non-production settings
 
 Every place where an experiment or the lab set-up uses a weaker setting than a real deployment would, with the reason
-and how it is restored (CLAUDE.md hard rule 5). Broker authentication, the ACL and the lab-only listeners were never
+and how it is restored (project security rule). Broker authentication, the ACL and the lab-only listeners were never
 weakened.
 
 | Since | Setting | Where | Why | Restore / production value |

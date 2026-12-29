@@ -39,7 +39,7 @@ Last updated: 2026-11-29 (UTC).
 
 ### Deviation from the original plan (decided by the project owner)
 
-AGENT_TASKS.md Task 0.1 says the Pi gets internet from its **own Wi-Fi** and
+The original plan (Task 0.1) says the Pi gets internet from its **own Wi-Fi** and
 the cable stays a pure lab link with no gateway. In practice the PC moves between
 phone hotspots, so the Pi could not keep a stable Wi-Fi connection: the
 configured SSID "MMM" disappeared in the middle of an `apt` run. The owner chose

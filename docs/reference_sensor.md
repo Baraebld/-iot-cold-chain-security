@@ -1,7 +1,7 @@
 # Physical reference sensor: ESP8266 NodeMCU + DHT11 (Task 3.2)
 
-> **Hardware change:** the project plan names an ESP32. This project uses an **ESP8266 NodeMCU + DHT11** instead
-> (see `AGENTS.md`). Everything below is about that hardware.
+> **Hardware change:** the project plan names an ESP32. This project uses an **ESP8266 NodeMCU + DHT11** instead.
+> Everything below is about that hardware.
 
 ## What is physical and what is simulated
 
